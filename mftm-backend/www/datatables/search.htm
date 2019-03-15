@@ -65,136 +65,14 @@
                         <div class="card-body">
                             <h4 class="card-title">Blockchain Query</h4>
                             <form id="query-form" method="GET" action="">
-                                <!-- <div class="form-group">
-                                    <label for="table">Table:</label>
-                                    <select v-model="filter.table" name="query-table" class="form-control" id="table">
-                                        <option value="coinbase_messages">Coinbase Messages</option>
-                                        <option value="address_messages">Address Messages</option>
-                                        <option value="op_return_address_messages">OP_RETURN Address Messages</option>
-                                    </select>
-                                </div> 
-
-                                <div class="form-group">
-                                    <label for="reviewed">Reviewed:</label>
-                                    <div class="form-check-inline">
-                                        <label for="query-reviewed-all" class="form-check-label">
-                                            <input id="query-reviewed-all" type="radio" name="query-reviewed"
-                                                v-model="filter.reviewed" v-bind:value="undefined" value="null"
-                                                class="form-check-input">All
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-reviewed-no" class="form-check-label">
-                                            <input id="query-reviewed-no" type="radio" name="query-reviewed"
-                                                v-model="filter.reviewed" v-bind:value="false"
-                                                class="form-check-input">No
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-reviewed-yes" class="form-check-label">
-                                            <input id="query-reviewed-yes" type="radio" name="query-reviewed"
-                                                v-model="filter.reviewed" v-bind:value="true"
-                                                class="form-check-input">Yes
-                                        </label>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="valid">Valid:</label>
-                                    <div class="form-check-inline">
-                                        <label for="query-valid-all" class="form-check-label">
-                                            <input id="query-valid-all" type="radio" name="query-valid"
-                                                v-model="filter.valid" v-bind:value="undefined" selected
-                                                class="form-check-input">All
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-valid-no" class="form-check-label">
-                                            <input id="query-valid-no" type="radio" name="query-valid"
-                                                v-model="filter.valid" v-bind:value="false" class="form-check-input">No
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-valid-yes" class="form-check-label">
-                                            <input id="query-valid-yes" type="radio" name="query-valid"
-                                                v-model="filter.valid" v-bind:value="true" class="form-check-input">Yes
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="bookmarked" class="form-check-label">Bookmarked:</label>
-                                    <div class="form-check-inline">
-                                        <label for="query-bookmarked-all">
-                                            <input id="query-bookmarked-all" type="radio" name="query-bookmarked"
-                                                v-model="filter.bookmarked" value="undefined" selected
-                                                class="form-check-input">All
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-bookmarked-no" class="form-check-label">
-                                            <input id="query-bookmarked-no" type="radio" name="query-bookmarked"
-                                                v-model="filter.bookmarked" value="false" class="form-check-input">No
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-bookmarked-yes" class="form-check-label">
-                                            <input id="query-bookmarked-yes" type="radio" name="query-bookmarked"
-                                                v-model="filter.bookmarked" value="true" class="form-check-input">Yes
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="annotated" class="form-check-label">Annotated:</label>
-                                    <div class="form-check-inline">
-                                        <label for="query-annotated-all" class="form-check-label">
-                                            <input id="query-annotated-all" type="radio" name="query-annotated"
-                                                v-model="filter.annotated" value="undefined" selected
-                                                class="form-check-input">All
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-annotated-no" class="form-check-label">
-                                            <input id="query-annotated-no" type="radio" name="query-annotated"
-                                                v-model="filter.annotated" value="false" class="form-check-input">No
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-annotated-yes" class="form-check-label">
-                                            <input id="query-annotated-yes" type="radio" name="query-annotated"
-                                                v-model="filter.annotated" value="true" class="form-check-input">Yes
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="nsfw" class="form-check-label">NSFW:</label>
-                                    <div class="form-check-inline">
-                                        <label for="query-nsfw-all" class="form-check-label">
-                                            <input id="query-nsfw-all" type="radio" name="query-nsfw"
-                                                v-model="filter.nsfw" value="undefined" selected
-                                                class="form-check-input">All
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-nsfw-no" class="form-check-label">
-                                            <input id="query-nsfw-no" type="radio" name="query-nsfw"
-                                                v-model="filter.nsfw" value="false" class="form-check-input">No
-                                        </label>
-                                    </div>
-                                    <div class="form-check-inline">
-                                        <label for="query-nsfw-yes" class="form-check-label">
-                                            <input id="query-nsfw-yes" type="radio" name="query-nsfw"
-                                                v-model="filter.nsfw" value="true" class="form-check-input">Yes
-                                        </label>
-                                    </div>
-                                </div>-->
+                                
 
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text" id="tags"><i class="fa fa-tags"
                                                 aria-hidden="true"></i></span>
                                     </div>
-                                    <!-- <input type="text" v-model="filter.tags" class="form-control" placeholder="Tags"
-                                        aria-label="tags" aria-describedby="tags"> -->
+                                   
                                     <div class="form-item">
                                             <div class="select-wrap">
                                         <select v-model="filter.tags" name="query-tags" id="select" class="custom-select tddl" required>
@@ -238,39 +116,11 @@
                                             placeholder="Search" aria-label="search" aria-describedby="search">
                                     </div>
                                 </div>
-                                <!-- <div class="form-group">
-                                    <div class="form-check-inline">
-                                        <label class="form-check-label">
-                                            <input type="checkbox" v-model="filter.unique"
-                                                class="form-check-input">Unique
-                                            Messages:
-                                    </div></label>
-                                </div>
-
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text" id="transaction"><i class="fa fa-retweet"
-                                                aria-hidden="true"></i></span>
-                                    </div>
-                                    <input type="text" v-model="filter.transaction" class="form-control"
-                                        placeholder="Transaction" aria-label="Transaction"
-                                        aria-describedby="transaction">
-                                </div> -->
-
-                                <!-- <div class="form-group">
-                                    <label for="offset">Offset:</label>
-                                    <input type="number" v-model="filter.offset" class="form-control" id="offset">
-                                </div> -->
+                                
                                 <div class="form-group">
                                     <button id="filter-button" type="button" class="btn btn-primary">Search</button>
                                 </div>
-                                <!-- <div class="form-group">
-                                    <div class="form-check-inline">
-                                        <label for="autoreview" class="form-check-label">
-                                            <input type="checkbox" v-model="autoreview"
-                                                class="form-check-input">Autoreview:</label>
-                                    </div>
-                                </div> -->
+                               
 
                             </form>
                         </div>
@@ -314,29 +164,6 @@
                                             &nbsp;
 
 
-                                            <!-- <div class="form-check-inline">
-
-                                                <label class="form-check-label">
-                                                    <input type="checkbox" v-model="result.valid" name='valid'
-                                                        @change="updateRecord('valid', result)"
-                                                        class="form-check-input">valid
-                                                </label>
-                                                <label class="form-check-label">
-                                                    <input type="checkbox" v-model="result.bookmarked"
-                                                        @change="updateRecord('bookmarked', result)"
-                                                        class="form-check-input">bookmarked
-                                                </label>
-                                                <label class="form-check-label">
-                                                    <input type="checkbox" v-model="result.nsfw"
-                                                        @change="updateRecord('nsfw', result)"
-                                                        class="form-check-input">nsfw
-                                                </label>
-                                                <label class="form-check-label">
-                                                    <input type="checkbox" v-model="result.reviewed"
-                                                        @change="updateRecord('reviewed', result)"
-                                                        class="form-check-input">reviewed
-                                                </label>
-                                            </div> -->
                                             <span v-if="typeof result.format !== 'undefined'">format: <input
                                                     type="checkbox" v-model="result.format"
                                                     @change="formatUTF8(result); updateRecord('format', result);">
@@ -359,11 +186,7 @@
                                             <div class="line-item">tx: <a
                                                     :href='"https://blockchain.info/tx/" + result.transaction_hash'
                                                     target='_blank'> {{ result.transaction_hash }} </a></div>
-                                            <!-- <div class="line-item">
-                                                <a
-                                                    :href="'recordview.html?id=' + result.id + '&db=' + filter.table+'_unique'">view
-                                                    recordset</a>
-                                            </div> -->
+                                           
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i
