@@ -1,0 +1,38 @@
+.dropdown-item.active {
+    background-color: grey; 
+    color:#222;
+}
+
+.dropdown-menu{
+    background:#db0058 !important;
+    border:1px solid #c3004e;
+    }
+
+ .rowtop {
+     margin-top: 2rem;
+     margin-bottom: 1rem;
+ }  
+ 
+ .pline {
+     padding:.5rem;
+ }
+
+#ModalId {
+    /*background: rgba(100, 100, 100, 0.5) none repeat scroll 0% 0%;*/
+    background: beige;
+    /*color: rgb(90, 221, 255);*/
+    color:#222;
+    padding: 8px;
+    margin: 4px 0px 2px;
+    font-family: monospace;
+} 
+
+.spnpad
+{
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.bspText {
+padding-left:0px;
+}

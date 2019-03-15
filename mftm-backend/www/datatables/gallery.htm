@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous">
+    <title>Gallery of mftm files</title>
+    <meta charset="UTF-8">
+    <!-- Font awesome CSS -->
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.min.css" rel="stylesheet">
+    <!-- Color Stylesheet - orange, blue, pink, brown, red or green-->
+    <link href="css/pink.min.css" rel="stylesheet">
+
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
+    <script type="text/javascript" src="../auth.js"></script>
+
+
+    <link href="css/jquery.bsPhotoGallery-min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="css/custom.css" rel="stylesheet">
+    <script src="datatablesjs/jquery.bsPhotoGallery-min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+            <div class="row rowtop">
+                    <div class="col">
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+                                aria-haspopup="true" aria-expanded="false">
+                                mftm Database options
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <a class="dropdown-item" href="/datatables/file-addressed-messages.html">File Address
+                                    Messages</a>
+                                <a class="dropdown-item" href="/datatables/index.html">Unique
+                                    Coinbase
+                                    Messages</a>
+                                <a class="dropdown-item" href="/datatables/unique-address-messages.html">Unique Address
+                                    Messages</a>
+                                <a class="dropdown-item" href="/datatables/unique-op-return-address-messages.html">
+                                    Unique Op-return Address Messages</a>
+                                <a class="dropdown-item active" href="/datatables/gallery.htm">
+                                        Image Gallery</a>
+                                <a class="dropdown-item" href="/datatables/search.htm">
+                                            Blockchain search</a>
+                            </div>
+                        </div>
+                    </div>          
+                </div>
+        <div class="row" style="text-align:center; border-bottom:1px dashed #ccc;  padding:30px 0 20px 0; margin-bottom:40px;">
+            <div class="col-lg-12">
+                <h3 style="font-family:'Bree Serif', arial; font-weight:bold; font-size:30px;">
+                    <a style="text-decoration:none; color:#666;" href="/datatables/gallery.htm">
+                        mftm image <span style="color:red;">Gallery</span></a>
+                </h3>
+                <p>An image gallery displaying .png, .jpg, and .gif filetypes from the mftm database</p>
+            </div>
+        </div>
+        <!-- the 'first' unordered list class attribute is used to append li items via jquery backend api calls -->
+        <ul class="row first">
+
+        </ul>
+    </div> <!-- /container -->
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $(".totop").hide();
+
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 300) {
+                    $('.totop').fadeIn();
+                } else {
+                    $('.totop').fadeOut();
+                }
+            });
+            $(".totop a").click(function (e) {
+                e.preventDefault();
+                $("html, body").animate({ scrollTop: 0 }, "slow");
+                return false;
+            });
+
+            var url = `${window.location.protocol}//${window.location.host}/api/getimages`
+
+            fetch(url)
+                .then((resp) => resp.json())
+                .then(function (data) {
+                    let authors = data;
+                    authors.map(function (author, index) {
+
+                        if (author.filetype == 'jpeg') {
+                            $(".first").append("<li class='col-xl-3 col-lg-2 col-md-4 col-sm-4 bspHasModal' 'data-bsp-li-index='" + index + "'" + ">" +
+                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/dimg/" + author.data_hash + ".jpg&apos;);'></div>" +
+                                "<p><span><a href='/datatables/recordview.html?id=" + author.id + "&db=file_address_messages'>" + author.data_hash + "." + author.filetype + "</a></span>" +
+                                "</p></li>")
+                        }
+                        else if (author.filetype == 'png') {
+                            $(".first").append("<li class='col-xl-3 col-lg-2 col-md-4 col-sm-4 bspHasModal' 'data-bsp-li-index='" + index + "'" + ">" +
+                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/png/" + author.data_hash + ".png&apos;);'></div>" +
+                                "<p><span><a href='/datatables/recordview.html?id=" + author.id + "&db=file_address_messages'>" + author.data_hash + "." + author.filetype + "</a></span>" +
+                                "</p></li>")
+                        }
+                        else {
+                            $(".first").append("<li class='col-xl-3 col-lg-2 col-md-4 col-sm-4 bspHasModal' 'data-bsp-li-index='" + index + "'" + ">" +
+                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/gif/" + author.data_hash + ".gif&apos;);'></div>" +
+                                "<p><span><a href='/datatables/recordview.html?id=" + author.id + "&db=file_address_messages'>" + author.data_hash + "." + author.filetype + "</a></span>" +
+                                "</p></li>")
+                        }
+
+                        $('ul.first').bsPhotoGallery({
+                            "classes": "col-xl-3 col-lg-2 col-md-4 col-sm-4",
+                            "hasModal": true,
+                            "shortText": false
+                        });
+                    })
+                })
+                .catch(function (error) {
+                    console.log(JSON.stringify(error));
+                });
+        });
+    </script>
+</body>
+</html>

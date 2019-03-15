@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <title>Blockchain Messages Review</title>
+    <meta charset="UTF-8">
+    <!-- Font awesome CSS -->
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.min.css" rel="stylesheet">
+    <!-- Color Stylesheet - orange, blue, pink, brown, red or green-->
+    <link href="css/pink.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="css/custom.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/default.css" type="text/css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        mftm Database options
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item" href="/datatables/file-addressed-messages.html">File Address
+                            Messages</a>
+                        <a class="dropdown-item" href="/datatables/index.html">Unique
+                            Coinbase
+                            Messages</a>
+                        <a class="dropdown-item" href="/datatables/unique-address-messages.html">Unique Address
+                            Messages</a>
+                        <a class="dropdown-item" href="/datatables/unique-op-return-address-messages.html">
+                            Unique Op-return Address Messages</a>
+                        <a class="dropdown-item" href="/datatables/gallery.htm">
+                            Image Gallery</a>
+                        <a class="dropdown-item" href="/datatables/search.htm">
+                            Blockchain search</a>
+                        <a class="dropdown-item active" href="/datatables/showddbc.htm">
+                            List Channels</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h2 style="font-size: 2rem;" class="rowtop" id="ddbch">DDBC Channels</h2>
+        <hr />
+
+        <div class="row rowtop">
+            <div class="col-md-3">
+                <select class="custom-select" id="tag-choice">
+                    <option value="1">Love</option>
+                    <option value="2">Adverts</option>
+                    <option value="3">Tales</option>
+                    <option value="4">Hello World</option>
+                    <option value="5">Memorials</option>
+                    <option value="6">Poetry</option>
+                    <option value="7">Shout Out</option>
+                    <option value="8">Faith</option>
+                </select>
+            </div>
+            <div class="col">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">SSML</th>
+                            <th scope="col">VoiceID</th>
+                            <th scope="col">Order</th>
+                            <th scope="col">Play</th>
+                            <th scope="col">Edit</th>
+                            <th scope="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="showres">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+        integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
+    <script type="text/javascript" src="../auth.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var getchannel = getUrlParameter('channel');
+
+            if (getchannel) {
+                $("#tag-choice > option").each(function () {
+                    if (this.value == getchannel) {
+                        this.selected = 'selected';
+                    }
+                });
+            }
+            else {
+                $("#tag-choice").val('1');
+                getTables(1);
+            }
+
+            getTables($("#tag-choice").val())
+
+            function getUrlParameter(name) {
+                name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+                var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+                var results = regex.exec(location.search);
+                return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+            };
+
+            $('select').change(function () {
+                var valueSelected = this.value;
+                getTables(valueSelected);
+            });
+
+            function getTables(selectchannel) {
+
+                $("h2").html($("#tag-choice option:selected").text())
+
+                var gettts = `${window.location.protocol}//${window.location.host}/listtags/` + selectchannel
+
+
+                $.getJSON(gettts, function (data) {
+
+                    if (data.length != 0) {
+                        //console.log(data)
+                        $("#showres tr:has(td)").remove();
+                        let retvals = data;
+                        retvals.map(function (vals) {
+                            $("#showres").append("<tr><td>" + vals.SSML + "</td><td>" + vals.VoiceId + "</td><th scope='row'>" + vals.SORTID + "</th><td><button class='buttons red pull-right' data-action='ssml.helpers.sendSsml()' id='myButton'>PLAY</button></td><td style='display:none;'>" + vals.MID + "</td><td><a href='/datatables/editpolly.htm?mid=" + vals.MID + "&chid=" + selectchannel + "'><i class='fa fa-pencil' aria-hidden='true'></i></a></td><td><a href='#'><i class='fa fa-trash' aria-hidden='true'></i></a></td></tr>")
+                        })
+
+                        $("#showres").append("<tr><td colspan='6'><button class='allbuttons red pull-right' id='playAll'>PLAY ALL</button></td></tr>")
+
+                        $("#showres").append("<tr><td colspan='6'><button class='savebuttons pull-right' id='saveall'>SAVE ALL</button></td></tr>")
+
+
+                        var optionText = $("#tag-choice option:selected").text();
+
+                        var saveElement = document.getElementById('saveall');
+                        saveElement.onclick = function () {
+
+                            var wjt = `${window.location.protocol}//${window.location.host}/writejsontags/` + selectchannel
+                            fetch(wjt, { method: 'get', headers: getAuthHeaders() });
+
+                        }
+
+                        var element = document.getElementById('playAll');
+                        element.onclick = function () {
+                            for (i = 0; i < data.length; i++) {
+                                const url = `${window.location.protocol}//${window.location.host}/playtag`
+
+                                const tagbody = {
+                                    mid: data[i].MID
+                                }
+
+                                const headers = new Headers()
+                                headers.append('Accept', 'application/json')
+                                headers.append('Content-Type', 'application/json')
+
+                                window.AudioContext = window.AudioContext || window.webkitAudioContext;
+                                const context = new AudioContext();
+
+                                function process(Data) {
+                                    const source = context.createBufferSource();
+                                    context.decodeAudioData(Data, (buffer) => {
+                                        source.buffer = buffer;
+                                        source.connect(context.destination);
+                                        source.start(context.currentTime);
+                                    });
+                                }
+
+                                const request = new XMLHttpRequest();
+                                request.open('POST', url, true);
+                                request.responseType = 'arraybuffer';
+
+                                request.onload = function onLoad() {
+                                    const Data = request.response;
+                                    process(Data);
+                                };
+
+                                request.setRequestHeader(
+                                    'Content-Type', 'application/json;charset=UTF-8');
+
+                                request.send(JSON.stringify(tagbody));
+
+                            }
+
+                        };
+
+                        var trash = document.getElementsByClassName("fa-trash");
+                        for (var i = 0; i < trash.length; i++) {
+
+                            trash[i].addEventListener('click', function (e) {
+                                var $row = $(this).closest("tr"), tmid = $row.find("td:hidden");
+                                const turl = `${window.location.protocol}//${window.location.host}/delpolly/` + tmid.text();
+
+                                $.ajax({
+                                    type: "GET",
+                                    contentType: "application/json",
+                                    url: turl,
+                                    data: tmid.text(),
+                                    success: function (response, status, xhr) {
+                                        console.log('Success!' + response + ', Status: ' + status + ', xhr: ' + xhr)
+                                        if (response.redirect) {
+                                            window.location = response.redirectURL;
+                                        }
+                                    },
+                                    error: function (e) {
+                                        alert("Error!")
+                                        console.log("ERROR: ", e);
+                                    }
+                                });
+
+                            })
+                        }
+
+                        var butts = document.getElementsByClassName("buttons");
+                        for (var i = 0; i < butts.length; i++) {
+                            butts[i].addEventListener('click', function (e) {
+                                const url = `${window.location.protocol}//${window.location.host}/playtag`
+
+                                var $row = $(this).closest("tr"), $voice = $row.find("td:nth-child(2)"), $ssml = $row.find("td:nth-child(1)"), mid = $row.find("td:hidden");
+
+                                const tagbody = {
+                                    mid: mid.text()
+                                }
+
+
+                                const headers = new Headers()
+                                headers.append('Accept', 'application/json')
+                                headers.append('Content-Type', 'application/json')
+
+                                window.AudioContext = window.AudioContext || window.webkitAudioContext;
+                                const context = new AudioContext();
+
+                                function process(Data) {
+                                    const source = context.createBufferSource();
+                                    context.decodeAudioData(Data, (buffer) => {
+                                        source.buffer = buffer;
+                                        source.connect(context.destination);
+                                        source.start(context.currentTime);
+                                    });
+                                }
+
+                                const request = new XMLHttpRequest();
+                                request.open('POST', url, true);
+                                request.responseType = 'arraybuffer';
+
+                                request.onload = function onLoad() {
+                                    const Data = request.response;
+                                    process(Data);
+                                };
+
+                                request.setRequestHeader(
+                                    'Content-Type', 'application/json;charset=UTF-8');
+
+                                request.send(JSON.stringify(tagbody));
+
+                            });
+
+                        }
+
+                    }
+                    else {
+                        $("#showres tr:has(td)").remove();
+                        $("#showres").append("<tr><td colspan='3'>This DDBC Tag has no messages associations</td></tr>");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
