@@ -36,7 +36,8 @@ var app = new Vue({
 		results: [],
 		resultsCount: 0,
 		progressCount: 0,
-		autoreview: false
+		autoreview: false,
+		seen: true
 	}
 })
 
@@ -72,7 +73,7 @@ const socket = io.connect(`https://${location.host}`)
 // data = {blockHash, count}
 socket.on('data-count', data => {
 	dataCounts[data.dataHash] = data.count
-	
+
 })
 
 socket.on('search-count-un', data => {
@@ -88,7 +89,11 @@ socket.on('search-count-un', data => {
 		app.resultsCount = data.nc
 })
 
+//document.onload = search()
+
 document.onload = search()
+
+
 
 // https://stackoverflow.com/questions/2901102/how-to-print-a-number-with-commas-as-thousands-separators-in-javascript
 function commaFormatNumber(x) {
@@ -173,8 +178,8 @@ function search() {
 	fetch(url)
 		.then(res => res.json())
 		.then(json => {
-
-			//console.log(json.length)
+			console.log("main results")
+			console.log(json)
 
 			app.progressCount = parseInt(app.filter.offset) + json.length
 			json.forEach(obj => {
@@ -187,14 +192,12 @@ function search() {
 					formatUTF8(obj)
 				}
 				obj.tags = decodeTagString(obj.tags)
+				//console.log(obj.id)
 			})
 
 			app.results = json
-
-			// this doesn't work without a setTimeout
-			setTimeout(() => window.scrollTo(0, prevScrollHeight), 0)
-
-		})	
+			//setTimeout(() => window.scrollTo(0, prevScrollHeight), 0)
+		})
 }
 
 function encodeTagsString(tags) {

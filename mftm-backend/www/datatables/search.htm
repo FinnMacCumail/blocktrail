@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>mftm search</title>
     <meta charset="UTF-8">
@@ -65,45 +66,46 @@
                         <div class="card-body">
                             <h4 class="card-title">Blockchain Query</h4>
                             <form id="query-form" method="GET" action="">
-                                
+
 
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text" id="tags"><i class="fa fa-tags"
                                                 aria-hidden="true"></i></span>
                                     </div>
-                                   
+
                                     <div class="form-item">
-                                            <div class="select-wrap">
-                                        <select v-model="filter.tags" name="query-tags" id="select" class="custom-select tddl" required>
-                                            <option selected value="">tags</option>
-                                            <option value="ad">ad</option>
-                                            <option value="ascii-art">ascii-art</option>
-                                            <option value="birthday">birthday</option>
-                                            <option value="chat">chat</option>
-                                            <option value="code">code</option>
-                                            <option value="conspiracy">conspiracy</option>
-                                            <option value="emoticon">emoticon</option>
-                                            <option value="eulogy">eulogy</option>
-                                            <option value="favorite">favorite</option>
-                                            <option value="hello">hello</option>
-                                            <option value="holiday">holiday</option>
-                                            <option value="insult">insult</option>
-                                            <option value="link">link</option>
-                                            <option value="love">love</option>
-                                            <option value="marriage">marriage</option>
-                                            <option value="meme">meme</option>
-                                            <option value="meta">meta</option>
-                                            <option value="poetry">poetry</option>
-                                            <option value="quote">quote</option>
-                                            <option value="religion">religion</option>
-                                            <option value="satoshi">satoshi</option>
-                                            <option value="signature">signature</option>
-                                            <option value="test">test</option>
-                                            <option value="tribute">tribute</option>
-                                            <option value="xss">xss</option>
-                                        </select>
-                                    </div>
+                                        <div class="select-wrap">
+                                            <select v-model="filter.tags" name="query-tags" id="select"
+                                                class="custom-select tddl" required>
+                                                <option selected value="">tags</option>
+                                                <option value="ad">ad</option>
+                                                <option value="ascii-art">ascii-art</option>
+                                                <option value="birthday">birthday</option>
+                                                <option value="chat">chat</option>
+                                                <option value="code">code</option>
+                                                <option value="conspiracy">conspiracy</option>
+                                                <option value="emoticon">emoticon</option>
+                                                <option value="eulogy">eulogy</option>
+                                                <option value="favorite">favorite</option>
+                                                <option value="hello">hello</option>
+                                                <option value="holiday">holiday</option>
+                                                <option value="insult">insult</option>
+                                                <option value="link">link</option>
+                                                <option value="love">love</option>
+                                                <option value="marriage">marriage</option>
+                                                <option value="meme">meme</option>
+                                                <option value="meta">meta</option>
+                                                <option value="poetry">poetry</option>
+                                                <option value="quote">quote</option>
+                                                <option value="religion">religion</option>
+                                                <option value="satoshi">satoshi</option>
+                                                <option value="signature">signature</option>
+                                                <option value="test">test</option>
+                                                <option value="tribute">tribute</option>
+                                                <option value="xss">xss</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="input-group mb-3">
@@ -116,11 +118,11 @@
                                             placeholder="Search" aria-label="search" aria-describedby="search">
                                     </div>
                                 </div>
-                                
+
                                 <div class="form-group">
                                     <button id="filter-button" type="button" class="btn btn-primary">Search</button>
                                 </div>
-                               
+
 
                             </form>
                         </div>
@@ -129,7 +131,7 @@
 
                 </div>
                 <div class="col">
-                    <div class="pdetails">
+                    <div class="pdetails" v-if="seen">
                         <div class="form-group">
                             <div id="results-count"><label for="results-count" class="form-check-label">{{
                                     commaFormatNumber(progressCount) }} / <span class="badge badge-secondary">{{
@@ -186,7 +188,7 @@
                                             <div class="line-item">tx: <a
                                                     :href='"https://blockchain.info/tx/" + result.transaction_hash'
                                                     target='_blank'> {{ result.transaction_hash }} </a></div>
-                                           
+
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i
@@ -231,7 +233,14 @@
     <script src="/socket.io/socket.io.js"></script>
     <script type="text/javascript" src="../auth.js"></script>
     <script type="text/javascript" src="datatablesjs/main.js"></script>
-    
+
+    <script type="text/javascript">
+        // $(document).load(function () {
+            
+        // });
+        
+    </script>
+
 </body>
 
 </html>

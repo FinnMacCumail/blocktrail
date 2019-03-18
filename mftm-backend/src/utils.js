@@ -243,8 +243,10 @@ function buildSQLSelectQuery(params, connection) {
 }
 
 function buildAll(params, connection) {
-	let query = `SELECT 'address_messages_unique' as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` +
-		`FROM address_messages_unique `
+	let query = 'SELECT "address_messages_unique" as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, address_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data, `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` ' +
+		`FROM address_messages_unique ` +
+		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `address_messages_unique`.`id` ' +
+		'left join `TTS` on `TTS`.`MID` = `mftm-Mess`.`MID` '
 		if (params.search ||
 			params.tags ||
 			typeof params.block_height !== 'undefined') {
@@ -263,8 +265,10 @@ function buildAll(params, connection) {
 	
 		}
 		query += `UNION ` 
-		query += `SELECT 'coinbase_messages_unique' as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
-		query += `FROM coinbase_messages_unique ` 
+		query += 'SELECT "coinbase_messages_unique" as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, coinbase_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data , `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` '
+		query += `FROM coinbase_messages_unique ` +
+		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `coinbase_messages_unique`.`id` ' +
+		'left join `TTS` on `TTS`.`MID` = `mftm-Mess`.`MID` '
 		if (params.search ||
 			params.tags ||
 			typeof params.block_height !== 'undefined') {
@@ -283,26 +287,27 @@ function buildAll(params, connection) {
 	
 		}
 		query +=`UNION ` 
-		query += `SELECT 'op_return_address_messages_unique' as db, block_height, block_hash, block_timestamp, transaction_hash, data_hash, id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
-		query += `FROM op_return_address_messages_unique `
+		query += 'SELECT "op_return_address_messages_unique" as db, block_height, block_hash, block_timestamp, transaction_hash, data_hash, op_return_address_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data, `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` ' 
+		query += `FROM op_return_address_messages_unique ` +
+		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `op_return_address_messages_unique`.`id` ' +
+		'left join `TTS` on `TTS`.`MID` = `mftm-Mess`.`MID` '
+		if (params.search ||
+			params.tags ||
+			typeof params.block_height !== 'undefined') {
 
-	if (params.search ||
-		params.tags ||
-		typeof params.block_height !== 'undefined') {
+			query += `WHERE `
 
-		query += `WHERE `
+			if (params.search) {
+				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+			}
 
-		if (params.search) {
-			query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+			if (params.tags) {
+				query += `tags LIKE '%${params.tags}%' `
+			}
+
+			query = query.replace(/AND $/, '')
+
 		}
-
-		if (params.tags) {
-			query += `tags LIKE '%${params.tags}%' `
-		}
-
-		query = query.replace(/AND $/, '')
-
-	}
 
 	query += `order by block_height `
 	if (params.limit) {
@@ -310,9 +315,10 @@ function buildAll(params, connection) {
 	}
 	query += ';'
 
-	//console.log(query)
+	console.log(query)
 	return query
 }
+
 
 function unionCount(params, connection) {
 	let query = `SELECT COUNT(*) as namesCount FROM  (`
@@ -397,6 +403,24 @@ function buildSQLUpdateQuery(params, connection) {
 	query += `WHERE \`data\` = ${connection.escape(params.data)};`
 	return query
 }
+
+
+// function getchaninfo(params, connection) {		
+
+// 	let query = 'select TTS.VoiceId, TTS.SSML, TagGroup.TagName, `mftm-Mess`.`MID` from TTS ' +
+// 	'left join `mftm-Mess` ' +
+// 	'on TTS.MID = `mftm-Mess`.`MID` ' +
+// 	`left join TTS_TAG ` +
+// 	`on TTS_TAG.TTSID = TTS.TTSID ` +
+// 	`left join TagGroup ` +
+// 	`on TagGroup.TagGroupID = TTS_TAG.TAGID ` +
+// 	'where `mftm-Mess`.`ID` = ' + params.id +
+// 	`;`
+
+// 	console.log(query)
+
+// 	return query;	
+// }
 
 // some people format the data they save in the blockchain neatly into 20 byte
 // sections to fit in the size of each address. If they do that, and we concatenate

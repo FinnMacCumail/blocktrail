@@ -182,6 +182,7 @@ app.get('/api/datatables/search.htm', (req, res) => {
 	// query the database to count the number of results
 	// df - changed the query here to count the number of results from the UNION
 	dbPool.getConnection((err, connection) => {
+		//console.log(req.query)
 		const countQuery = utils.unionCount(req.query, connection)
 		connection.query(countQuery, (error, results, fields) => {
 			var nc = results[0].namesCount
@@ -190,6 +191,26 @@ app.get('/api/datatables/search.htm', (req, res) => {
 		})
 	})
 })
+
+// app.get('/api/getchannels/:id', (req, res) => {
+// 	//const params.id = req.params.id;
+// 	var params = { id: req.params.id }
+// 	dbPool.getConnection((err, connection) => {
+
+// 		var query = utils.getchaninfo(params, connection)
+// 		//console.log(`[mysql] ${query2}`)
+// 		connection.query(query, (error, results) => {
+// 			if (error) {
+// 				throw error
+// 				res.sendStaus(504)
+// 				connection.release()
+// 			} else {
+// 				connection.release()
+// 				res.send(results)
+// 			}
+// 		})
+// 	});
+// })
 
 // d.f deleted ref to /api/review once tested
 // copy of POST requests to the old /api/review handler - can change database state
