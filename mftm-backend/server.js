@@ -147,10 +147,10 @@ app.get('/api/datatables/search.htm', (req, res) => {
 	//console.log(req.query)
 
 	dbPool.getConnection((err, connection) => {
-		req.query.limit = 5 // set the limit here
+		//req.query.limit = 5 // set the limit here
 		const query = utils.buildAll(req.query, connection)
 
-		//console.log(`[mysql] ${query}`)
+		console.log(`[mysql] ${query}`)
 		connection.query(query, (error, results, fields) => {
 			if (error) {
 				throw error
@@ -160,20 +160,21 @@ app.get('/api/datatables/search.htm', (req, res) => {
 				// use the original tables to count the number of times each
 				// message appears in the blockchain and use socket.io to
 				// stream the results to the client with the 'data-count' event
-				utils.getDataCounts(
-					req.query.table.replace(/_unique$/, ''),
-					results.map(x => x.data_hash),
-					connection,
-					function eachCount(err, dataHash, count) {
-						if (err) throw err
-						io.emit('data-count', { dataHash, count })
-					},
-					function done(err) {
-						if (err) throw err
-						connection.release()
-						res.send(results)
-					}
-				)
+				// utils.getDataCounts(
+				// 	req.query.table.replace(/_unique$/, ''),
+				// 	results.map(x => x.data_hash),
+				// 	connection,
+				// 	function eachCount(err, dataHash, count) {
+				// 		if (err) throw err
+				// 		io.emit('data-count', { dataHash, count })
+				// 	},
+				// 	function done(err) {
+				// 		if (err) throw err
+				// 		connection.release()
+				// 		res.send(results)
+				// 	}
+				// )
+				res.send(results)
 			}
 		})
 	})
@@ -181,15 +182,15 @@ app.get('/api/datatables/search.htm', (req, res) => {
 
 	// query the database to count the number of results
 	// df - changed the query here to count the number of results from the UNION
-	dbPool.getConnection((err, connection) => {
-		//console.log(req.query)
-		const countQuery = utils.unionCount(req.query, connection)
-		connection.query(countQuery, (error, results, fields) => {
-			var nc = results[0].namesCount
-			io.emit('search-count-un', { nc, clientId: req.query.clientId })
-			connection.release()
-		})
-	})
+	// dbPool.getConnection((err, connection) => {
+	// 	//console.log(req.query)
+	// 	const countQuery = utils.unionCount(req.query, connection)
+	// 	connection.query(countQuery, (error, results, fields) => {
+	// 		var nc = results[0].namesCount
+	// 		io.emit('search-count-un', { nc, clientId: req.query.clientId })
+	// 		connection.release()
+	// 	})
+	// })
 })
 
 // app.get('/api/getchannels/:id', (req, res) => {

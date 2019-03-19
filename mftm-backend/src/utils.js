@@ -243,6 +243,22 @@ function buildSQLSelectQuery(params, connection) {
 }
 
 function buildAll(params, connection) {
+	
+	let pageNumber = params.offset 
+	let pageSize = 25;
+	//offset = (page - 1) * itemsPerPage
+	var endRow = 0;
+	let startRow = ((pageNumber -1) * pageSize) +1
+	if(params.offset!=0) {
+		endRow = pageNumber * pageSize
+	}
+	else {
+		endRow = 25
+	}
+    
+	
+	console.log(startRow + " " + endRow)
+
 	let query = 'SELECT "address_messages_unique" as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, address_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data, `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` ' +
 		`FROM address_messages_unique ` +
 		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `address_messages_unique`.`id` ' +
@@ -310,9 +326,12 @@ function buildAll(params, connection) {
 		}
 
 	query += `order by block_height `
-	if (params.limit) {
-		query += `LIMIT ${params.offset ? Math.max(parseInt(params.offset), 0) + ',' : ''}${params.limit}`
-	}
+	// if (params.limit) {
+	// 	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}${endRow}`
+	// }
+
+	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}${endRow}`
+
 	query += ';'
 
 	console.log(query)

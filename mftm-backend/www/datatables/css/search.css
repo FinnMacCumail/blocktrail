@@ -112,3 +112,32 @@
 .tddl {
 	margin-bottom: 0px;
 }
+
+.loading, .bottomloading {
+  text-align: center;
+  position: absolute;
+  color: #fff;
+  z-index: 9;
+  background: #5c4084;
+  padding: 8px 18px;
+  border-radius: 5px;
+  /* left: calc(50% - 45px);
+	top: calc(50% - 18px); */
+	position: -webkit-sticky;
+  position: sticky;
+  bottom: 1rem;
+  align-self: flex-end;
+}
+
+.bottomloading {
+	left: calc(50% - 45px);
+	top: calc(90% - 18px);
+}
+
+.fade-enter-active, .bottomfade-enter-active, .fade-leave-active, .bottomfade-leave-active {
+  transition: opacity 0.5s;
+}
+
+.fade-enter, .bottomfade-enter, .fade-leave-to, .bottomfade-leave-to  {
+  opacity: 0;
+}

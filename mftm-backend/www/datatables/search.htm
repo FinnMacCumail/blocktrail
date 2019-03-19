@@ -120,10 +120,9 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <button id="filter-button" type="button" class="btn btn-primary">Search</button>
+                                    <button id="filter-button" type="button" class="btn btn-primary"
+                                        v-on:click="search">Search</button>
                                 </div>
-
-
                             </form>
                         </div>
                     </div>
@@ -131,21 +130,32 @@
 
                 </div>
                 <div class="col">
-                    <div class="pdetails" v-if="seen">
+                    <div class="pdetails">
+
+                        <transition name="fade">
+                            <div class="loading" v-show="loading">
+                                <span class="fa fa-spinner fa-spin"></span> Loading
+                            </div>
+                        </transition>
+
+                        <transition name="bottomfade">
+                                <div class="bottomloading" v-show="bottomloading">
+                                    <span class="fa fa-spinner fa-spin"></span> Loading
+                                </div>
+                            </transition>
+
+
                         <div class="form-group">
                             <div id="results-count"><label for="results-count" class="form-check-label">{{
-                                    commaFormatNumber(progressCount) }} / <span class="badge badge-secondary">{{
-                                        commaFormatNumber(resultsCount) }}</span>
+                                   commaFormatNumber(progressCount) }}
                                     results</label></div>
                         </div>
                         <div class="row">
-                            <div class="col">
-                                <h3 class="pull-left">Results</h3>
-                            </div>
-                            <div class="col-2">
+
+                            <!-- <div class="col-2">
                                 <button id="next-button" type="button" class="btn btn-success">Next</button></div>
                             <div class="col">
-                                <button id="prev-button" type="button" class="btn btn-success">Previous</button></div>
+                                <button id="prev-button" type="button" class="btn btn-success">Previous</button></div> -->
 
                         </div>
 
@@ -154,7 +164,7 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <pre
-                                            class="data"><div class="card-header"><a :href="'polly.htm?id=' + result.id + '&db=' + result.db">{{ result.displayData }}</a></div></pre>
+                                            class="data"><div class="card-header"><a :href="'polly.htm?id=' + result.id + '&db=' + result.db">{{ result.displayData }} </a></div></pre>
                                         <div class="result-info">
 
                                             {{
@@ -203,7 +213,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row botrow">
+                        <!-- <div class="row botrow">
                             <div class="col">
                                 <p>Submit changes to the above database recordsets by clicking on the 'All Valid'
                                     button</p>
@@ -212,11 +222,13 @@
                                 <button id="all-valid" type="button" v-on:click="allValid()"
                                     class="btn btn-danger pull-left">All
                                     valid</button></div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
         </div>
+
+
     </div>
     <script src="https://code.jquery.com/jquery-3.3.1.min.js"
         integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
@@ -234,12 +246,6 @@
     <script type="text/javascript" src="../auth.js"></script>
     <script type="text/javascript" src="datatablesjs/main.js"></script>
 
-    <script type="text/javascript">
-        // $(document).load(function () {
-            
-        // });
-        
-    </script>
 
 </body>
 
