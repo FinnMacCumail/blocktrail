@@ -33,21 +33,9 @@
         </span>
 
         &nbsp;
-        <!-- <div class="line-item">
-              block: <a :href='"https://blockchain.info/block-height/" + result.block_height' target='_blank'>{{ result.block_height }} </a>
-            </div>
-            <div class="line-item">
-              tx:
-              <a  href='"https://blockchain.info/tx/" + result.transaction_hash' target='_blank'>{{ result.transaction_hash }}</a>
-            </div>
 
-            <div class="line-item">
-              
-              <a href='"recordview.html?id=" + result.id + "&db=" + result.db'>view recordset</a>
-              
-        </div>-->
 
-        <!-- <Polly v-bind:Polly="result"></Polly> -->
+        <Polly v-bind:Polly="result"></Polly>
 
         <div class="input-group">
           <div class="input-group-prepend">
@@ -63,7 +51,7 @@
           ></textarea>
         </div>
 
-        <span v-if="typeof result.format !== 'undefined'">
+        <!-- <span v-if="typeof result.format !== 'undefined'">
           format:
           <input
             type="checkbox"
@@ -71,7 +59,7 @@
             @change="formatUTF8(result); updateRecord('format', result);"
           >
           &nbsp;
-        </span>
+        </span> -->
 
         <!-- <div class="input-group mb-3">
                                             <div class="input-group-prepend">
@@ -81,16 +69,24 @@
                                             <input type="text" v-model='result.tags'
                                                 @change="updateRecord('tags', result)" class="form-control">
         </div>-->
+
+
       </div>
     </div>
   </div>
 </template>
 
 <script>
+
+import Polly from "./Polly.vue";
+
 export default {
   name: "Result",
   props: {
     result: Object
+  },
+  components: {
+    Polly
   }
 };
 </script>

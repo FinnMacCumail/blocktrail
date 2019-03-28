@@ -1,6 +1,6 @@
 <template>
   <div id="results">
-    <result v-for="result in Results" :result="result" :key="result.id"></result>
+    <result v-for="result in Results" :result="result" :key="result.block_hash"></result>
    </div>
 </template>
 

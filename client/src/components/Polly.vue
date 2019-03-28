@@ -302,7 +302,7 @@
             </div>
           </div>
         </div>
-        <div contenteditable="true" class="editor"></div>
+        <div contenteditable="true" class="editor">{{ Polly.SSML }}</div>
         <div class="output-wrapper">
           <div class="output"></div>
         </div>
@@ -451,7 +451,7 @@ export default {
   name: "Polly",
   //props: ["result"],
   props: {
-          result: Object
+          Polly: Object
       },
 // props: {
 // MID:Number,
@@ -555,21 +555,26 @@ export default {
     },
 
     toggleSpeedMenu() {
-            $(".choose-speed").toggle("fast");
-        },
-        toggleBreathMenu() {
-            $(".choose-breathSpeed").toggle("fast");
-        },
-        toggleTimbre() {
-            $(".choose-timbre").toggle("slow");
-        },
-        toggleVolume() {
-            $(".choose-volume").toggle("slow");
-        },
-        toggleDelay() {
-            $(".choose-delay").toggle("slow");
-        },
-        parseSsml() {
+        $(".choose-speed").toggle("fast");
+    },
+
+    toggleBreathMenu() {
+        $(".choose-breathSpeed").toggle("fast");
+    },
+
+    toggleTimbre() {
+        $(".choose-timbre").toggle("slow");
+    },
+
+    toggleVolume() {
+        $(".choose-volume").toggle("slow");
+    },
+
+    toggleDelay() {
+      $(".choose-delay").toggle("slow");
+    },
+
+    parseSsml() {
             var html = $(".editor").html();
             var $newContent = $("<p/>");
 
@@ -693,11 +698,17 @@ export default {
                 return '<prosody volume="x-loud">' + this.innerHTML + "</prosody>";
             })
             return $newContent;
-        }
+        },
+
+    
+    sendSsml() {
+       var tempval = ssml.helpers.parseSsml();
+        //console.log(this)
+        return "<speak>" + tempval[0].innerHTML + "</speak>";
+    }
   },
   mounted() {
-     //$(".editor").append("<p>" + this.Polly.utf8_data + "</p>");
-    //alert(this.Polly)
+     //$(".editor").append("<p>{{ Polly.id }}</p>");    
   }
 };
 
