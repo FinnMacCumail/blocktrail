@@ -451,7 +451,7 @@ export default {
   name: "Polly",
   //props: ["result"],
   props: {
-          Polly: Object
+          result: Object
       },
 // props: {
 // MID:Number,
