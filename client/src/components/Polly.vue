@@ -2,47 +2,22 @@
   <div class="container">
     <div class="row">
       <div class="col">
-        <select id="first-choice" class="custom-select" @change="onFirstChange($event)">
-          <option value="Chinese Mandarin">Chinese Mandarin</option>
-          <option value="Danish">Danish</option>
-          <option value="Dutch">Dutch</option>
-          <option value="Australian English">English, Australian</option>
-          <option selected value="British English">
-            English,
-            British
-          </option>
-          <option value="Indian English">English, Indian</option>
-          <option value="US English">English, US</option>
-          <option value="Welsh English">English, Welsh</option>
-          <option value="French">French</option>
-          <option value="Canadian French">French, Canadian</option>
-          <option value="German">German</option>
-          <option value="Indian English">Hindi</option>
-          <option value="Icelandic">Icelandic</option>
-          <option value="Italian">Italian</option>
-          <option value="Japanese">Japanese</option>
-          <option value="Korean">Korean</option>
-          <option value="Norwegian">Norwegian</option>
-          <option value="Polish">Polish</option>
-          <option value="Portuguese">Portuguese</option>
-          <option value="Brazilian Portuguese">
-            Portuguese,
-            Brazilian
-          </option>
-          <option value="Romanian">Romanian</option>
-          <option value="Russian">Russian</option>
-          <option value="Castilian Spanish">Spanish, Castilian</option>
-          <option value="Mexican Spanish">Spanish, Mexican</option>
-          <option value="US Spanish">Spanish, US</option>
-          <option value="Swedish">Swedish</option>
-          <option value="Welsh">Welsh</option>
+        <!-- <select id="first-choice" class="custom-select" @change="onFirstChange($event)"> -->
+        <select class="form-control" @change="handleChange" v-model="selectValue">
+          <option
+            v-for="(selectValue, index) in selectValues"
+            :value="selectValue"
+            :key="index"
+          >{{ DisplayValues[index] }}</option>          
         </select>
       </div>
       <div class="col">
-        <select id="second-choice" class="custom-select" v-model="Polly.VoiceId" :ref="'sc'+ this.Polly.db + '-' + this.Polly.id">
-          <option>Emma</option>
-          <option>Brian</option>
-          <option>Amy</option>
+        <select class="custom-select" v-model="VoiceSelect" id="second-choice" @change="changeVoice()">
+          <option
+            v-for="secondarySelectValue in secondarySelectValues"
+            :value="secondarySelectValue"
+            :key="secondarySelectValue" :selected="VoiceSelect"
+          >{{ secondarySelectValue }}  </option>
         </select>
       </div>
     </div>
@@ -206,7 +181,14 @@
           <div class="row">
             <div class="col-sm">
               <div class="choose-timbre toggle-visible">
-                <div
+                <vue-slider
+                    ref="slider"
+                    v-model="timbrevalue"
+                    v-bind="timbreoptions"
+                  ></vue-slider>
+                  <h1>{{ timbrevalue }}</h1>
+                
+                <!-- <div
                   id="storlekslider"
                   class="toolbar"
                   :ref="'storlekslider' + Polly.id + '-' + Polly.db"
@@ -217,7 +199,7 @@
                   placeholder=".form-control-sm"
                   name="storlek"
                   id="storlek_testet"
-                >
+                > -->
                 <button
                   class="buttons orange action-button"
                   @click="timbre"
@@ -230,14 +212,22 @@
           <div class="row toolbar">
             <div class="col-sm">
               <div class="choose-delay toggle-visible">
-                <div id="delayslider" class="toolbar"></div>
+
+                <vue-slider
+                    ref="slider"
+                    v-model="delayvalue"
+                    v-bind="delayoptions"
+                  ></vue-slider>
+                  <h1>{{ delayvalue }}</h1>
+
+                <!-- <div id="delayslider" class="toolbar"></div>
                 <input
                   type="text"
                   class="sliderinput"
                   placeholder=".form-control-sm"
                   name="delay"
                   id="delay"
-                >
+                > -->
                 <button
                   class="buttons orange action-button"
                   @click="insertDelay"
@@ -298,7 +288,7 @@
             </div>
           </div>
         </div>
-        <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db">
+        <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()" @blur="highlightContent">
           <!-- <span v-if="this.Polly.SSML">{{ this.Polly.SSML }}</span>
           <span v-else>{{ this.Polly.displayData }}</span>-->
         </div>
@@ -320,117 +310,24 @@
             </div>
           </div>
         </div>
-        <div class="row">
+        <!-- <div class="row">
           <div class="col">
             <a href="https://docs.aws.amazon.com/polly/latest/dg/supported-ssml.html">
               Information
               about SSML Tags...
             </a>
           </div>
-        </div>
+        </div> -->
 
         <div class="row tagbox">
           <div class="col-md-9">
+
             <h3>DDBC channels</h3>
-            <!-- Default inline 1-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="love"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline1">Love</label>
-            </div>
-
-            <!-- Default inline 2-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="adverts"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline2">Adverts</label>
-            </div>
-
-            <!-- Default inline 3-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="tales"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline3">Tales</label>
-            </div>
-
-            <!-- Default inline 4-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="hello-world"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline4">Hello World</label>
-            </div>
-
-            <!-- Default inline 5-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="memorials"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline5">Memorials</label>
-            </div>
-
-            <!-- Default inline 5-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="poetry"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline6">Poetry</label>
-            </div>
-
-            <!-- Default inline 5-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="shout-out"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline7">Shout Out</label>
-            </div>
-
-            <!-- Default inline 5-->
-            <div class="custom-control custom-radio custom-control-inline">
-              <input
-                type="radio"
-                class="custom-control-input"
-                :id="this.Polly.id"
-                value="faith"
-                v-model="Polly.TagName"
-              >
-              <label class="custom-control-label" for="defaultInline8">Faith</label>
-            </div>
+            <radio :selectedUserRating="Polly.TagName"></radio>
           </div>
 
           <div class="col-md-3">
-            <!-- {{ this.Polly.TagName }}, {{ this.Polly.annotation }} -->
+            
             <button class="buttons red bottomdiv" id="saveButton" @click="save">SAVE</button>
           </div>
         </div>
@@ -440,11 +337,102 @@
 </template>
 
 <script>
+import Radio from './Radio.vue'
+import VueSlider from 'vue-slider-component'
+import 'vue-slider-component/theme/default.css'
+
 export default {
   name: "Polly",
   //props: ["result"],
   props: {
     Polly: Object
+  },
+  data() {
+    return {
+      selectValues:  ["Danish", "Dutch", "Australian English", "British English", "Indian English", "US English", "Welsh English", "French", "Canadian French", "German", "Indian English", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Brazilian Portuguese", "Romanian", "Russian", "Castilian Spanish", "Mexican Spanish", "US Spanish", "Swedish", "Welsh"],
+      DisplayValues: ["Danish", "Dutch", "English, Australian", "English, British", "English, Indian", "English, US", "English, Welsh", "French", "French, Canadian", "German", "Hindi", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Portuguese, Brazilian", "Romanian", "Russian", "Spanish, Castilian", "Spanish, Mexican", "Spanish, US", "Swedish", "Welsh"],
+
+      secondarySelectValues: [],
+      LanguageName: '',
+      VoiceSelect: this.Polly.VoiceId,
+      selectValue: 'British English',
+      delayvalue: 0,
+      delayoptions: {
+        dotSize: 14,
+        width: 'auto',
+        height: 4,
+        direction: 'ltr',
+	      data: null,
+        min: 0,
+        max: 10,
+        interval: 1,
+        disabled: false,
+        clickable: true,
+        duration: 0.5,
+        adsorb: false,
+        lazy: false,
+        tooltip: 'focus',
+        tooltipPlacement: 'top',
+        tooltipFormatter: void 0,
+        useKeyboard: false,
+        enableCross: true,
+        fixed: false,
+        minRange: void 0,
+        maxRange: void 0,
+        order: true,
+        marks: false,
+        dotOptions: void 0,
+        process: true,
+        dotStyle: void 0,
+        railStyle: void 0,
+        processStyle: void 0,
+        tooltipStyle: void 0,
+        stepStyle: void 0,
+        stepActiveStyle: void 0,
+        labelStyle: void 0,
+        labelActiveStyle: void 0,
+      },
+      timbrevalue: 0,
+      timbreoptions: {
+        dotSize: 14,
+        width: 'auto',
+        height: 4,
+        direction: 'ltr',
+	      data: null,
+        min: -50,
+        max: 100,
+        interval: 1,
+        disabled: false,
+        clickable: true,
+        duration: 0.5,
+        adsorb: false,
+        lazy: false,
+        tooltip: 'focus',
+        tooltipPlacement: 'top',
+        tooltipFormatter: void 0,
+        useKeyboard: false,
+        enableCross: true,
+        fixed: false,
+        minRange: void 0,
+        maxRange: void 0,
+        order: true,
+        marks: false,
+        dotOptions: void 0,
+        process: true,
+        dotStyle: void 0,
+        railStyle: void 0,
+        processStyle: void 0,
+        tooltipStyle: void 0,
+        stepStyle: void 0,
+        stepActiveStyle: void 0,
+        labelStyle: void 0,
+        labelActiveStyle: void 0,
+      }
+    };
+  },
+  components: {
+    "radio": Radio,
+    VueSlider
   },
   computed: {},
   methods: {
@@ -461,14 +449,14 @@ export default {
     },
 
     markTimbre(className) {
-      var addtim = $("#storlek_testet").val();
+      //var addtim = $("#storlek_testet").val();
       document.execCommand(
         "insertHTML",
         false,
         "<span class='" +
           className +
           "' data-last-value='" +
-          addtim +
+          this.timbrevalue +
           "'>" +
           document.getSelection() +
           "</span/>"
@@ -476,16 +464,17 @@ export default {
     },
 
     insertDelay() {
-      var tmDelay = $("#delay").val();
+      //var tmDelay = $("#delay").val();
       document.execCommand(
         "insertHTML",
         false,
         "<i class='fa fa-clock-o' contenteditable='false' data-last-value='" +
-          tmDelay +
+          this.delayvalue +
           "'/>"
       );
-      $("#delayslider").slider("value", 0);
-      $("#delay").val(0);
+      //$("#delayslider").slider("value", 0);
+      //$("#delay").val(0);
+      this.delayvalue = 0;
       this.toggleDelay();
     },
 
@@ -518,8 +507,9 @@ export default {
 
     timbre() {
       this.markTimbre("timbre");
-      $("#storlekslider").slider("value", 0);
-      $("#storlek_testet").val(0);
+      // $("#storlekslider").slider("value", 0);
+      // $("#storlek_testet").val(0);
+      this.timbrevalue = 0;
       $(".choose-timbre").toggle("slow");
     },
 
@@ -723,42 +713,53 @@ export default {
       //console.log(this)
       return "<speak>" + tempval[0].innerHTML + "</speak>";
     },
-    onFirstChange(event) {
-      console.log(event.target.value);
-      var url = `${window.location.protocol}//${window.location.host}/api/awsdll`;
+    save() {
+      console.log("save button clicked");
+      this.$emit("sendresult");
+      //console.log(this.Polly)
+    },
+    handleChange: function() {
+      var url = `${window.location.protocol}//${
+        window.location.host
+      }/api/awsdll`;
+      var dropdown = event.target.value;
+      this.secondarySelectValues = [];
 
-      var $dropdown = event.target.value;
+       var self = this;
+
       $.getJSON(url, function(data) {
-        console.log(data);
-        var key = $dropdown;
-        var vals = [];
+        console.log(data.Voices);
+        var key = dropdown;
 
         $.each(data.Voices, function(eachkey, entry) {
           switch (key) {
             case entry.LanguageName:
-              vals.push(entry.Name);
+              self.secondarySelectValues.push(entry.Name);              
+              self.VoiceSelect = self.secondarySelectValues[0];
+              self.$emit('voiceUpdated',self.VoiceSelect)
+              //console.log(self.VoiceSelect)
               break;
-            case "base":
-              vals = ["Please choose from above"];
           }
         });
-
-        //let sec = 'sc'+ this.Polly.db + '-' + this.Polly.id
-        //console.log(this.$refs[sec]);
-        //console.log(sec)
-      //   var $secondChoice = $("#second-choice");
-      //   $secondChoice.empty();
-      //   $.each(vals, function(index, value) {
-      //     $secondChoice.append("<option>" + value + "</option>");
-      //   });
-
-         console.log(vals);
       });
+      
+      //console.log(vals);
     },
-    save() {
-      console.log("save button clicked")
-      this.$emit('sendresult')
-      //console.log(this.Polly)
+    content () {
+      var html = ''
+      if(this.Polly.SSML) {        
+          html += this.Polly.SSML         
+      }
+      else {        
+          html += this.Polly.displayData        
+      }
+      return html
+    },
+    highlightContent (evt) {
+      console.log(evt.target.innerHTML)
+    },
+    changeVoice() {
+      this.$emit('voiceUpdated',this.VoiceSelect)
     }
   },
   mounted() {
@@ -781,15 +782,64 @@ export default {
       document.execCommand("insertHTML", false, text);
     });
 
-    if (this.Polly.SSML) {
-      //document.execCommand("insertHTML", false, text);
-      this.$refs[edref].append("<p>" + this.Polly.SSML + "</p>");
-    } else {
-      this.$refs[edref].append("<p>" + this.Polly.displayData + "</p>");
-    }
+    // if (this.Polly.SSML) {
+    //   this.$refs[edref].append("<p>" + this.Polly.SSML + "</p>");
+    // } else {
+    //   this.$refs[edref].append("<p>" + this.Polly.displayData + "</p>");
+    // }
 
     this.initsliders();
+
+  
+    if(this.Polly.VoiceId){
+      var url = `${window.location.protocol}//${window.location.host}/api/awsdll`;
+      var dropdown = this.Polly.VoiceId;
+      this.secondarySelectValues = [];
+      var self = this;
+      $.getJSON(url, function(data) {
+        var key = dropdown;
+        $.each(data.Voices, function(eachkey, entry) {
+          switch (key) {
+            case entry.Name:
+              self.selectValue = entry.LanguageName;
+              self.secondarySelectValues.push(entry.Name);              
+              self.VoiceSelect = self.Polly.VoiceId;              
+              break;
+          }
+        });
+      });
+    }
+    else {
+      var url = `${window.location.protocol}//${
+        window.location.host
+      }/api/awsdll`;
+
+      this.secondarySelectValues = [];
+      
+      var self = this;
+
+      $.getJSON(url, function(data) {
+        var key = "British English";
+
+        $.each(data.Voices, function(eachkey, entry) {
+          switch (key) {
+            case entry.LanguageName:
+              self.secondarySelectValues.push(entry.Name);              
+              self.VoiceSelect = self.secondarySelectValues[0];             
+              break;
+          }
+        });
+      });
+    }
+
   }
+  // watch: {
+  //   VoiceSelect: function(newRating, oldRating) {
+  //     console.log("this is called in Polly vue")
+  //     console.log(newRating)
+  //       this.$emit('voiceUpdated', newRating)
+  //   }
+  // }
 };
 </script>
 

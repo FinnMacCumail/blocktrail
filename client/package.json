@@ -10,7 +10,8 @@
   "dependencies": {
     "axios": "^0.18.0",
     "moment": "^2.24.0",
-    "vue": "^2.6.6"
+    "vue": "^2.6.6",
+    "vue-slider-component": "^3.0.22"
   },
   "devDependencies": {
     "@vue/cli-plugin-babel": "^3.5.0",

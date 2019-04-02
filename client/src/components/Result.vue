@@ -35,7 +35,7 @@
         &nbsp; -->
 
 
-        <Polly v-bind:Polly="result" v-on:sendresult="sendresult"></Polly>
+        <Polly v-bind:Polly="result" v-on:sendresult="sendresult" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId"></Polly>
 
         <div class="input-group">
           <div class="input-group-prepend">
@@ -145,6 +145,20 @@ export default {
     sendresult(e) {
       console.log(this.result)
       console.log("we made it to sendresult")
+    },
+    changeDisplayedRating(val) {
+      // console.log("change emit handled")
+
+      // console.log(this.result.TagName)
+
+      // console.log(val);
+
+      this.result.TagName = val; 
+    },
+    changeVoiceId(val) {
+      console.log("this is called in result")
+      console.log(val);
+      this.result.VoiceId = val;
     }
   }
 };
