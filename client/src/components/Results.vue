@@ -1,6 +1,6 @@
 <template>
   <div id="results">
-    <result v-for="(result,index) in Results" :resultdata="result" :key="index"></result>
+    <result v-for="result in Results" :resultdata="result" :key="result.transaction_hash" :is-selected="selectedItem" @selected="handleSelected($event)"></result>
    </div>
 </template>
 
@@ -13,8 +13,17 @@ export default {
   components: {
     Result
   },
-  props: ['Results']
-
+  props: ['Results'],
+  data() {
+    return {
+    selectedItem: null
+    }
+  },
+  methods: {
+    handleSelected (transaction_hash) {
+      this.selectedItem = transaction_hash;
+    }
+  }
 };
 
 </script>

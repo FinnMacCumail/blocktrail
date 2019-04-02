@@ -4,7 +4,8 @@
       <div class="data">
         <div class="card-header">
           <!-- <a href="'polly.htm?id=' + result.id + '&db=' + result.db">{{ result.displayData }} </a> -->
-          <p v-on:click="result.expanded = !result.expanded">{{ result.displayData }}</p>
+          <!-- <p v-on:click="result.expanded = !result.expanded">{{ result.displayData }}</p> -->
+          <p @click="handleClick">{{ result.displayData }}</p>
         </div>
       </div>
       <div class="result-info">
@@ -20,7 +21,8 @@
           >{{result.TagName }}</i>
         </span>
       </div>
-      <div v-show="result.expanded">
+      <!-- <div v-show="result.expanded"> -->
+        <div v-show="iAmSelected">
         <!-- {{
         $moment(result.block_timestamp).format('D/M/YY, hh:mm A') }}
         <span
@@ -89,7 +91,8 @@ import Polly from "./Polly.vue";
 export default {
   name: "Result",
   props: {
-    resultdata: Object
+    resultdata: Object,
+    isSelected: String
   },
   data() {
     return {
@@ -98,6 +101,11 @@ export default {
   },
   components: {
     Polly
+  },
+  computed: {
+    iAmSelected () {
+      return this.isSelected === this.resultdata.transaction_hash;
+    }
   },
   methods: {
     play(result) {
@@ -147,18 +155,15 @@ export default {
       console.log("we made it to sendresult")
     },
     changeDisplayedRating(val) {
-      // console.log("change emit handled")
 
-      // console.log(this.result.TagName)
-
-      // console.log(val);
 
       this.result.TagName = val; 
     },
     changeVoiceId(val) {
-      console.log("this is called in result")
-      console.log(val);
       this.result.VoiceId = val;
+    },
+    handleClick () {
+      this.$emit('selected', this.resultdata.transaction_hash)
     }
   }
 };
