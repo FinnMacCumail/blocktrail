@@ -187,19 +187,6 @@
                     v-bind="timbreoptions"
                   ></vue-slider>
                   <h1>{{ timbrevalue }}</h1>
-                
-                <!-- <div
-                  id="storlekslider"
-                  class="toolbar"
-                  :ref="'storlekslider' + Polly.id + '-' + Polly.db"
-                ></div>
-                <input
-                  class="sliderinput"
-                  type="text"
-                  placeholder=".form-control-sm"
-                  name="storlek"
-                  id="storlek_testet"
-                > -->
                 <button
                   class="buttons orange action-button"
                   @click="timbre"
@@ -212,22 +199,12 @@
           <div class="row toolbar">
             <div class="col-sm">
               <div class="choose-delay toggle-visible">
-
                 <vue-slider
                     ref="slider"
                     v-model="delayvalue"
                     v-bind="delayoptions"
                   ></vue-slider>
                   <h1>{{ delayvalue }}</h1>
-
-                <!-- <div id="delayslider" class="toolbar"></div>
-                <input
-                  type="text"
-                  class="sliderinput"
-                  placeholder=".form-control-sm"
-                  name="delay"
-                  id="delay"
-                > -->
                 <button
                   class="buttons orange action-button"
                   @click="insertDelay"
@@ -288,17 +265,16 @@
             </div>
           </div>
         </div>
-        <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()" @blur="highlightContent">
-          <!-- <span v-if="this.Polly.SSML">{{ this.Polly.SSML }}</span>
-          <span v-else>{{ this.Polly.displayData }}</span>-->
+        <!-- <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()" @blur="highlightContent"> -->
+        <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()">
         </div>
-        <div class="output-wrapper">
-          <div class="output"></div>
+        <div class="output-wrapper" v-if="this.showSSML">
+          <div class="output">{{ this.Polly.SSML }} </div>
         </div>
 
         <div class="row">
           <div class="col-sm">
-            <button class="buttons green action-button pull-left" @click="convertToSsml">
+            <button class="buttons green action-button pull-left" @click="ssmlReveal">
               Show
               SSML
               <i class="fa fa-code" aria-hidden="true"></i>
@@ -427,7 +403,9 @@ export default {
         stepActiveStyle: void 0,
         labelStyle: void 0,
         labelActiveStyle: void 0,
-      }
+      },
+      showSSML: false,
+      htmlSSML: ""
     };
   },
   components: {
@@ -435,11 +413,8 @@ export default {
     VueSlider
   },
   computed: {},
-  methods: {
-    initsliders() {
-      // console.log("initsliders called")
-      // console.log(this.$refs)
-    },
+  methods: {    
+    
     markword(className) {
       document.execCommand(
         "insertHTML",
@@ -475,6 +450,8 @@ export default {
       //$("#delayslider").slider("value", 0);
       //$("#delay").val(0);
       this.delayvalue = 0;
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
       this.toggleDelay();
     },
 
@@ -486,23 +463,33 @@ export default {
           breath +
           "' />"
       );
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
       this.toggleBreathMenu();
     },
 
     emphasis() {
       this.markword("emphasis");
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     whisper() {
       this.markword("whisper");
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     soft() {
       this.markword("soft");
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     drc() {
       this.markword("drc");
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     timbre() {
@@ -510,25 +497,35 @@ export default {
       // $("#storlekslider").slider("value", 0);
       // $("#storlek_testet").val(0);
       this.timbrevalue = 0;
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
       $(".choose-timbre").toggle("slow");
     },
 
     pitchUp() {
       this.markword("pitch-up");
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     pitchDown() {
       this.markword("pitch-down");
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     speed(pace) {
       this.markword("speed-pace-" + pace);
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
       this.toggleSpeedMenu();
     },
 
     volmue(pace) {
       this.markword("volume-" + pace);
       this.toggleVolume();
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
     },
 
     preventPastOfHtmlTags() {
@@ -541,14 +538,13 @@ export default {
         });
     },
 
-    convertToSsml() {
-      var $newContent = this.parseSsml();
-
-      $(".output").text("<speak>" + $newContent.html() + "</speak>");
-    },
-
-    passInSsml(Polly) {
-      console.log(Polly);
+    ssmlReveal() {
+      this.showSSML = ! this.showSSML;
+      
+        let edref = "vueeditor" + this.Polly.id + "-" + this.Polly.db;
+        //console.log("<speak><p>" + this.parseSsml(this.$refs[edref].innerHTML) + "</p></speak>")
+        this.$emit('changessml', this.parseSsml(this.$refs[edref].innerHTML))
+      
     },
 
     toggleSpeedMenu() {
@@ -571,12 +567,14 @@ export default {
       $(".choose-delay").toggle("slow");
     },
 
-    parseSsml() {
-      var html = $(".editor").html();
-      var $newContent = $("<p/>");
+    parseSsml(evt) {
 
+      var $newContent = $("<p/>");
       /* Wrap text */
-      $newContent.append(html);
+      //$newContent.append(html);
+      $newContent.append(evt);
+
+      //console.log($newContent[0].innerHTML)
 
       /* replace nbsp */
       $newContent.html(function(i, html) {
@@ -705,18 +703,20 @@ export default {
       $newContent.find(".volume-x-loud").replaceWith(function() {
         return '<prosody volume="x-loud">' + this.innerHTML + "</prosody>";
       });
-      return $newContent;
+
+      console.log($newContent[0].innerHTML)
+      return $newContent[0].innerHTML;
     },
 
     sendSsml() {
-      var tempval = ssml.helpers.parseSsml();
-      //console.log(this)
-      return "<speak>" + tempval[0].innerHTML + "</speak>";
+      // var tempval = this.parseSsml();
+      // console.log(tempval)
+      // return "<speak>" + tempval[0].innerHTML + "</speak>";
+     // return this.Polly.SSML;
+     this.$emit('playmessage',this.Polly)
     },
     save() {
-      console.log("save button clicked");
       this.$emit("sendresult");
-      //console.log(this.Polly)
     },
     handleChange: function() {
       var url = `${window.location.protocol}//${
@@ -746,50 +746,39 @@ export default {
       //console.log(vals);
     },
     content () {
+
+      //  the content editor is loaded with v-html data from this.htmlSSML
       var html = ''
-      if(this.Polly.SSML) {        
-          html += this.Polly.SSML         
-      }
-      else {        
-          html += this.Polly.displayData        
-      }
+      html += this.htmlSSML
       return html
     },
     highlightContent (evt) {
-      console.log(evt.target.innerHTML)
+      //console.log(evt.target.innerHTML)
+      //this.parseSsml(evt.target.innerHTML)
+      //this.$emit('changessml', evt.target.innerHTML)
     },
     changeVoice() {
       this.$emit('voiceUpdated',this.VoiceSelect)
+    },
+    geteditcontent() {
+      let db = this.Polly.db;
+      let id = this.Polly.id;
+      let edref = "vueeditor" + id + "-" + db;
+      this.htmlSSML = this.$refs[edref].innerHTML
+      //return this.$refs[edref].innerHTML
     }
   },
   mounted() {
-    // console.log(this.Polly)
 
-    //this.preventPastOfHtmlTags();
-
-    //$(".editor").append("<p>" + this.Polly.SSML + "</p>");
-    //console.log(this.$refs)
     let db = this.Polly.db;
     let id = this.Polly.id;
-
     let edref = "vueeditor" + id + "-" + db;
-    //console.log(edref)
-    //console.log(this.$refs[edref])
 
-    this.$refs[edref].addEventListener("paste", function(e) {
-      e.preventDefault();
-      var text = e.clipboardData.getData("text/plain");
-      document.execCommand("insertHTML", false, text);
-    });
-
-    // if (this.Polly.SSML) {
-    //   this.$refs[edref].append("<p>" + this.Polly.SSML + "</p>");
-    // } else {
-    //   this.$refs[edref].append("<p>" + this.Polly.displayData + "</p>");
-    // }
-
-    this.initsliders();
-
+    // this.$refs[edref].addEventListener("paste", function(e) {
+    //   e.preventDefault();
+    //   var text = e.clipboardData.getData("text/plain");
+    //   document.execCommand("insertHTML", false, text);
+    // });
   
     if(this.Polly.VoiceId){
       var url = `${window.location.protocol}//${window.location.host}/api/awsdll`;
@@ -831,15 +820,14 @@ export default {
         });
       });
     }
-
+    if(this.Polly.SSML) {      
+      
+      this.htmlSSML = this.Polly.SSML;
+    }
+    else {
+      this.htmlSSML = "<speak><p>" + this.Polly.displayData + "</p></speak>";
+    }
   }
-  // watch: {
-  //   VoiceSelect: function(newRating, oldRating) {
-  //     console.log("this is called in Polly vue")
-  //     console.log(newRating)
-  //       this.$emit('voiceUpdated', newRating)
-  //   }
-  // }
 };
 </script>
 
