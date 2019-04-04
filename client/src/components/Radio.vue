@@ -34,7 +34,7 @@
           <label class="form-check-label" for="fivestars">Faith</label>
         </div>
       </form>
-      
+      <div v-if="this.error" style="color:red;">Please select a channel.</div>
     </section>
 </template>
 
@@ -53,7 +53,10 @@ export default {
     selectedUserRating: {
       type: String,
       required: false
-    }
+    },
+    error:{
+      type: Boolean
+    } 
   },
   mounted() {
     this.userRating = this.selectedUserRating

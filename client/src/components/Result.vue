@@ -43,6 +43,7 @@
           v-on:sendresult="sendresult"
           v-on:changessml="updatessml"
           v-on:playmessage="play"
+          :error="error"
         ></Polly>
 
         <div class="input-group">
@@ -96,7 +97,9 @@ export default {
     return {
       result: { ...this.resultdata },
       // channelchange used for comparison db updates for this.TagName 
-      channelchange: ''
+      channelchange: '',
+      // radio button 'TagName', channel selected validation check
+      error: false
     };
   },
   components: {
@@ -154,7 +157,8 @@ export default {
       request.send(JSON.stringify(body));
     },
     sendresult() {
-      console.log(this.result);
+
+      if(this.result.TagName) {
 
       const tagurl = `${window.location.protocol}//${window.location.host}/api/savetags`
 
@@ -190,6 +194,11 @@ export default {
       });
 
       this.$emit("selected", null);
+      } else {
+        console.log("error detected")
+        this.error = true
+        console.log(this.error)
+      }
     },
     changeDisplayedRating(val) {
       this.result.TagName = val;

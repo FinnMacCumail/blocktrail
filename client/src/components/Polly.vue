@@ -299,7 +299,7 @@
           <div class="col-md-9">
 
             <h3>DDBC channels</h3>
-            <radio :selectedUserRating="Polly.TagName"></radio>
+            <radio :selectedUserRating="Polly.TagName" :error="error"></radio>
           </div>
 
           <div class="col-md-3">
@@ -321,7 +321,10 @@ export default {
   name: "Polly",
   //props: ["result"],
   props: {
-    Polly: Object
+    Polly: Object,
+    error:{
+      type: Boolean
+    } 
   },
   data() {
     return {
@@ -716,6 +719,10 @@ export default {
      this.$emit('playmessage',this.Polly)
     },
     save() {
+
+      //console.log(this.parseSsml(this.htmlSSML))
+      this.geteditcontent()
+      this.$emit('changessml', this.parseSsml(this.htmlSSML))
       this.$emit("sendresult");
     },
     handleChange: function() {
