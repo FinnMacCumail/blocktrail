@@ -21,7 +21,22 @@ export default {
   },
   methods: {
     handleSelected (transaction_hash) {
-      this.selectedItem = transaction_hash;
+      if(this.selectedItem) {
+        if(this.selectedItem == transaction_hash)
+        {
+          this.selectedItem = null;
+          console.log("true")
+        }
+        else {
+          this.selectedItem = transaction_hash;
+          console.log("false")
+        }
+        
+      }
+      else {
+        this.selectedItem = transaction_hash;
+      }
+      
     }
   }
 };
