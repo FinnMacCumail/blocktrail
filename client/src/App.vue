@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <Menudll></Menudll>
+    <!-- <Menudll></Menudll> -->
     <Details :filter="filter" @click-search="search"></Details>
     <Results :Results="results"></Results>
   </div>
@@ -9,7 +9,7 @@
 <script>
 
 const Qs = require('qs')
-import Menudll from "./components/Menudll.vue";
+//import Menudll from "./components/Menudll.vue";
 import Details from "./components/Details.vue";
 import Results from "./components/Results.vue";
 
@@ -26,7 +26,7 @@ const filter = {
 export default {
   name: "app",
   components: {
-    Menudll,
+    // Menudll,
     Details,
     Results
   },
@@ -203,12 +203,37 @@ export default {
 </script>
 
 <style>
+body {
+  background: #fff url('/img/header-back.png')repeat;
+}
+.card-header {
+  padding: 0px;
+}
+.data {
+  margin-left: -15px;
+  margin-right: -15px;
+  margin-top: -14px;
+}
+
+.card-header {
+  padding-left: 12px;
+  padding-right:12px;
+  padding-top:10px;
+}
+.card-body {
+  /* padding-left: 0;
+padding-right: 0;
+padding-top: 2px;
+padding-bottom: 0px;
+margin-top: 0px; */
+}
 #app {
-  font-family: "Avenir", Helvetica, Arial, sans-serif;
+  /* font-family: "Avenir", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
-  margin-top: 60px;
+  margin-top: 60px; */
+  
 }
 </style>

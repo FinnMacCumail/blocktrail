@@ -1,5 +1,4 @@
 <template>
-  <div>
     <div class="row">
       <div class="col">
         <div class="card card-custom-wide">
@@ -95,7 +94,6 @@
         </div>
       </div>
     </div>
-  </div>
 </template>
 
 <script>

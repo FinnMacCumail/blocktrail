@@ -2,23 +2,26 @@
   <div class="card">
     <div class="card-body">
       <div class="data">
-        <div class="card-header">
+        <div class="card-header d-flex justify-content-between">
           <!-- <a href="'polly.htm?id=' + result.id + '&db=' + result.db">{{ result.displayData }} </a> -->
           <!-- <p v-on:click="result.expanded = !result.expanded">{{ result.displayData }}</p> -->
-          <p @click="handleClick">{{ result.displayData }}</p>
+          <p @click="handleClick">{{ result.displayData }} 
+            </p>
+            <span v-if="result.MID" >
+          <i
+            class="fa fa-volume-up fa-lg" 
+            aria-hidden="true"
+            v-on:click="play(result)" 
+          ></i>
+        </span>
         </div>
       </div>
       <div class="result-info">
-        <span v-if="result.tags">
-          <i class="fa fa-tags" aria-hidden="true"></i>
-          {{ result.tags }}
+        <span v-if="result.tags">          
+        <i aria-hidden="true" class="fa fa-tags"></i>  {{ result.tags }}
         </span>
         <span v-if="result.MID" class="pull-right">
-          <i
-            class="fa fa-volume-up"
-            aria-hidden="true"
-            v-on:click="play(result)"
-          >{{result.TagName }}</i>
+          {{result.TagName }}
         </span>
       </div>
       <!-- <div v-show="result.expanded"> -->
