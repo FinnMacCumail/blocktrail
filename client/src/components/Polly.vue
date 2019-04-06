@@ -545,7 +545,6 @@ export default {
       this.showSSML = ! this.showSSML;
       
         let edref = "vueeditor" + this.Polly.id + "-" + this.Polly.db;
-        //console.log("<speak><p>" + this.parseSsml(this.$refs[edref].innerHTML) + "</p></speak>")
         this.$emit('changessml', this.parseSsml(this.$refs[edref].innerHTML))
       
     },
@@ -576,8 +575,6 @@ export default {
       /* Wrap text */
       //$newContent.append(html);
       $newContent.append(evt);
-
-      //console.log($newContent[0].innerHTML)
 
       /* replace nbsp */
       $newContent.html(function(i, html) {
@@ -707,7 +704,7 @@ export default {
         return '<prosody volume="x-loud">' + this.innerHTML + "</prosody>";
       });
 
-      console.log($newContent[0].innerHTML)
+
       return $newContent[0].innerHTML;
     },
 
@@ -716,11 +713,12 @@ export default {
       // console.log(tempval)
       // return "<speak>" + tempval[0].innerHTML + "</speak>";
      // return this.Polly.SSML;
+      this.geteditcontent()
+     this.$emit('changessml', this.parseSsml(this.htmlSSML))
+    //  console.log(this.Polly)
      this.$emit('playmessage',this.Polly)
     },
     save() {
-
-      //console.log(this.parseSsml(this.htmlSSML))
       this.geteditcontent()
       this.$emit('changessml', this.parseSsml(this.htmlSSML))
       this.$emit("sendresult");
@@ -735,7 +733,6 @@ export default {
        var self = this;
 
       $.getJSON(url, function(data) {
-        console.log(data.Voices);
         var key = dropdown;
 
         $.each(data.Voices, function(eachkey, entry) {
@@ -744,25 +741,18 @@ export default {
               self.secondarySelectValues.push(entry.Name);              
               self.VoiceSelect = self.secondarySelectValues[0];
               self.$emit('voiceUpdated',self.VoiceSelect)
-              //console.log(self.VoiceSelect)
               break;
           }
         });
       });
-      
-      //console.log(vals);
     },
     content () {
 
       //  the content editor is loaded with v-html data from this.htmlSSML
       var html = ''
       html += this.htmlSSML
-      return html
-    },
-    highlightContent (evt) {
-      //console.log(evt.target.innerHTML)
-      //this.parseSsml(evt.target.innerHTML)
-      //this.$emit('changessml', evt.target.innerHTML)
+      return this.$sanitize(html)
+      //return html
     },
     changeVoice() {
       this.$emit('voiceUpdated',this.VoiceSelect)

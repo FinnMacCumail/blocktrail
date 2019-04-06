@@ -112,6 +112,7 @@ export default {
   },
   methods: {
     play(result) {
+      
       console.log(result);
       const url = `${window.location.protocol}//${
         window.location.host
@@ -220,6 +221,10 @@ export default {
   },
  mounted() {
    this.channelchange = this.result.TagName
+   //console.log(this.result.SSML)
+   var temp = "";
+   this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p><speak>"
+   this.result.SSML = temp
  }
   // watch: {
   //   isSelected: function(newVal, oldVal) {
