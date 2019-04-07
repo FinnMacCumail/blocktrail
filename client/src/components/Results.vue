@@ -1,11 +1,17 @@
 <template>
   <div id="results">
-    <result v-for="result in Results" :resultdata="result" :key="result.transaction_hash" :is-selected="selectedItem" @selected="handleSelected($event)"></result>
-   </div>
+    <result
+      v-for="result in Results"
+      :resultdata="result"
+      :key="result.transaction_hash"
+      :is-selected="selectedItem"
+      @selected="handleSelected($event)"
+      :id="'r' + result.transaction_hash"
+    ></result>
+  </div>
 </template>
 
 <script>
-
 import Result from "./Result.vue";
 
 export default {
@@ -13,34 +19,32 @@ export default {
   components: {
     Result
   },
-  props: ['Results'],
+  props: ["Results"],
   data() {
     return {
-    selectedItem: null
-    }
+      resultsused: { ...this.Results },
+      selectedItem: null
+    };
   },
   methods: {
-    handleSelected (transaction_hash) {
-      if(this.selectedItem) {
-        if(this.selectedItem == transaction_hash)
-        {
+    handleSelected(transaction_hash) {
+      if (this.selectedItem) {
+        if (this.selectedItem == transaction_hash) {
           this.selectedItem = null;
-          console.log("true")
+          this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });
+          console.log("true");
+        } else {
+          this.selectedItem = transaction_hash;    
+          this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });
+          console.log("false");
         }
-        else {
-          this.selectedItem = transaction_hash;
-          console.log("false")
-        }
-        
-      }
-      else {
+      } else {
         this.selectedItem = transaction_hash;
+        this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });
       }
-      
     }
   }
 };
-
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
