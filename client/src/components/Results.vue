@@ -6,7 +6,7 @@
       :key="result.transaction_hash"
       :is-selected="selectedItem"
       @selected="handleSelected($event)"
-      :id="'r' + result.transaction_hash"
+      :id="'r' + result.transaction_hash"      
     ></result>
   </div>
 </template>
@@ -31,12 +31,10 @@ export default {
       if (this.selectedItem) {
         if (this.selectedItem == transaction_hash) {
           this.selectedItem = null;
-          this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });
-          console.log("true");
+          this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });          
         } else {
           this.selectedItem = transaction_hash;    
-          this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });
-          console.log("false");
+          this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });          
         }
       } else {
         this.selectedItem = transaction_hash;

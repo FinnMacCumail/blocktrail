@@ -7,8 +7,7 @@
 </template>
 
 <script>
-
-const Qs = require('qs')
+const Qs = require("qs");
 //import Menudll from "./components/Menudll.vue";
 import Details from "./components/Details.vue";
 import Results from "./components/Results.vue";
@@ -16,9 +15,9 @@ import Results from "./components/Results.vue";
 const filter = {
   table: "coinbase_messages",
   unique: true,
-  transaction: '',
-  annotated: '',
-  search: '',
+  transaction: "",
+  annotated: "",
+  search: "",
   tags: "",
   offset: 0
 };
@@ -64,7 +63,6 @@ export default {
       // for (key in filter) {
       //   if (filter[key] == "undefined") filter[key] = undefined;
       // }
-      
 
       const url = `${window.location.protocol}//${
         window.location.host
@@ -73,7 +71,15 @@ export default {
 
       this.loading = true;
 
-      fetch(url)
+      fetch(url, {
+        method: "get",
+
+        headers: new Headers({
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        })
+      })
+        //
         .then(res => res.json())
         .then(json => {
           // console.log("search results")
@@ -96,7 +102,7 @@ export default {
           // app.results = json
 
           this.results = [...this.results, ...json];
-          console.log(this.results)
+          console.log(this.results);
         });
 
       this.filter.offset++;
@@ -122,8 +128,16 @@ export default {
             window.location.host
           }/api/datatables/search.htm?${Qs.stringify(filter)}`;
           this.bottomloading = true;
-          // fetch(url, { method: 'get', headers: getAuthHeaders() })
-          fetch(url)
+          fetch(url, {
+            method: "get",
+
+            headers: new Headers({
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            })
+          })
+            //
+            //fetch(url)
             .then(res => res.json())
             .then(json => {
               this.progressCount = parseInt(this.filter.offset) + json.length;
@@ -199,12 +213,11 @@ export default {
     this.search();
   }
 };
-
 </script>
 
 <style>
 body {
-  background: #fff url('/img/header-back.png')repeat;
+  background: #fff url("/img/header-back.png") repeat;
 }
 .card-header {
   padding: 0px;
@@ -217,23 +230,8 @@ body {
 
 .card-header {
   padding-left: 12px;
-  padding-right:12px;
-  padding-top:10px;
+  padding-right: 12px;
+  padding-top: 10px;
 }
-.card-body {
-  /* padding-left: 0;
-padding-right: 0;
-padding-top: 2px;
-padding-bottom: 0px;
-margin-top: 0px; */
-}
-#app {
-  /* font-family: "Avenir", Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px; */
-  
-}
+
 </style>

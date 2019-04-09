@@ -1,10 +1,9 @@
 <template>
+<div class="results">
   <div class="card">
     <div class="card-body">
       <div class="data">
         <div class="card-header d-flex justify-content-between">
-          <!-- <a href="'polly.htm?id=' + result.id + '&db=' + result.db">{{ result.displayData }} </a> -->
-          <!-- <p v-on:click="result.expanded = !result.expanded">{{ result.displayData }}</p> -->
           <p @click="handleClick">{{ result.displayData }} 
             </p>
             <span v-if="result.MID" >
@@ -21,24 +20,10 @@
         <i aria-hidden="true" class="fa fa-tags"></i>  {{ result.tags }}
         </span>
         <span v-if="result.MID" class="pull-right">
-          {{result.TagName }}
+           {{ presentchannelname }}
         </span>
       </div>
-      <!-- <div v-show="result.expanded"> -->
       <div v-show="iAmSelected">
-        <!-- {{
-        $moment(result.block_timestamp).format('D/M/YY, hh:mm A') }}
-        <span
-          v-if="result.count"
-        >
-          &nbsp; {{ commaFormatNumber(result.count) }}
-          time{{
-          result.count
-          > 1 ? 's' : '' }}
-        </span>
-
-        &nbsp;-->
-
         <Polly
           v-bind:Polly="result"
           v-on:ratingUpdated="changeDisplayedRating"
@@ -47,48 +32,18 @@
           v-on:changessml="updatessml"
           v-on:playmessage="play"
           :error="error"
+          v-on:annotationupdate="annotationchange($event)"
         ></Polly>
-
-        <div class="input-group">
-          <div class="input-group-prepend">
-            <span class="input-group-text">
-              <i class="fa fa-commenting-o"></i>
-            </span>
-          </div>
-          <!-- <textarea
-            v-model="result.annotation"
-            @change="updateRecord('annotation', result)"
-            class="form-control"
-            aria-label="annotation"
-          ></textarea>-->
-          <textarea v-model="result.annotation" class="form-control" aria-label="annotation"></textarea>
-        </div>
-
-        <!-- <span v-if="typeof result.format !== 'undefined'">
-          format:
-          <input
-            type="checkbox"
-            v-model="result.format"
-            @change="formatUTF8(result); updateRecord('format', result);"
-          >
-          &nbsp;
-        </span>-->
-
-        <!-- <div class="input-group mb-3">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text" id="tags"><i class="fa fa-tags"
-                                                        aria-hidden="true"></i></span>
-                                            </div>
-                                            <input type="text" v-model='result.tags'
-                                                @change="updateRecord('tags', result)" class="form-control">
-        </div>-->
+        
       </div>
     </div>
   </div>
+</div>
 </template>
 
 <script>
 import Polly from "./Polly.vue";
+import $ from 'jquery'
 
 export default {
   name: "Result",
@@ -102,7 +57,8 @@ export default {
       // channelchange used for comparison db updates for this.TagName 
       channelchange: '',
       // radio button 'TagName', channel selected validation check
-      error: false
+      error: false,
+      cleanedCh: ''
     };
   },
   components: {
@@ -111,12 +67,16 @@ export default {
   computed: {
     iAmSelected() {
       return this.isSelected === this.resultdata.transaction_hash;
+    },
+    presentchannelname() {
+      var temp = this.resultdata.TagName
+      var capstring = temp.charAt(0).toUpperCase() + temp.slice(1)      
+      return capstring.replace("-", " ")
     }
   },
   methods: {
     play(result) {
-      
-      console.log(result);
+ 
       const url = `${window.location.protocol}//${
         window.location.host
       }/api/play`;
@@ -183,25 +143,25 @@ export default {
         url: tagurl,
         data: JSON.stringify(params),
         dataType: "json",
-        success: function(response, status, xhr) {
-          console.log(
-            "Success!" + response + ", Status: " + status + ", xhr: " + xhr
-          );
-          // if (response.redirect) {
-          //   window.location = response.redirectURL;
-          // }
-        },
+        // success: function(response, status, xhr) {
+        //   // console.log(
+        //   //   "Success!" + response + ", Status: " + status + ", xhr: " + xhr
+        //   // );
+        //   // if (response.redirect) {
+        //   //   window.location = response.redirectURL;
+        //   // }
+        // },
         error: function(e) {
-          alert("Error!");
-          console.log("ERROR: ", e);
+          alert("Error!", e);
+          //console.log("ERROR: ", e);
         }
       });
 
       this.$emit("selected", null);
       } else {
-        console.log("error detected")
+        //console.log("error detected")
         this.error = true
-        console.log(this.error)
+        //console.log(this.error)
       }
     },
     changeDisplayedRating(val) {
@@ -213,13 +173,15 @@ export default {
     updatessml(val) {
       this.result.SSML = val;
     },
+    annotationchange(val) {
+      this.result.annotation = val;
+    },
     handleClick() {
       if(this.result.VoiceId == null) {
         this.result.VoiceId= "Emma"
       }
 
-      this.$emit("selected", this.resultdata.transaction_hash);
-      //console.log(this.resultdata)
+     this.$emit("selected", this.resultdata.transaction_hash);
     }
   },
  mounted() {
@@ -229,17 +191,64 @@ export default {
    this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p><speak>"
    this.result.SSML = temp
  }
-  // watch: {
-  //   isSelected: function(newVal, oldVal) {
-  //     console.log('The old value of isSelected was: '
-  //                      + oldVal +
-  //                      '\nThe new value of isSelected is: '
-  //                      + newVal);
-  //   }
-  // }
 };
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+.results {
+margin-top: 1rem;
+}
+.card-header {
+  margin:.7rem;
+}
+
+.card-header span {
+  padding-left: .8rem;
+}
+.card-header p {
+  max-width:100%;
+
+   /* hide text if it more than N lines  */
+  overflow: hidden;
+  /* for set '...' in absolute position */
+  position: relative; 
+  /* use this value to count block height */
+  line-height: 1.2em;
+  /* max-height = line-height (1.2) * lines max number (3) */
+  max-height: 3.6em; 
+  /* fix problem when last visible word doesn't adjoin right side  */
+  text-align: justify;
+  
+  /* */
+  margin-right: -1em;
+  padding-right: 1em;
+}
+.card-header p:before {
+  /* points in the end */
+  content: '...';
+  /* absolute position */
+  position: absolute;
+  /* set position to right bottom corner of block */
+  right: 0;
+  bottom: 0;
+}
+
+.card-header p:after {
+  /* points in the end */
+  content: '';
+  /* absolute position */
+  position: absolute;
+  /* set position to right bottom corner of text */
+  right: 0;
+  width: 1em;
+  /* set width and height */
+  height: 1em;
+  margin-top: 0.2em;
+  background: white;
+}
+.result-info {
+  margin-top: 1.5rem;
+}
+
 </style>

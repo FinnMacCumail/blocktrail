@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div>
     <div class="row">
       <div class="col">
         <!-- <select id="first-choice" class="custom-select" @change="onFirstChange($event)"> -->
@@ -22,11 +22,9 @@
       </div>
     </div>
 
-    <div class="start-page">
-      <div class="spacing-tb">
-        <div class="toolbar">
-          <div class="row toolbar">
-            <div class="col-sm">
+    <div class="start-page">  
+          <div class="row butmob">
+            <div class="col-sm d-flex justify-content-between">
               <button
                 class="buttons lightblue action-button"
                 @click="toggleVolume"
@@ -81,8 +79,8 @@
               </button>
             </div>
           </div>
-          <div class="row toolbar">
-            <div class="col-sm">
+          <div class="row butmob">
+            <div class="col-sm d-flex justify-content-between">
               <button class="buttons orange action-button" @click="soft" title="amazon soft">
                 <i class="fa fa-level-down" aria-hidden="true"></i>
                 <span class="mobile-text">Soft</span>
@@ -120,7 +118,7 @@
               </button>
             </div>
           </div>
-          <div class="row toolbar">
+          <div class="row">
             <div class="col-sm">
               <div class="choose-speed toggle-visible">
                 <div class="speed-button-container">
@@ -149,7 +147,7 @@
               </div>
             </div>
           </div>
-          <div class="row toolbar">
+          <div class="row">
             <div class="col-sm">
               <div class="choose-breathSpeed toggle-visible">
                 <div class="breathSpeed-button-container">
@@ -196,7 +194,7 @@
               </div>
             </div>
           </div>
-          <div class="row toolbar">
+          <div class="row">
             <div class="col-sm">
               <div class="choose-delay toggle-visible">
                 <vue-slider
@@ -214,7 +212,7 @@
               </div>
             </div>
           </div>
-          <div class="row toolbar">
+          <div class="row">
             <div class="col-sm">
               <div class="choose-volume toggle-visible">
                 <div class="volume-button-container">
@@ -264,58 +262,60 @@
               </div>
             </div>
           </div>
-        </div>
+        
         <!-- <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()" @blur="highlightContent"> -->
-        <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()">
+        <div contenteditable="true" class="editor butmob" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()">
         </div>
         <div class="output-wrapper" v-if="this.showSSML">
           <div class="output">{{ this.Polly.SSML }} </div>
         </div>
 
-        <div class="row">
-          <div class="col-sm">
-            <button class="buttons green action-button pull-left" @click="ssmlReveal">
-              Show
+        <div class="row butmob">   
+          <div class="col-sm d-flex justify-content-between">       
+            <button class="buttons green action-button" @click="ssmlReveal">
               SSML
               <i class="fa fa-code" aria-hidden="true"></i>
             </button>
-          </div>
-          <div class="col-sm">
-            <div class="credits small">
-              <button class="buttons red pull-right" @click="sendSsml" id="myButton">PLAY</button>
-            </div>
+              <button class="buttons red" @click="sendSsml" id="myButton">PLAY</button>
           </div>
         </div>
-        <!-- <div class="row">
-          <div class="col">
-            <a href="https://docs.aws.amazon.com/polly/latest/dg/supported-ssml.html">
-              Information
-              about SSML Tags...
-            </a>
+
+        <div class="input-group butmob">
+          <div class="input-group-prepend">
+            <span class="input-group-text">
+              <i class="fa fa-commenting-o"></i>
+            </span>
           </div>
+          <textarea v-model="annotationValue" rows="3" class="form-control" aria-label="annotation" @change="annotationchange"></textarea>
+        </div>
+
+        <!-- <div class="row tagbox">          
+            <div class="d-flex flex-column d-flex justify-content-start">
+              <h4 class="d-flex align-items-start">channels</h4>
+              <selectchannel :selectedUserRating="Polly.TagName" :error="error"></selectchannel>
+            </div>
+            <div class="d-flex flex-column justify-content-end">
+              <button class="buttons red bottomdiv" id="saveButton" @click="save">SAVE</button>
+            </div>         
         </div> -->
-
-        <div class="row tagbox">
-          <div class="col-md-9">
-
-            <h3>DDBC channels</h3>
-            <radio :selectedUserRating="Polly.TagName" :error="error"></radio>
-          </div>
-
-          <div class="col-md-3">
-            
-            <button class="buttons red bottomdiv" id="saveButton" @click="save">SAVE</button>
-          </div>
+        <div>          
+            <div class="d-flex flex-column d-flex justify-content-start">
+              <h4 class="d-flex align-items-start">channels</h4>
+              <selectchannel :selectedUserRating="Polly.TagName" :error="error"></selectchannel>
+            </div>
+            <div class="d-flex flex-column justify-content-end">
+              <button class="buttons red bottomdiv" id="saveButton" @click="save">SAVE</button>
+            </div>         
         </div>
       </div>
     </div>
-  </div>
 </template>
 
 <script>
-import Radio from './Radio.vue'
+import SelectChannel from './selectChannel'
 import VueSlider from 'vue-slider-component'
 import 'vue-slider-component/theme/default.css'
+import $ from 'jquery'
 
 export default {
   name: "Polly",
@@ -333,6 +333,7 @@ export default {
 
       secondarySelectValues: [],
       LanguageName: '',
+      annotationValue: '',
       VoiceSelect: this.Polly.VoiceId,
       selectValue: 'British English',
       delayvalue: 0,
@@ -412,7 +413,7 @@ export default {
     };
   },
   components: {
-    "radio": Radio,
+    "selectchannel": SelectChannel,
     VueSlider
   },
   computed: {},
@@ -763,10 +764,13 @@ export default {
       let edref = "vueeditor" + id + "-" + db;
       this.htmlSSML = this.$refs[edref].innerHTML
       //return this.$refs[edref].innerHTML
+    },
+    annotationchange() {
+      this.$emit('annotationupdate', this.annotationValue)
     }
   },
   mounted() {
-
+    this.annotationValue = this.Polly.annotation
     let db = this.Polly.db;
     let id = this.Polly.id;
     let edref = "vueeditor" + id + "-" + db;
@@ -830,4 +834,31 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+.editor {
+  line-height:1.5rem;
+  padding:none;
+  padding:none;
+}
+
+.butmob {
+  margin-bottom: .5rem;
+}
+
+
+.form-control, .custom-select {
+font-size: 14px;
+padding-left:.5rem;
+}
+
+
+.tagbox {
+  padding-left:.8rem;
+}
+
+h4 {
+  color: rgb(128, 128, 128);
+  font-size: 1.1rem;
+ 
+}
+
 </style>

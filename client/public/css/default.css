@@ -155,16 +155,17 @@ abbr {
 
 
 .editor {
-    min-height:320px;
+    /* min-height:320px; */
     background-color: #fff;
     border:1px solid #ccc;
-    font-size:22px;
+    /* font-size:22px; */
+    font-size:1rem;
     line-height:32px;
     text-align: left;
     display: inline-block;
     width:100%;
     box-sizing: border-box;
-    padding: 20px;
+    padding: 10px;
 }
 
 .editor .emphasis {
@@ -410,7 +411,8 @@ background-clip: border-box;
 border: 1px solid rgba(0,0,0,.125);
 border-radius: .25rem;
 flex: 1 1 auto;
-padding: 1.25rem;
+/* padding: 1.25rem; */
+padding:none;
 margin: 1rem 0 1rem 0;
 }
 
@@ -429,11 +431,11 @@ margin: 1rem 0 1rem 0;
     left:0;
     bottom:0;
 }
-
+/* 
 .red.bottomdiv {
     position: absolute;
     bottom:0;
-}
+} */
 
 #showres a:visited, #showres a:visited, #showres a:link, #showres a:active {
     color:#333;

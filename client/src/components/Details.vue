@@ -14,7 +14,7 @@
             >
           </div>
           <div class="card-body">
-            <h4 class="card-title">Blockchain Query</h4>
+            <!-- <h4 class="card-title">Blockchain Query</h4> -->
             <form id="query-form" method="GET" action>
               <div class="input-group mb-3">
                 <div class="input-group-prepend">
