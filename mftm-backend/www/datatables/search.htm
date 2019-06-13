@@ -199,6 +199,11 @@
                                                     :href='"https://blockchain.info/tx/" + result.transaction_hash'
                                                     target='_blank'> {{ result.transaction_hash }} </a></div>
 
+                                            <div class="line-item">
+-                                                <a :href='"recordview.html?id=" + result.id + "&db=" + result.db'>view
+-                                                    recordset</a>
+-                                            </div>
+
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i

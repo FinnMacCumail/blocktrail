@@ -122,17 +122,17 @@ ssml.listners = {
 
         //fetch(url, { method: 'get', headers: getAuthHeaders() })
         fetch(url)
-                .then((resp) => resp.json())
-                .then(function (res) {
-                    let dataset = res;
-                    console.log(dataset);
-                    dataset.map(function (data) {
-                        $(".editor").append("<p>" + data.utf8_data + "</p>");
-                    })
+            .then((resp) => resp.json())
+            .then(function (res) {
+                let dataset = res;
+                console.log(dataset);
+                dataset.map(function (data) {
+                    $(".editor").append("<p>" + data.utf8_data + "</p>");
                 })
-                .catch(function (error) {
-                    console.log(JSON.stringify(error));
-                });
+            })
+            .catch(function (error) {
+                console.log(JSON.stringify(error));
+            });
 
     }
 },
