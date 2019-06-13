@@ -62,7 +62,7 @@ var app = new Vue({
 
 			//this.results = []
 			
-			console.log(filter)
+			console.log(this.filter.offset)
             const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
             //console.log(filter.offset)
 			//fetch(url, { method: 'get', headers: getAuthHeaders() })
@@ -76,6 +76,7 @@ var app = new Vue({
 					console.log(json)
 					
 					json.forEach(obj => {
+						console.log(obj.utf8_data)
 						obj.expanded = false
 						// if (dataCounts.hasOwnProperty(obj.data_hash)) {
 						// 	obj.count = dataCounts[obj.data_hash]
@@ -93,6 +94,10 @@ var app = new Vue({
 
                     this.results = [...this.results, ...json];
 				});
+
+				this.filter.offset++
+				console.log(this.filter.offset)
+
 				let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight === document.documentElement.offsetHeight;
 				if (this.bottomOfWindow) {
 					//this.scroll(this.results);		
@@ -107,7 +112,7 @@ var app = new Vue({
 				
                 if (bottomOfWindow) {
 					filter.offset++
-					console.log(filter)
+					
 					console.log(filter.offset)
 					const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
 					this.bottomloading = true;
@@ -119,6 +124,7 @@ var app = new Vue({
 							console.log(json)
 							this.progressCount = parseInt(this.filter.offset) + json.length
 							json.forEach(obj => {
+								console.log(obj.utf8_data)
 								obj.expanded = false
 								// if (dataCounts.hasOwnProperty(obj.data_hash)) {
 								// 	obj.count = dataCounts[obj.data_hash]

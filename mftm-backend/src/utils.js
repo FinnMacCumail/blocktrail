@@ -256,13 +256,13 @@ function buildAll(params, connection) {
 		endRow = 25
 	}
     
-	
-	console.log(startRow + " " + endRow)
-
-	let query = 'SELECT "address_messages_unique" as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, address_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data, `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` ' +
-		`FROM address_messages_unique ` +
-		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `address_messages_unique`.`id` ' +
-		'left join `TTS` on `TTS`.`MID` = `mftm-Mess`.`MID` '
+	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
+	'm.`MID`, t.`SSML`, t.`VoiceId` ' +
+	'FROM allmessages a ' +
+	'left join `mftm-Mess` m '+
+	'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
+	'left join `TTS` t ' +
+	'on t.`MID` = m.`MID` ' 
 		if (params.search ||
 			params.tags ||
 			typeof params.block_height !== 'undefined') {
@@ -280,135 +280,88 @@ function buildAll(params, connection) {
 			query = query.replace(/AND $/, '')
 	
 		}
-		query += `UNION ` 
-		query += 'SELECT "coinbase_messages_unique" as db, block_height,block_hash, block_timestamp, transaction_hash, data_hash, coinbase_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data , `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` '
-		query += `FROM coinbase_messages_unique ` +
-		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `coinbase_messages_unique`.`id` ' +
-		'left join `TTS` on `TTS`.`MID` = `mftm-Mess`.`MID` '
-		if (params.search ||
-			params.tags ||
-			typeof params.block_height !== 'undefined') {
-	
-			query += `WHERE `
-	
-			if (params.search) {
-				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-			}
-	
-			if (params.tags) {
-				query += `tags LIKE '%${params.tags}%' `
-			}
-	
-			query = query.replace(/AND $/, '')
-	
-		}
-		query +=`UNION ` 
-		query += 'SELECT "op_return_address_messages_unique" as db, block_height, block_hash, block_timestamp, transaction_hash, data_hash, op_return_address_messages_unique.id, tags, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data, `mftm-Mess`.`MID`, `TTS`.`SSML`, `TTS`.`VoiceId` ' 
-		query += `FROM op_return_address_messages_unique ` +
-		'left join `mftm-Mess` on `mftm-Mess`.`ID` = `op_return_address_messages_unique`.`id` ' +
-		'left join `TTS` on `TTS`.`MID` = `mftm-Mess`.`MID` '
-		if (params.search ||
-			params.tags ||
-			typeof params.block_height !== 'undefined') {
-
-			query += `WHERE `
-
-			if (params.search) {
-				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-			}
-
-			if (params.tags) {
-				query += `tags LIKE '%${params.tags}%' `
-			}
-
-			query = query.replace(/AND $/, '')
-
-		}
-
+		
 	query += `order by block_height `
-	// if (params.limit) {
-	// 	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}${endRow}`
-	// }
 
-	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}${endRow}`
+	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
 
 	query += ';'
 
-	console.log(query)
-	return query
-}
-
-
-function unionCount(params, connection) {
-	let query = `SELECT COUNT(*) as namesCount FROM  (`
-	query += `SELECT block_height, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` +
-		`FROM address_messages_unique `
-		if (params.search ||
-			params.tags ||
-			typeof params.block_height !== 'undefined') {
-	
-			query += `WHERE `
-	
-			if (params.search) {
-				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-			}
-	
-			if (params.tags) {
-				query += `tags LIKE '%${params.tags}%' `
-			}
-	
-			query = query.replace(/AND $/, '')
-	
-		}
-		query += `UNION ` 
-		query += `SELECT block_height,CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
-		query += `FROM coinbase_messages_unique ` 
-		if (params.search ||
-			params.tags ||
-			typeof params.block_height !== 'undefined') {
-	
-			query += `WHERE `
-	
-			if (params.search) {
-				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-			}
-	
-			if (params.tags) {
-				query += `tags LIKE '%${params.tags}%' `
-			}
-	
-			query = query.replace(/AND $/, '')
-	
-		}
-		query +=`UNION ` 
-		query += `SELECT block_height, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
-		query += `FROM op_return_address_messages_unique `
-
-	if (params.search ||
-		params.tags ||
-		typeof params.block_height !== 'undefined') {
-
-		query += `WHERE `
-
-		if (params.search) {
-			query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-		}
-
-		if (params.tags) {
-			query += `tags LIKE '%${params.tags}%' `
-		}
-
-		query = query.replace(/AND $/, '')
-
-	}
-
-	query += `order by block_height `
-	
-	query += ') AS t1;'
-	//console.log("-------------- union count --------------")
 	//console.log(query)
 	return query
 }
+
+
+// function unionCount(params, connection) {
+// 	let query = `SELECT COUNT(*) as namesCount FROM  (`
+// 	query += `SELECT block_height, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` +
+// 		`FROM address_messages_unique `
+// 		if (params.search ||
+// 			params.tags ||
+// 			typeof params.block_height !== 'undefined') {
+	
+// 			query += `WHERE `
+	
+// 			if (params.search) {
+// 				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+// 			}
+	
+// 			if (params.tags) {
+// 				query += `tags LIKE '%${params.tags}%' `
+// 			}
+	
+// 			query = query.replace(/AND $/, '')
+	
+// 		}
+// 		query += `UNION ` 
+// 		query += `SELECT block_height,CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
+// 		query += `FROM coinbase_messages_unique ` 
+// 		if (params.search ||
+// 			params.tags ||
+// 			typeof params.block_height !== 'undefined') {
+	
+// 			query += `WHERE `
+	
+// 			if (params.search) {
+// 				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+// 			}
+	
+// 			if (params.tags) {
+// 				query += `tags LIKE '%${params.tags}%' `
+// 			}
+	
+// 			query = query.replace(/AND $/, '')
+	
+// 		}
+// 		query +=`UNION ` 
+// 		query += `SELECT block_height, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
+// 		query += `FROM op_return_address_messages_unique `
+
+// 	if (params.search ||
+// 		params.tags ||
+// 		typeof params.block_height !== 'undefined') {
+
+// 		query += `WHERE `
+
+// 		if (params.search) {
+// 			query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+// 		}
+
+// 		if (params.tags) {
+// 			query += `tags LIKE '%${params.tags}%' `
+// 		}
+
+// 		query = query.replace(/AND $/, '')
+
+// 	}
+
+// 	query += `order by block_height `
+	
+// 	query += ') AS t1;'
+// 	//console.log("-------------- union count --------------")
+// 	//console.log(query)
+// 	return query
+// }
 
 // build a simple mysql UPDATE query from a limited params object
 function buildSQLUpdateQuery(params, connection) {
@@ -422,24 +375,6 @@ function buildSQLUpdateQuery(params, connection) {
 	query += `WHERE \`data\` = ${connection.escape(params.data)};`
 	return query
 }
-
-
-// function getchaninfo(params, connection) {		
-
-// 	let query = 'select TTS.VoiceId, TTS.SSML, TagGroup.TagName, `mftm-Mess`.`MID` from TTS ' +
-// 	'left join `mftm-Mess` ' +
-// 	'on TTS.MID = `mftm-Mess`.`MID` ' +
-// 	`left join TTS_TAG ` +
-// 	`on TTS_TAG.TTSID = TTS.TTSID ` +
-// 	`left join TagGroup ` +
-// 	`on TagGroup.TagGroupID = TTS_TAG.TAGID ` +
-// 	'where `mftm-Mess`.`ID` = ' + params.id +
-// 	`;`
-
-// 	console.log(query)
-
-// 	return query;	
-// }
 
 // some people format the data they save in the blockchain neatly into 20 byte
 // sections to fit in the size of each address. If they do that, and we concatenate
@@ -491,7 +426,26 @@ function buildSelectQueryDB(params, connection) {
 // form sql query using 1 of 4 'DISTINCT' unique tables  
 function getDbTable(params, connection) {
 
-	let query = `SELECT *, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM ${params.table} `
+	let db = params.table
+
+	let tab = "coinbase_messages_unique"
+	
+	switch (db) {
+		// case "file_address_messages":
+		//     $("#htag").append("Filebased Messages")
+		//     break
+
+		case "1":
+			tab = "address_messages_unique"
+			break
+		case "3":
+			tab = "coinbase_messages_unique"
+			break
+		default:
+			tab ="coinbase_messages_unique"
+	}
+	
+	let query = `SELECT *, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM ${tab} `
 	//let query = `SELECT * FROM ${params.table}`
 	query += ` WHERE id = ${params.id}`
 
@@ -503,10 +457,8 @@ function getDbTable(params, connection) {
 // d.f. comment - get uff8 data query
 function getRowData(params, connection) {
 
-	let query = `SELECT CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM ${params.table} `
-	//let query = `SELECT * FROM ${params.table}`
-	query += ` WHERE id = ${params.id}`
-
+	let query = `SELECT CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM allmessages `
+	query += ` WHERE id = ${connection.escape(params.id)} and db = ${connection.escape(params.table)}`
 	query += ';'
 
 	return query
@@ -605,6 +557,6 @@ module.exports = {
 	getEditData,
 	delpolly,
 	editTts,
-	buildAll,
-	unionCount
+	buildAll
+	// unionCount
 }

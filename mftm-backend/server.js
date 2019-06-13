@@ -8,7 +8,7 @@ const socketio = require('socket.io')
 const express = require('express')
 const cors = require('cors')
 const bodyParser = require('body-parser')
-const basicAuth = require('express-basic-auth')
+//const basicAuth = require('express-basic-auth')
 const utils = require('./src/utils')
 const _ = require('underscore')
 // Load the SDK
@@ -46,12 +46,15 @@ const io = socketio(httpsServer)
 app.use(cors())
 
 // use basic authentication. Reply with a 401 to all non-authed requests.
-app.use(basicAuth(config.basicAuth))
+//app.use(basicAuth(config.basicAuth))
+
 
 app.use(cookieParser());
 
+app.use(express.static('www/'))
+
 // static server for the www/ folder
-app.use(express.static('www'))
+app.use(express.static('www/spa/'))
 
 // the bitcoind rest API doesn't support CORs from localhost:8989, so we
 // essentially proxy a request to that API exposed at /api/block
@@ -128,90 +131,70 @@ app.get('/api/filter/blocklist', (req, res) => {
 // d.f - copy of /api/review - old route handler 
 // the search api used by the www/review CMS
 app.get('/api/datatables/search.htm', (req, res) => {
-
-	// query the database using  the provided url params
-	//console.log(`[http]  GET ${req.url}`)
-
-	// var userData = req.cookies['userData'];
-  //   if (userData) {		
-	// 	console.log("userData :", userData)    		
-	// 	cookiedata.Offset = req.query.offset, cookiedata.Tag = req.query.tags, cookiedata.Search = req.query.search;
-	// 	res.cookie("userData", JSON.stringify(cookiedata));
-	// }
-	// else {		
-	// 	res.cookie("userData", cookiedata);
-	// 	console.log("userData not set")
-	// }
-
-	//console.log("-------- req.query ------------")
-	//console.log(req.query)
-
+	let params = req.query
+	//console.log(`[mysql] ${query}`)
 	dbPool.getConnection((err, connection) => {
-		//req.query.limit = 5 // set the limit here
-		const query = utils.buildAll(req.query, connection)
+		let pageNumber = params.offset 
+	let pageSize = 25;
+	//offset = (page - 1) * itemsPerPage
+	var endRow = 0;
+	let startRow = ((pageNumber -1) * pageSize) +1
+	if(params.offset!=0) {
+		endRow = pageNumber * pageSize
+	}
+	else {
+		endRow = 25
+	}
 
-		console.log(`[mysql] ${query}`)
-		connection.query(query, (error, results, fields) => {
-			if (error) {
-				throw error
+	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
+	'm.`MID`, t.`SSML`, t.`VoiceId`, tgroup.TagName ' +
+	'FROM allmessages a ' +
+	'left join `mftm-Mess` m '+
+	'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
+	'left join `TTS` t ' +
+	'on t.`MID` = m.`MID` ' +
+	'left join `TTS_TAG` ttag on `ttag`.`TTSID` = t.`TTSID` ' +
+	'left join `TagGroup` tgroup on tgroup.TagGroupID = ttag.TAGID '
+		if (params.search ||
+			params.tags ||
+			typeof params.block_height !== 'undefined') {
+	
+			query += `WHERE `
+	
+			if (params.search) {
+				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+			}
+	
+			if (params.tags) {
+				query += `tags LIKE '%${params.tags}%' `
+			}
+	
+			query = query.replace(/AND $/, '')
+	
+	}
+	
+	query += `order by block_height `
+
+	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
+
+	query += ';'
+
+	//query += `LIMIT ${params.offset ? Math.max(parseInt(params.offset), 0) + ',' : ''}${params.limit}`
+
+	//connection.query(query, [req.query.offset, req.query.limit], (error, results) => {
+	connection.query(query,[startRow, endRow], (error, results) => {
+		if (error) {
+			throw error
 				res.sendStaus(504)
 				connection.release()
 			} else {
-				// use the original tables to count the number of times each
-				// message appears in the blockchain and use socket.io to
-				// stream the results to the client with the 'data-count' event
-				// utils.getDataCounts(
-				// 	req.query.table.replace(/_unique$/, ''),
-				// 	results.map(x => x.data_hash),
-				// 	connection,
-				// 	function eachCount(err, dataHash, count) {
-				// 		if (err) throw err
-				// 		io.emit('data-count', { dataHash, count })
-				// 	},
-				// 	function done(err) {
-				// 		if (err) throw err
-				// 		connection.release()
-				// 		res.send(results)
-				// 	}
-				// )
+				connection.release()
 				res.send(results)
 			}
 		})
 	})
 
-
-	// query the database to count the number of results
-	// df - changed the query here to count the number of results from the UNION
-	// dbPool.getConnection((err, connection) => {
-	// 	//console.log(req.query)
-	// 	const countQuery = utils.unionCount(req.query, connection)
-	// 	connection.query(countQuery, (error, results, fields) => {
-	// 		var nc = results[0].namesCount
-	// 		io.emit('search-count-un', { nc, clientId: req.query.clientId })
-	// 		connection.release()
-	// 	})
-	// })
 })
-
-// app.get('/api/getchannels/:id', (req, res) => {
-// 	//const params.id = req.params.id;
-// 	var params = { id: req.params.id }
-// 	dbPool.getConnection((err, connection) => {
-
-// 		var query = utils.getchaninfo(params, connection)
-// 		//console.log(`[mysql] ${query2}`)
-// 		connection.query(query, (error, results) => {
-// 			if (error) {
-// 				throw error
-// 				res.sendStaus(504)
-// 				connection.release()
-// 			} else {
-// 				connection.release()
-// 				res.send(results)
-// 			}
-// 		})
-// 	});
-// })
 
 // d.f deleted ref to /api/review once tested
 // copy of POST requests to the old /api/review handler - can change database state
@@ -309,8 +292,8 @@ app.get('/api/recordset', (req, res) => {
 app.get('/api/getdata', (req, res) => {
 
 	const id = parseInt(req.query.id)
-	const dbtable = req.query.db
-	var params = { id: id, table: dbtable }
+	const db = req.query.db
+	var params = { id: id, table: db }
 	dbPool.getConnection((err, connection) => {
 		var query = utils.getRowData(params, connection)
 		connection.query(query, (error, results) => {
@@ -320,13 +303,14 @@ app.get('/api/getdata', (req, res) => {
 				connection.release()
 			} else {
 				connection.release()
+				console.log(results)
 				res.send(results)
 			}
 		})
 	})
 })
 
-app.get('/awsdll', function (req, res) {
+app.get('/api/awsdll', function (req, res) {
 	var params3 = {
 		IncludeAdditionalLanguageCodes: true
 	};
@@ -360,12 +344,20 @@ app.get('/getdlltags', function (req, res) {
 })
 
 // d.f. - Polly call returns mp3 data
-app.use('/play', bodyParser.json())
-app.post('/play', (req, res) => {
+app.use('/api/play', bodyParser.json())
+app.post('/api/play', (req, res) => {
+
+	console.log("request address - " + req.connection.remoteAddress)
+
+	let stripval = req.body.data.split('').filter(function (x) {
+		var n = x.charCodeAt(0);
+
+		return 31 < n;
+	}).join('');
 
 
 	let params = {
-		'Text': req.body.data,
+		'Text': stripval,
 		'OutputFormat': 'mp3',
 		'VoiceId': req.body.voicedId,
 		'TextType': 'ssml'
@@ -462,7 +454,15 @@ app.get('/writejsontags/:taggroupid', function (req, res) {
 						holder = "faith"
 				}
 
-				var jsonContent = JSON.stringify(results, null, "\n");
+				results.forEach(obj => {
+					obj.SSML = obj.SSML.split('').filter(function (x) {
+						var n = x.charCodeAt(0);
+				
+						return 31 < n;
+					}).join('');
+				});
+				
+				var jsonContent = JSON.stringify(results, null, "\n");				
 
 				fs.writeFile("www/channels/" + holder + "/data.json", jsonContent, 'utf8', function (err) {
 					if (err) {
@@ -498,8 +498,15 @@ app.post('/playtag', (req, res) => {
 
 				//console.log(results)
 
+				let stripval = results[0].SSML.split('').filter(function (x) {
+					var n = x.charCodeAt(0);
+			
+					return 31 < n;
+				}).join('');
+			
+
 				let params = {
-					'Text': results[0].SSML,
+					'Text': stripval,
 					'OutputFormat': 'mp3',
 					'VoiceId': results[0].VoiceId,
 					'TextType': 'ssml'
@@ -534,44 +541,170 @@ app.post('/playtag', (req, res) => {
 
 });
 
-app.use('/savetags', bodyParser.json())
-app.post('/savetags', (req, res) => {
+app.use('/api/savetags', bodyParser.json())
+app.post('/api/savetags', (req, res) => {
+
+	// Tags = the selected channel
+	// ChannelChange = the old channel name. 
+	// If this message is associated with a channel for the first time then ChannelChange will be null
+	let stripval = req.body.Ssml.split('').filter(function (x) {
+		var n = x.charCodeAt(0);
+
+		return 31 < n;
+	}).join('');
 
 	let params = {
-		Tags: req.body.tags,
-		Db: req.body.db,
-		Id: req.body.id,
-		Ssml: req.body.ssml,
-		VoiceId: req.body.voiceid
+		Mid: req.body.Mid,
+		Tags: req.body.Tags,
+		Db: req.body.Db,
+		Id: req.body.Id,
+		Ssml: stripval,
+        VoiceId: req.body.VoiceId,		
+		Annotation: req.body.Annotation,
+		ChannelChange: req.body.Channelchange
 	}
-
+	
 	console.log(params)
 
+	currentchannel = 8
+
+	if(params.Tags) {
+	switch (params.Tags) {
+		case "love":
+			currentchannel = 1;
+			break;
+		case "adverts":
+			currentchannel = 2
+			break;
+		case "tales":
+			currentchannel = 3
+			break;
+		case "hello-world":
+			currentchannel = 4
+			break;
+		case "memorials":
+			currentchannel = 5
+			break;
+		case "poetry":
+			currentchannel = 6
+			break;
+		case "shout-out":
+			currentchannel = 7
+			break;
+		default:
+			currentchannel = 8
+	}
+
+	oldchannel = currentchannel
+	if(params.ChannelChange) {
+		switch (params.ChannelChange) {
+			case "love":
+			oldchannel = 1;
+				break;
+			case "adverts":
+			oldchannel = 2
+				break;
+			case "tales":
+			oldchannel = 3
+				break;
+			case "hello-world":
+			oldchannel = 4
+				break;
+			case "memorials":
+			oldchannel = 5
+				break;
+			case "poetry":
+			oldchannel = 6
+				break;
+			case "shout-out":
+			oldchannel = 7
+				break;
+			default:
+			oldchannel = 8
+		}
+	}
+	
+}
+
+	if(params.Mid == null) {
+		dbPool.getConnection((err, connection) => {					
+			connection.query(`CALL insert_with_ano(?,?,?,?,?,?)`, [params.Id, params.Db, stripval, params.VoiceId, currentchannel, params.Annotation], (error, dbres) => {
+				if (error) {
+					throw error
+					res.sendStaus(504)
+					connection.release()
+				} else {
+					connection.release()
+					//res.send(dbres);
+				}
+			})
+		});
+	}
+	else {
+		dbPool.getConnection((err, connection) => {			
+			connection.query(`CALL edit_ch_without_sort(?,?,?,?,?,?,?,?)`, [params.Mid, oldchannel, stripval, params.VoiceId, currentchannel, params.Id, params.Db, params.Annotation], (error, dbres) => {
+				if (error) {
+					throw error
+					res.sendStaus(504)
+					connection.release()
+				} else {
+					connection.release()
+					//res.send(dbres);
+				}
+			})
+		});	
+	}
+
 	dbPool.getConnection((err, connection) => {
-		var query = utils.saveTts(params, connection)
-		connection.query(query, [params.Id, params.Db, params.Ssml, params.VoiceId, params.Tags], (error, results) => {
+
+		let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
+		"left join TTS_TAG " +
+		"on TTS_TAG.TTSID = TTS.TTSID " +
+		"left join TagGroup " +
+		"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
+		"where TagGroup.TagGroupID = " + currentchannel +
+		" order by TTS_TAG.SORTID"
+			";"
+
+		connection.query(query, (error, results) => {
 			if (error) {
 				throw error
 				res.sendStaus(504)
 				connection.release()
 			} else {
 				connection.release()
-				var servResp = {};
-				servResp.success = true;
-				servResp.redirect = true;
-				servResp.redirectURL = "/datatables/showddbc.htm?channel=" + params.Tags;
-				res.send(servResp);
+				var jsonContent = JSON.stringify(results, null, "\n");
+
+				console.log(jsonContent)
+
+				fs.writeFile("www/channels/" + params.Tags + "/data.json", jsonContent, 'utf8', function (err) {
+					if (err) {
+						console.log("An error occured while writing JSON Object to File.");
+						return console.log(err);
+					}
+					console.log("JSON file has been saved.");
+				});
+				res.send(results)
 			}
 		})
-	});
+	})
+
 });
+
 
 app.use('/edittags', bodyParser.json())
 app.post('/edittags', (req, res) => {
+	
+	let stripval = req.body.Ssml.split('').filter(function (x) {
+		var n = x.charCodeAt(0);
+
+		return 31 < n;
+	}).join('');
+	
 	let params = {
 		Mid: req.body.mid,
 		Chid: req.body.chid,
-		Ssml: req.body.ssml,
+		Ssml: stripval,
 		VoiceId: req.body.voiceid,
 		SortId: req.body.sortid,
 		TagId: req.body.tagid
@@ -581,7 +714,7 @@ app.post('/edittags', (req, res) => {
 
 	dbPool.getConnection((err, connection) => {
 		var query = utils.editTts(params, connection)
-		connection.query(query, [params.Mid, params.Chid, params.Ssml, params.VoiceId, params.SortId, params.TagId], (error, results) => {
+		connection.query(query, [params.Mid, params.Chid, stripval, params.VoiceId, params.SortId, params.TagId], (error, results) => {
 			if (error) {
 				throw error
 				res.sendStaus(504)
