@@ -8,14 +8,14 @@
             </p>
             <span v-if="result.MID" >
           <i
-            class="fa fa-volume-up fa-lg" 
+            class="fa fa-volume-up fa-lg vol" 
             aria-hidden="true"
             v-on:click="play(result)" 
           ></i>
         </span>
         </div>
       </div>
-      <div class="result-info">
+      <div class="result-info d-flex justify-content-between">
         <span v-if="result.tags">          
         <i aria-hidden="true" class="fa fa-tags"></i>  {{ result.tags }}
         </span>
@@ -188,7 +188,7 @@ export default {
    this.channelchange = this.result.TagName
    //console.log(this.result.SSML)
    var temp = "";
-   this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p><speak>"
+   this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p></speak>"
    this.result.SSML = temp
  }
 };
@@ -201,6 +201,7 @@ margin-top: 1rem;
 }
 .card-header {
   margin:.7rem;
+  margin-bottom:0px;
 }
 
 .card-header span {
@@ -247,8 +248,18 @@ margin-top: 1rem;
   margin-top: 0.2em;
   background: white;
 }
-.result-info {
-  margin-top: 1.5rem;
-}
 
+.card-body {
+  padding-bottom:0px;
+}
+.result-info {
+  margin-top: 0;
+}
+.result-info > span {
+ padding-top: .3rem; 
+}
+.card-header p, .vol {
+  /* color:rgb(219, 0, 88) */
+ color: #055905
+}
 </style>

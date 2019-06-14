@@ -217,7 +217,10 @@ export default {
 
 <style>
 body {
-  background: #fff url("/img/header-back.png") repeat;
+  /* background: #fff url("/img/header-back.png") repeat; */
+  background: #5cb85c;
+  border-top-color: rgb(51, 51, 51);
+  
 }
 .card-header {
   padding: 0px;

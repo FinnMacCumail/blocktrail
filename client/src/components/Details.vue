@@ -3,27 +3,45 @@
       <div class="col">
         <div class="card card-custom-wide">
           <div
-            class="card-custom-wide-img"
-            style="background-image: url(http://res.cloudinary.com/d3/image/upload/c_scale,q_auto:good,w_1110/trianglify-v1-cs85g_cc5d2i.jpg);"
-          ></div>
-          <div class="card-custom-avatar">
-            <img
+            class="text-center"            
+          >
+         <a href="https://ddbc.io/" title="ddbc home page"><img
               class="img-fluid"
-              src="http://res.cloudinary.com/d3/image/upload/c_pad,g_center,h_200,q_auto:eco,w_200/bootstrap-logo_u3c8dx.jpg"
+              src="../assets/ddbclogo.png"
               alt="Avatar"
-            >
+            ></a>
           </div>
+
           <div class="card-body">
-            <!-- <h4 class="card-title">Blockchain Query</h4> -->
             <form id="query-form" method="GET" action>
               <div class="input-group mb-3">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="search">
+                      <i class="fa fa-search" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    v-model="filter.search"
+                    class="form-control"
+                    id="search"
+                    placeholder="Search"
+                    aria-label="search"
+                    aria-describedby="search"
+                  >
+                </div>
+              </div>
+
+              <div class="input-group mb-3 d-flex flex-row my-flex-container" >
+
                 <div class="input-group-prepend">
-                  <span class="input-group-text" id="tags">
+                  <span class="input-group-text mr-auto my-flex-item" id="tags">
                     <i class="fa fa-tags" aria-hidden="true"></i>
                   </span>
                 </div>
 
-                <div class="form-item">
+                <div class="form-item mr-auto my-flex-item">
                   <div class="select-wrap">
                     <select
                       v-model="filter.tags"
@@ -61,33 +79,13 @@
                     </select>
                   </div>
                 </div>
-              </div>
-              <div class="input-group mb-3">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text" id="search">
-                      <i class="fa fa-search" aria-hidden="true"></i>
-                    </span>
-                  </div>
-                  <input
-                    type="text"
-                    v-model="filter.search"
-                    class="form-control"
-                    id="search"
-                    placeholder="Search"
-                    aria-label="search"
-                    aria-describedby="search"
-                  >
-                </div>
-              </div>
-
-              <div class="form-group">
                 <button
                   id="filter-button"
                   type="button"
-                  class="btn btn-primary"
+                  class="btn bg-success text-white my-flex-item"
                   @click="search"
                 >Search</button>
+
               </div>
             </form>
           </div>

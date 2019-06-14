@@ -1,6 +1,6 @@
 <template>
 <div>
- <select class="form-control" @change="onChange($event.target.value)" v-model="selectValue">
+ <select class="form-control chansel" @change="onChange($event.target.value)" v-model="selectValue">
           <option
             v-for="(selectValue, index) in selectValues"
             :value="selectValue"
@@ -54,5 +54,7 @@ export default {
 </script>
 
 <style>
-
+.chansel {
+   text-align: left;
+}
 </style>

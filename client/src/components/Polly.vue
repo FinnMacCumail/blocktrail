@@ -23,245 +23,7 @@
     </div>
 
     <div class="start-page">  
-          <div class="row butmob">
-            <div class="col-sm d-flex justify-content-between">
-              <button
-                class="buttons lightblue action-button"
-                @click="toggleVolume"
-                title="Emphasis the selected text"
-              >
-                <i class="fa fa-volume-up" aria-hidden="true"></i>
-                <span class="mobile-text">Volume</span>
-              </button>
-              <button
-                class="buttons lightblue action-button"
-                @click="emphasis"
-                title="Emphasis the selected text"
-              >
-                <i class="fa fa-bold" aria-hidden="true"></i>
-                <span class="mobile-text">Emphasis</span>
-              </button>
-
-              <button
-                class="buttons lightblue action-button"
-                @click="toggleDelay"
-                title="Insert a delay"
-              >
-                <i class="fa fa-clock-o" aria-hidden="true"></i>
-                <span class="mobile-text">
-                  Insert
-                  delay
-                </span>
-              </button>
-              <button
-                class="buttons lightblue action-button"
-                @click="pitchUp"
-                title="Pitch the sound up"
-              >
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                <span class="mobile-text">Pitch</span>
-              </button>
-              <button
-                class="buttons lightblue action-button"
-                @click="pitchDown"
-                title="Pitch the sound down"
-              >
-                <i class="fa fa-minus-circle" aria-hidden="true"></i>
-                <span class="mobile-text">Pitch</span>
-              </button>
-              <button
-                class="buttons lightblue action-button"
-                @click="toggleSpeedMenu"
-                title="Choose speed"
-              >
-                <i class="fa fa-bolt" aria-hidden="true"></i>
-                <span class="mobile-text">Speed</span>
-              </button>
-            </div>
-          </div>
-          <div class="row butmob">
-            <div class="col-sm d-flex justify-content-between">
-              <button class="buttons orange action-button" @click="soft" title="amazon soft">
-                <i class="fa fa-level-down" aria-hidden="true"></i>
-                <span class="mobile-text">Soft</span>
-              </button>
-              <button
-                class="buttons orange action-button"
-                @click="toggleBreathMenu"
-                title="amazon breathed"
-              >
-                <i class="fa fa-heartbeat" aria-hidden="true"></i>
-                <span class="mobile-text">
-                  Insert
-                  Breath
-                </span>
-              </button>
-              <button class="buttons orange action-button" @click="whisper" title="amazon whisper">
-                <i class="fa fa-comment" aria-hidden="true"></i>
-                <span class="mobile-text">Whisper</span>
-              </button>
-              <button
-                class="buttons orange action-button"
-                @click="drc"
-                title="amazon  Dynamic Range Compression"
-              >
-                <i class="fa fa-cogs" aria-hidden="true"></i>
-                <span class="mobile-text">drc</span>
-              </button>
-              <button
-                class="buttons orange action-button"
-                @click="toggleTimbre"
-                title="amazon tabre range"
-              >
-                <i class="fa fa-comment" aria-hidden="true"></i>
-                <span class="mobile-text">Timbre</span>
-              </button>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm">
-              <div class="choose-speed toggle-visible">
-                <div class="speed-button-container">
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="speed('fast')"
-                    title="Speed fast"
-                  >
-                    <span>Fast</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="speed('medium')"
-                    title="Speed medium"
-                  >
-                    <span>Medium</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="speed('slow')"
-                    title="Speed slow"
-                  >
-                    <span>Slow</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm">
-              <div class="choose-breathSpeed toggle-visible">
-                <div class="breathSpeed-button-container">
-                  <button
-                    class="buttons orange action-button"
-                    @click="insertBreath('fast')"
-                    title="Speed fast"
-                  >
-                    <span>Fast</span>
-                  </button>
-                  <button
-                    class="buttons orange action-button"
-                    @click="insertBreath('medium')"
-                    title="Speed medium"
-                  >
-                    <span>Medium</span>
-                  </button>
-                  <button
-                    class="buttons orange action-button"
-                    @click="insertBreath('slow')"
-                    title="Speed slow"
-                  >
-                    <span>Slow</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm">
-              <div class="choose-timbre toggle-visible">
-                <vue-slider
-                    ref="slider"
-                    v-model="timbrevalue"
-                    v-bind="timbreoptions"
-                  ></vue-slider>
-                  <h1>{{ timbrevalue }}</h1>
-                <button
-                  class="buttons orange action-button"
-                  @click="timbre"
-                  title="Timbre Speed"
-                  id="timbreBut"
-                >timbre</button>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm">
-              <div class="choose-delay toggle-visible">
-                <vue-slider
-                    ref="slider"
-                    v-model="delayvalue"
-                    v-bind="delayoptions"
-                  ></vue-slider>
-                  <h1>{{ delayvalue }}</h1>
-                <button
-                  class="buttons orange action-button"
-                  @click="insertDelay"
-                  title="Delay Speed"
-                  id="delayBut"
-                >Delay</button>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm">
-              <div class="choose-volume toggle-visible">
-                <div class="volume-button-container">
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="volmue('silent')"
-                    title="Speed fast"
-                  >
-                    <span>silent</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="volmue('x-soft')"
-                    title="Speed medium"
-                  >
-                    <span>x-soft</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="volmue('soft')"
-                    title="Speed slow"
-                  >
-                    <span>soft</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="volmue('medium')"
-                    title="Speed slow"
-                  >
-                    <span>medium</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="volmue('loud')"
-                    title="Speed slow"
-                  >
-                    <span>loud</span>
-                  </button>
-                  <button
-                    class="buttons lightblue action-button"
-                    @click="volmue('x-loud')"
-                    title="Speed slow"
-                  >
-                    <span>x-loud</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+         
         
         <!-- <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()" @blur="highlightContent"> -->
         <div contenteditable="true" class="editor butmob" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()">
@@ -272,11 +34,8 @@
 
         <div class="row butmob">   
           <div class="col-sm d-flex justify-content-between">       
-            <button class="buttons green action-button" @click="ssmlReveal">
-              SSML
-              <i class="fa fa-code" aria-hidden="true"></i>
-            </button>
-              <button class="buttons red" @click="sendSsml" id="myButton">PLAY</button>
+            
+              <button class="buttons green" @click="sendSsml" id="myButton">PLAY</button>
           </div>
         </div>
 
@@ -304,7 +63,7 @@
               <selectchannel :selectedUserRating="Polly.TagName" :error="error"></selectchannel>
             </div>
             <div class="d-flex flex-column justify-content-end">
-              <button class="buttons red bottomdiv" id="saveButton" @click="save">SAVE</button>
+              <button class="buttons green bottomdiv" id="saveButton" @click="save">SAVE</button>
             </div>         
         </div>
       </div>
@@ -328,8 +87,8 @@ export default {
   },
   data() {
     return {
-      selectValues:  ["Danish", "Dutch", "Australian English", "British English", "Indian English", "US English", "Welsh English", "French", "Canadian French", "German", "Indian English", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Brazilian Portuguese", "Romanian", "Russian", "Castilian Spanish", "Mexican Spanish", "US Spanish", "Swedish", "Welsh"],
-      DisplayValues: ["Danish", "Dutch", "English, Australian", "English, British", "English, Indian", "English, US", "English, Welsh", "French", "French, Canadian", "German", "Hindi", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Portuguese, Brazilian", "Romanian", "Russian", "Spanish, Castilian", "Spanish, Mexican", "Spanish, US", "Swedish", "Welsh"],
+      selectValues:  ["Chinese Mandarin","Danish", "Dutch", "Australian English", "British English", "Indian English", "US English", "Welsh English", "French", "Canadian French", "German", "Indian English", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Brazilian Portuguese", "Romanian", "Russian", "Castilian Spanish", "Mexican Spanish", "US Spanish", "Swedish", "Welsh"],
+      DisplayValues: ["Chinese Mandarin","Danish", "Dutch", "English, Australian", "English, British", "English, Indian", "English, US", "English, Welsh", "French", "French, Canadian", "German", "Hindi", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Portuguese, Brazilian", "Romanian", "Russian", "Spanish, Castilian", "Spanish, Mexican", "Spanish, US", "Swedish", "Welsh"],
 
       secondarySelectValues: [],
       LanguageName: '',
@@ -572,6 +331,8 @@ export default {
 
     parseSsml(evt) {
 
+      //console.log(evt)
+
       var $newContent = $("<p/>");
       /* Wrap text */
       //$newContent.append(html);
@@ -714,8 +475,8 @@ export default {
       // console.log(tempval)
       // return "<speak>" + tempval[0].innerHTML + "</speak>";
      // return this.Polly.SSML;
-      this.geteditcontent()
-     this.$emit('changessml', this.parseSsml(this.htmlSSML))
+      //this.geteditcontent()
+     //this.$emit('changessml', this.parseSsml(this.htmlSSML))
     //  console.log(this.Polly)
      this.$emit('playmessage',this.Polly)
     },
@@ -762,7 +523,7 @@ export default {
       let db = this.Polly.db;
       let id = this.Polly.id;
       let edref = "vueeditor" + id + "-" + db;
-      this.htmlSSML = this.$refs[edref].innerHTML
+      this.htmlSSML = "<speak>" + this.$refs[edref].innerHTML + "</speak>"
       //return this.$refs[edref].innerHTML
     },
     annotationchange() {
@@ -823,7 +584,7 @@ export default {
     }
     if(this.Polly.SSML) {      
       
-      this.htmlSSML = this.Polly.SSML;
+      this.htmlSSML = "<speak>" + this.Polly.SSML + "</speak>";
     }
     else {
       this.htmlSSML = "<speak><p>" + this.Polly.displayData + "</p></speak>";
@@ -860,5 +621,7 @@ h4 {
   font-size: 1.1rem;
  
 }
-
+.bottomdiv {
+  margin-bottom:1rem;
+}
 </style>
