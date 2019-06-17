@@ -45,6 +45,7 @@
 import Polly from "./Polly.vue";
 import $ from 'jquery'
 
+
 export default {
   name: "Result",
   props: {
@@ -137,25 +138,38 @@ export default {
         Channelchange: this.channelchange
       }
       
-      $.ajax({
-        type: "POST",
-        contentType: "application/json",
-        url: tagurl,
-        data: JSON.stringify(params),
-        dataType: "json",
-        // success: function(response, status, xhr) {
-        //   // console.log(
-        //   //   "Success!" + response + ", Status: " + status + ", xhr: " + xhr
-        //   // );
-        //   // if (response.redirect) {
-        //   //   window.location = response.redirectURL;
-        //   // }
-        // },
-        error: function(e) {
-          alert("Error!", e);
-          //console.log("ERROR: ", e);
-        }
-      });
+      // $.ajax({
+      //   type: "POST",
+      //   contentType: "application/json",
+      //   url: tagurl,
+      //   data: JSON.stringify(params),
+      //   dataType: "json",
+      //   success: function(response, status, xhr) {
+      //     console.log(
+      //       "Success!" + response + ", Status: " + status + ", xhr: " + xhr
+      //     );
+      //     //window.location = response.redirectURL;
+      //     //window.location.reload();
+      //     this.$parent.$emit('click-search')
+      //     // if (response.redirect) {
+      //     //   console.log("redirect happened")
+      //     //   window.location = response.redirectURL;
+      //     // }
+      //   },
+      //   error: function(e) {
+      //     alert("Error!", e);
+      //     console.log("ERROR: ", e);
+      //   }
+      // });
+
+      this.$axios.post(tagurl, params).then(() => {
+        
+        this.$emit('refresh')
+      })
+      .catch((function (error){
+        console.log(error)
+      }))
+
 
       this.$emit("selected", null);
       } else {

@@ -6,7 +6,8 @@
       :key="result.transaction_hash"
       :is-selected="selectedItem"
       @selected="handleSelected($event)"
-      :id="'r' + result.transaction_hash"      
+      :id="'r' + result.transaction_hash"
+      v-on="$listeners"    
     ></result>
   </div>
 </template>

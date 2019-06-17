@@ -2,7 +2,7 @@
   <div id="app">
     <!-- <Menudll></Menudll> -->
     <Details :filter="filter" @click-search="search"></Details>
-    <Results :Results="results"></Results>
+    <Results :Results="results" @refresh="search"></Results>
   </div>
 </template>
 
