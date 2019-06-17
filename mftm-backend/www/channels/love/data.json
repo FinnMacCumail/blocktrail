@@ -3,7 +3,7 @@
 {
 
 
-"SSML": "<speak>                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
+"SSML": "<speak>\n                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
 
 
 "VoiceId": "Matthew",
@@ -19,7 +19,7 @@
 {
 
 
-"SSML": "<speak>                    <p>VICTOR SEBOROWSKI MARRIED TRACEY SOLOMON IN MILLFORD MI</p></speak>",
+"SSML": "<speak>\n                    <p>VICTOR SEBOROWSKI MARRIED TRACEY SOLOMON IN MILLFORD MI</p></speak>",
 
 
 "VoiceId": "Joey",
@@ -35,7 +35,7 @@
 {
 
 
-"SSML": "<speak>                    <p>dom loves angela always</p></speak>",
+"SSML": "<speak>\n                    <p>dom loves angela always</p></speak>",
 
 
 "VoiceId": "Miguel",
@@ -51,7 +51,7 @@
 {
 
 
-"SSML": "<speak>                    <p>But I have the duty of my family <amazon:breath duration=\"medium\" volume=\"medium\"></amazon:breath>&amp; my boy</p></speak>",
+"SSML": "<speak>\n                    <p>But I have the duty of my family <amazon:breath duration=\"medium\" volume=\"medium\"></amazon:breath>&amp; my boy</p></speak>",
 
 
 "VoiceId": "Hans",
@@ -67,7 +67,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] <amazon:breath duration=\"medium\" volume=\"medium\"></amazon:breath>Quentin Young Benzle,<amazon:breath duration=\"short\" volume=\"loud\"></amazon:breath> We Love You!</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] <amazon:breath duration=\"medium\" volume=\"medium\"></amazon:breath>Quentin Young Benzle,<amazon:breath duration=\"short\" volume=\"loud\"></amazon:breath> We Love You!</p></speak>",
 
 
 "VoiceId": "Kendra",
@@ -83,7 +83,7 @@
 {
 
 
-"SSML": "<speak>                    <p>\"297 &gt; James Garland:  I asked this incredible woman to marry me yesterday and she said, \"Yes.\" Love you, Anne Marie Speck!Anne Marie Speck:  I have this man to spend the rest of my days with. Thanks to our friends in Austin and our friends from home for helping to make yesterday a truly perfect day James &amp; Anne</p></speak>",
+"SSML": "<speak>\n                    <p>James Garland:  I asked this incredible woman to marry me yesterday and she said, \"Yes.\" Love you, Anne Marie Speck!\n\nAnne Marie Speck:  I have this man to spend the rest of my days with. Thanks to our friends in Austin and our friends from home for helping to make yesterday a truly perfect day. James &amp; Anne</p></speak>",
 
 
 "VoiceId": "Geraint",
@@ -99,7 +99,7 @@
 {
 
 
-"SSML": "<speak>                    <p>/BTCC/ Anja, Valentin, Maximilian, ich liebe Euch! Christian</p></speak>",
+"SSML": "<speak>\n                    <p>Anja, Valentin, Maximilian, ich liebe Euch! Christian</p></speak>",
 
 
 "VoiceId": "Justin",
@@ -115,7 +115,7 @@
 {
 
 
-"SSML": "<speak>                    <p>julia_is_awesome</p></speak>",
+"SSML": "<speak>\n                    <p>julia_is_awesome</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -131,7 +131,7 @@
 {
 
 
-"SSML": "<speak>                    <p>脇山珠美ちゃんカワイイ！</p></speak>",
+"SSML": "<speak>\n                    <p>脇山珠美ちゃんカワイイ！</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -147,7 +147,7 @@
 {
 
 
-"SSML": "<speak>                    <p>alete Dini ama a Mailu Espalla.</p></speak>",
+"SSML": "<speak>\n                    <p>alete Dini ama a Mailu Espalla.\n</p></speak>",
 
 
 "VoiceId": "Giorgio",
@@ -163,7 +163,7 @@
 {
 
 
-"SSML": "<speak>                    <p>RAJ ♥ JESS-POOCHIES4LYFE!I promise to love you until the last beat of my heart.You are my everything.</p></speak>",
+"SSML": "<speak>\n                    <p>RAJ ♥ JESS-POOCHIES4LYFE!\nI promise to love you \nuntil the last beat of my heart.\nYou are my everything.</p></speak>",
 
 
 "VoiceId": "Matthew",
@@ -179,7 +179,7 @@
 {
 
 
-"SSML": "                    <p>Buddy is the<emphasis level=\"strong\"> best </emphasis>dog in the world</p>",
+"SSML": "\n                    <p>Buddy is the<emphasis level=\"strong\"> best </emphasis>dog in the world</p>",
 
 
 "VoiceId": "Geraint",
@@ -195,7 +195,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I love you more than Narcissus loved himself.</p></speak>",
+"SSML": "<speak>\n                    <p>I love you more than Narcissus loved himself.</p></speak>",
 
 
 "VoiceId": "Kendra",
@@ -211,7 +211,7 @@
 {
 
 
-"SSML": "<speak>                    <p>HaoBTC/♥Qiong&amp;Asbjørn ♥2015.8.22♥the fir</p></speak>",
+"SSML": "<speak>\n                    <p>HaoBTC/♥Qiong&amp;Asbjørn ♥2015.8.22♥the fir</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -227,7 +227,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] Miss Meng, Miss You.</p></speak>",
+"SSML": "<speak>\n                    <p>Miss Meng, Miss You.</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -243,7 +243,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Jonathan Bertrand ♥ Catherine Batista-PrevostSince November 19 2016</p></speak>",
+"SSML": "<speak>\n                    <p>Jonathan Bertrand ♥ Catherine Batista-Prevost\n\nSince November 19 2016</p></speak>",
 
 
 "VoiceId": "Joanna",
@@ -259,7 +259,7 @@
 {
 
 
-"SSML": "<speak>                    <p>\\000000000000000063:Thinking of you ♥#Loraine #Elizabeth #Torp #Bobby #WhiteLNK|00000000000000000000000066*9777d574716081a3fc25ea66590cb9d8b171b4c180cad3dc1a16997263207b6cLoraine#############Elizabeth###########Torp################Bobby###############White###############</p></speak>",
+"SSML": "<speak>\n                    <p>\\000000000000000063:Thinking of you ♥\n\n#Loraine #Elizabeth #Torp \n#Bobby #WhiteLNK|00000000000000000000000066*9777d574716081a3fc25ea66590cb9d8b171b4c180cad3dc1a16997263207b6c\nLoraine#############Elizabeth###########Torp################Bobby###############White###############</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -275,7 +275,7 @@
 {
 
 
-"SSML": "<speak>                    <p> 梁岳：上半辈子34年，感谢有你18年的陪伴！</p></speak>",
+"SSML": "<speak>\n                    <p> 梁岳：上半辈子34年，感谢有你18年的陪伴！</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -291,7 +291,7 @@
 {
 
 
-"SSML": "<speak>                    <p>红小豆\"新婚快乐,永浴爱河！</p></speak>",
+"SSML": "<speak>\n                    <p>红小豆\"新婚快乐,永浴爱河！</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -307,7 +307,7 @@
 {
 
 
-"SSML": "<speak>                    <p>HaoBTC/to Yvonne:So you think you can love me a</p></speak>",
+"SSML": "<speak>\n                    <p>HaoBTC/to Yvonne:So you think you can love me a</p></speak>",
 
 
 "VoiceId": "Aditi",
@@ -323,7 +323,7 @@
 {
 
 
-"SSML": "<speak>                    <p>BTCC/ Kaidy&amp;Daisy forever love!</p></speak>",
+"SSML": "<speak>\n                    <p>Kaidy &amp; Daisy forever love!</p></speak>",
 
 
 "VoiceId": "Justin",
@@ -339,7 +339,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Viljami Räisä and Heidi Suokas got engaged the first day of March 2016 ♥</p></speak>",
+"SSML": "<speak>\n                    <p>Viljami Räisä and Heidi Suokas got engaged the first day of March 2016 ♥\n</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -355,7 +355,7 @@
 {
 
 
-"SSML": "<speak>                    <p>In the Spirit. J&amp;X Forever Love.</p></speak>",
+"SSML": "<speak>\n                    <p>In the Spirit. J&amp;X Forever Love.</p></speak>",
 
 
 "VoiceId": "Kimberly",
@@ -371,7 +371,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Chandler Guo loves YangYang Jin.</p></speak>",
+"SSML": "<speak>\n                    <p>Chandler Guo loves YangYang Jin.</p></speak>",
 
 
 "VoiceId": "Joanna",
@@ -387,7 +387,7 @@
 {
 
 
-"SSML": "<speak>                    <p>/ViaBTC/Yang Hai Po Love Huang Zhao Zhao/</p></speak>",
+"SSML": "<speak>\n                    <p>/ViaBTC/Yang Hai Po Love Huang Zhao Zhao/</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -403,7 +403,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] Tyler Odean ♥ Laura Holmes</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] Tyler Odean ♥ Laura Holmes</p></speak>",
 
 
 "VoiceId": "Ivy",
@@ -419,7 +419,7 @@
 {
 
 
-"SSML": "<speak>                    <p>/Happy Marriage! Eprem Urumashvili and Gvantsa Chkheidze./BitFury/</p></speak>",
+"SSML": "<speak>\n                    <p>/Happy Marriage! Eprem Urumashvili and Gvantsa Chkheidze./BitFury/</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -435,7 +435,7 @@
 {
 
 
-"SSML": "<speak>                    <p>/ViaBTC/Haipo Yang loves Zhaozhao Huang forever./</p></speak>",
+"SSML": "<speak>\n                    <p>/ViaBTC/Haipo Yang loves Zhaozhao Huang forever./</p></speak>",
 
 
 "VoiceId": "Geraint",
@@ -451,7 +451,7 @@
 {
 
 
-"SSML": "<speak>                    <p>father could not ask for more perfect daughters.I #Love you both so much!!♥ #########father##############Love################</p></speak>",
+"SSML": "<speak>\n                    <p>father could not ask for more perfect daughters.\n\nI #Love you both so much!!\n\n♥ #########father##############Love################</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -467,7 +467,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Frida, Maya, Tia and Mika today I love you more than yesterday but much less than tomorrow</p></speak>",
+"SSML": "<speak>\n                    <p>Frida, Maya, Tia and Mika today I love you more than yesterday but much less than tomorrow\n</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -483,7 +483,7 @@
 {
 
 
-"SSML": "<speak>                    <p>The minute I heard my first love story,I started looking for you, not knowinghow blind that was.Lovers don't finally meet somewhere,they're in each other all along.#RumiRumi</p></speak>",
+"SSML": "<speak>\n                    <p>The minute I heard my first love story,\nI started looking for you, not knowing\nhow blind that was.\nLovers don't finally meet somewhere,\nthey're in each other all along.\n#RumiRumi</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -499,7 +499,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Dear Lisa,Thank you for always being there for me.I love you more every day.The more I get to know you, the more mysterious and interesting you become.- Caleb</p></speak>",
+"SSML": "<speak>\n                    <p>Dear Lisa,\nThank you for always being there for me.\nI love you more every day.\nThe more I get to know you, the more mysterious and interesting you become.\n- Caleb</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -515,7 +515,7 @@
 {
 
 
-"SSML": "<speak>                    <p>/BTCC/ 比特币区块链，见证爱情永不变~任婧王明星</p></speak>",
+"SSML": "<speak>\n                    <p>/BTCC/ 比特币区块链，见证爱情永不变~任婧王明星</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -531,7 +531,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Matt Loves Stacey.  </p></speak>",
+"SSML": "<speak>\n                    <p>Matt Loves Stacey.  </p></speak>",
 
 
 "VoiceId": "Kendra",
@@ -547,7 +547,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Pavlo+Tatiana = Love</p></speak>",
+"SSML": "<speak>\n                    <p>Pavlo+Tatiana = Love</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -563,7 +563,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Ronald Bynoe Loves Judith Bynoe with all his heart!!! May 23rd, 2008 (:</p></speak>",
+"SSML": "<speak>\n                    <p>Ronald Bynoe Loves Judith Bynoe with all his heart!!! May 23rd, 2008 (:</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -579,7 +579,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Once upon a time, Bryant loved a girl named Alina. That time is now, and always.</p></speak>",
+"SSML": "<speak>\n                    <p>Once upon a time, Bryant loved a girl named Alina. That time is now, and always.\n</p></speak>",
 
 
 "VoiceId": "Justin",
@@ -595,7 +595,7 @@
 {
 
 
-"SSML": "<speak>                    <p>юк (Україна, Київ) 8 лютого 1982 рокумають намір вступити в шлюб літовати його в блокчейн бки (Олексанубецький, Мугова, Татьяна Надід)</p></speak>",
+"SSML": "<speak>\n                    <p>юк (Україна, Київ) 8 лютого 1982 року\nмають намір вступити в шлюб літовати його в блокчейн бки (Олексанубецький, Мугова, Татьяна Надід)</p></speak>",
 
 
 "VoiceId": "Tatyana",
@@ -611,7 +611,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] Happy 4th anniversary Emily! Love you always - Chris</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] Happy 4th anniversary Emily! Love you always - Chris</p></speak>",
 
 
 "VoiceId": "Salli",
@@ -627,7 +627,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Megan &amp; Gianni Forever!</p></speak>",
+"SSML": "<speak>\n                    <p>Megan &amp; Gianni Forever!</p></speak>",
 
 
 "VoiceId": "Joanna",
@@ -643,7 +643,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Papai te ama, Júlia</p></speak>",
+"SSML": "<speak>\n                    <p>Papai te ama, Júlia</p></speak>",
 
 
 "VoiceId": "Lucia",
@@ -659,7 +659,7 @@
 {
 
 
-"SSML": "<speak>                    <p> - ми одружуй день стане гарним по і щасливогод за адресою Лютнева 58а, Чапаєвка Ресторан МаячокЧекаємо на Вас!</p></speak>",
+"SSML": "<speak>\n                    <p> - ми одружуй день стане гарним по і щасливогод за адресою Лютнева 58а, Чапаєвка \nРесторан Маячок\nЧекаємо на Вас!</p></speak>",
 
 
 "VoiceId": "Tatyana",
@@ -675,7 +675,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Congratulations Janet Kim and Roland Lu!  I am so happy for you both to have found each other to share the rest of your life's journey!</p></speak>",
+"SSML": "<speak>\n                    <p>Congratulations Janet Kim and Roland Lu!  I am so happy for you both to have found each other to share the rest of your life's journey!\n</p></speak>",
 
 
 "VoiceId": "Salli",
@@ -691,7 +691,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Congrats! Janet and Roland!  May your joy and happiness be forevermore!</p></speak>",
+"SSML": "<speak>\n                    <p>Congrats! Janet and Roland!  May your joy and happiness be forevermore!\n</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -707,7 +707,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Congratulations Janet Kim &amp; Roland Lu!  May your joy and happiness be forevermore.</p></speak>",
+"SSML": "<speak>\n                    <p>Congratulations Janet Kim &amp; Roland Lu!  May your joy and happiness be forevermore.\n</p></speak>",
 
 
 "VoiceId": "Justin",
@@ -723,7 +723,7 @@
 {
 
 
-"SSML": "<speak>                    <p>This certainly hasn't changed. Ariel, I love you!</p></speak>",
+"SSML": "<speak>\n                    <p>This certainly hasn't changed. Ariel, I love you!\n</p></speak>",
 
 
 "VoiceId": "Geraint",
@@ -739,7 +739,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I love you Durga forever, happpy birthday have a nice life ahead.</p></speak>",
+"SSML": "<speak>\n                    <p>I love you Durga forever, happpy birthday have a nice life ahead.\n</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -755,7 +755,7 @@
 {
 
 
-"SSML": "<speak>                    <p><prosody rate=\"slow\">martijn ♥ bjorn</prosody></p></speak>",
+"SSML": "<speak>\n                    <p><prosody rate=\"slow\">martijn ♥ bjorn</prosody></p></speak>",
 
 
 "VoiceId": "Salli",
@@ -771,7 +771,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Kinari &amp; Marcus 2016</p></speak>",
+"SSML": "<speak>\n                    <p>Kinari &amp; Marcus 2016</p></speak>",
 
 
 "VoiceId": "Matthew",
@@ -787,7 +787,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Anniina ♥ Ilmari 11.11.2016</p></speak>",
+"SSML": "<speak>\n                    <p>Anniina ♥ Ilmari 11.11.2016\n</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -803,7 +803,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Dominika Kowacz i Adam Bukowski: Zakochani i wiadomi, e Nasza mio to ncemy razem i przez wiat! Sakrament maestwa zawarty w dniu 10.12.2016 roku o godzinie 14:00 w kociele NMP z Lourdes przy ul. Misjonarskiej 37 w Krakowie. </p></speak>",
+"SSML": "<speak>\n                    <p>Dominika Kowacz i Adam Bukowski: Zakochani i wiadomi, e Nasza mio to ncemy razem i przez wiat! Sakrament maestwa zawarty w dniu 10.12.2016 roku o godzinie 14:00 w kociele NMP z Lourdes przy ul. Misjonarskiej 37 w Krakowie. </p></speak>",
 
 
 "VoiceId": "Emma",
@@ -819,7 +819,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] 荣清永远爱陈欢！2015.6.15</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] 荣清永远爱陈欢！2015.6.15</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -835,7 +835,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Tobias, Love you Brother! it was more than a pleasure to being around you in the past 2 months. I sign it on the blockchain that we will start our startup in a few years! Ronen</p></speak>",
+"SSML": "<speak>\n                    <p>Tobias, Love you Brother! it was more than a pleasure to being around you in the past 2 months. I sign it on the blockchain that we will start our startup in a few years! Ronen\n</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -851,7 +851,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Tobias - love you man. Blockchain at Berkeley owes everything to you. Writing this on the blockchain so that your legacy is never forgotten. ~Max</p></speak>",
+"SSML": "<speak>\n                    <p>Tobias - love you man. Blockchain at Berkeley owes everything to you. Writing this on the blockchain so that your legacy is never forgotten. ~Max\n</p></speak>",
 
 
 "VoiceId": "Justin",
@@ -867,7 +867,7 @@
 {
 
 
-"SSML": "<speak>                    <p><prosody rate=\"slow\">nina + frank = ♥</prosody></p></speak>",
+"SSML": "<speak>\n                    <p><prosody rate=\"slow\">nina + frank = ♥</prosody></p></speak>",
 
 
 "VoiceId": "Joanna",
@@ -883,7 +883,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Milo River and Otto Atlas Clark. 2016-12-22</p></speak>",
+"SSML": "<speak>\n                    <p>Milo River and Otto Atlas Clark. 2016-12-22\n</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -899,7 +899,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] 钟秋岭LOVE向佳一万年</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] 钟秋岭LOVE向佳一万年</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -915,7 +915,7 @@
 {
 
 
-"SSML": "<speak>                    <p>AKQA Berlin ♥ Rhian</p></speak>",
+"SSML": "<speak>\n                    <p>AKQA Berlin ♥ Rhian</p></speak>",
 
 
 "VoiceId": "Geraint",
@@ -931,7 +931,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Ajit Jose and Cashmy Joy got married on January 2,2017.</p></speak>",
+"SSML": "<speak>\n                    <p>Ajit Jose and Cashmy Joy got married on January 2,2017.\n</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -947,7 +947,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Meine Niki Ich LIEBE DICH so so sehr ! Für Immer und Ewig ! Dein Schätzelchen</p></speak>",
+"SSML": "<speak>\n                    <p>Meine Niki Ich LIEBE DICH so so sehr ! Für Immer und Ewig ! Dein Schätzelchen\n</p></speak>",
 
 
 "VoiceId": "Vicki",
@@ -963,7 +963,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] Hi Andrea!! ♥</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] Hi Andrea!! ♥</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -979,7 +979,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Water is blueMelons are redsomethingsomethingI love you- Saumensch</p></speak>",
+"SSML": "<speak>\n                    <p>Water is blue\nMelons are red\nsomethingsomething\nI love you\n- Saumensch</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -995,7 +995,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Hive1.net Current Hash:  75cf2f5e1b9e56a17a528025808aaadaa9f33991Hi Mom!  Love you.  - Matt</p></speak>",
+"SSML": "<speak>\n                    <p>Hive1.net Current Hash:  75cf2f5e1b9e56a17a528025808aaadaa9f33991\n\nHi Mom!  Love you.  - Matt</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1011,7 +1011,7 @@
 {
 
 
-"SSML": "<speak>                    <p>My love to all creatures in this reality is infinite. </p><break time=\"2s\"></break><p>My love to one of these creatures reaches beyond this reality. You are everything to me Jana Sedlackova. - Petr</p></speak>",
+"SSML": "<speak>\n                    <p>My love to all creatures in this reality is infinite. </p><break time=\"2s\"></break><p>My love to one of these creatures reaches beyond this reality. You are everything to me Jana Sedlackova. - Petr\n</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -1027,7 +1027,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Marcus ♥ Kinari 2017</p></speak>",
+"SSML": "<speak>\n                    <p>Marcus ♥ Kinari 2017\n</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1043,7 +1043,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Mishka Moya, I Love You! - to Nafisa Amiri ♥</p></speak>",
+"SSML": "<speak>\n                    <p>Mishka Moya, I Love You! - to Nafisa Amiri ♥\n</p></speak>",
 
 
 "VoiceId": "Aditi",
@@ -1059,7 +1059,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Te amo mi reina!</p></speak>",
+"SSML": "<speak>\n                    <p>Te amo mi reina!</p></speak>",
 
 
 "VoiceId": "Penélope",
@@ -1075,7 +1075,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I love you Erica. I always will.You are one of the best people I've ever met and I am so lucky to have married you.</p></speak>",
+"SSML": "<speak>\n                    <p>I love you Erica. I always will.\n\nYou are one of the best people I've ever met and I am so lucky to have married you.</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -1091,7 +1091,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Happy Birthday Josh Mullin! May your advanced age and my love forever be recorded on the blockchain. Fag. </p></speak>",
+"SSML": "<speak>\n                    <p>Happy Birthday Josh Mullin! May your advanced age and my love forever be recorded on the blockchain. Fag. \n</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -1107,7 +1107,7 @@
 {
 
 
-"SSML": "<speak>                    <p><prosody rate=\"slow\">Hi Kayleigh :) I just wanted to let you know I will love you for as long as this message is alive. (Hint: blockchain cant be deleted or altered in any way) Frank</prosody></p></speak>",
+"SSML": "<speak>\n                    <p><prosody rate=\"slow\">Hi Kayleigh :) I just wanted to let you know I will love you for as long as this message is alive. (Hint: blockchain cant be deleted or altered in any way) Frank</prosody></p></speak>",
 
 
 "VoiceId": "Joey",
@@ -1123,7 +1123,7 @@
 {
 
 
-"SSML": "<speak>                    <p>08.09.2017 Jason King Loves Hannah Belman till the End of Time</p></speak>",
+"SSML": "<speak>\n                    <p>08.09.2017 Jason King Loves Hannah Belman till the End of Time\n</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -1139,7 +1139,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Hpy 1yr MyDokey lv u</p></speak>",
+"SSML": "<speak>\n                    <p>Hpy 1yr MyDokey lv u</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -1155,7 +1155,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Forever and AlwaysP.P.S Including the Oh yeah and oone la and I'm so happy to and future generati and the most loving card will live for  hold your hand and  to hear me say than wife a husband coul wiith you.No word),MikeyBadabushka..! Hola from 2018 :E&amp;M 25/06/2016P.S I just want everyoneIt's encoded on the One day our familiesTo EmmaI thought ias long as bitcoin, ave each other (to have you).Happy 28tbest mum to our kidsblockcchain which cad everr ask for.Madison, Isaac and I le friends and familye in our family or heart. I love you to h birthday my sweethhe love that we sharhow cool is that :D k you for being the n never be erased.nd :D hahahaP.P.P.Sockchain birthday caol to write you a blons will read this, ove you so very muchow lucky we are to hrd :)This birthdays can ever explain tse messages at the eshare life's journeyst thing... Hi futurt would be pretty cothe moonn and back! </p></speak>",
+"SSML": "<speak>\n                    <p>\n\nForever and Always\nP.P.S Including the Oh yeah and oone la and I'm so happy to and future generati and the most loving card will live for  hold your hand and  to hear me say than wife a husband coul wiith you.\n\nNo word),\nMikey\n\nBadabushka\n..! Hola from 2018 :E&amp;M 25/06/2016\n\nP.S I just want everyoneIt's encoded on the One day our familiesTo Emma\n\nI thought ias long as bitcoin, ave each other (to have you).\n\nHappy 28tbest mum to our kidsblockcchain which cad everr ask for.\n\nMadison, Isaac and I le friends and familye in our family or heart. I love you to h birthday my sweethhe love that we sharhow cool is that :D k you for being the n never be erased.\n\nnd :D hahaha\nP.P.P.Sockchain birthday caol to write you a blons will read this, ove you so very muchow lucky we are to hrd :)\n\nThis birthdays can ever explain tse messages at the eshare life's journeyst thing... Hi futurt would be pretty cothe moonn and back! </p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1171,7 +1171,7 @@
 {
 
 
-"SSML": "<speak>                    <p>votexxxxxxxxxxxxxxxx</p></speak>",
+"SSML": "<speak>\n                    <p>votexxxxxxxxxxxxxxxx</p></speak>",
 
 
 "VoiceId": "Salli",
@@ -1187,7 +1187,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Ron Paulxxxxxxxxxxxx</p></speak>",
+"SSML": "<speak>\n                    <p>Ron Paulxxxxxxxxxxxx</p></speak>",
 
 
 "VoiceId": "Salli",
@@ -1203,7 +1203,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I love wizkid057 ♥</p></speak>",
+"SSML": "<speak>\n                    <p>I love wizkid057 ♥</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1235,7 +1235,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] To Ja, Jessalyn and Jamie-Leigh. I love you all forever</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] To Ja, Jessalyn and Jamie-Leigh. I love you all forever</p></speak>",
 
 
 "VoiceId": "Geraint",
@@ -1251,7 +1251,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Love you man, to death, for reals</p></speak>",
+"SSML": "<speak>\n                    <p>Love you man, to death, for reals</p></speak>",
 
 
 "VoiceId": "Amy",
@@ -1267,7 +1267,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Ay yo B, catch this! Happy valentines day!</p></speak>",
+"SSML": "<speak>\n                    <p>Ay yo B, catch this! Happy valentines day!</p></speak>",
 
 
 "VoiceId": "Liv",
@@ -1283,7 +1283,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I love you Mom.</p></speak>",
+"SSML": "<speak>\n                    <p>I love you Mom.</p></speak>",
 
 
 "VoiceId": "Salli",
@@ -1299,7 +1299,7 @@
 {
 
 
-"SSML": "<speak>                    <p>You are the bestest. Thanks for cooking and setting up the new place. Love. Happy Valentine's Day.</p></speak>",
+"SSML": "<speak>\n                    <p>You are the bestest. Thanks for cooking and setting up the new place. Love. Happy Valentine's Day.</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -1315,7 +1315,7 @@
 {
 
 
-"SSML": "<speak>                    <p>To the man in the arena, it is not the critic who counts. The credit belongs to you, whose face is marred by dust and sweat and blood.</p></speak>",
+"SSML": "<speak>\n                    <p>To the man in the arena, it is not the critic who counts. The credit belongs to you, whose face is marred by dust and sweat and blood.</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -1331,7 +1331,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I love you nearly as much as Kanye loves himself! </p><break time=\"1s\"></break><p>Happy Valentine's Day.</p></speak>",
+"SSML": "<speak>\n                    <p>I love you nearly as much as Kanye loves himself! </p><break time=\"1s\"></break><p>Happy Valentine's Day.</p></speak>",
 
 
 "VoiceId": "Kimberly",
@@ -1347,7 +1347,7 @@
 {
 
 
-"SSML": "                    <p>JV, you know I love you. No Homo. Thanks for all everything you've done for me and happy Valentines Day!</p>",
+"SSML": "\n                    <p>JV, you know I love you. No Homo. Thanks for all everything you've done for me and happy Valentines Day!</p>",
 
 
 "VoiceId": "Justin",
@@ -1363,7 +1363,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Dani ♥ Kathi</p></speak>",
+"SSML": "<speak>\n                    <p>Dani ♥ Kathi</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1379,7 +1379,7 @@
 {
 
 
-"SSML": "<speak>                    <p>LOVE Paige.The last 10+ years have been amazing, and I can't wait to see what the next 10 bring. You're the light of my life, I love you :)</p></speak>",
+"SSML": "<speak>\n                    <p>LOVE Paige.The last 10+ years have been amazing, and I can't wait to see what the next 10 bring. You're the light of my life, I love you :)</p></speak>",
 
 
 "VoiceId": "Justin",
@@ -1395,7 +1395,7 @@
 {
 
 
-"SSML": "<speak>                    <p>HF ♥ Jen A.        </p></speak>",
+"SSML": "<speak>\n                    <p>HF ♥ Jen A.        </p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -1411,7 +1411,7 @@
 {
 
 
-"SSML": "<speak>                    <p>[BTCChina.com] 谷紫玉、爸妈祝你永远幸福快乐！LOVE YOU</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] 谷紫玉、爸妈祝你永远幸福快乐！LOVE YOU</p></speak>",
 
 
 "VoiceId": "Zhiyu",
@@ -1427,7 +1427,7 @@
 {
 
 
-"SSML": "<speak>                    <p>BONNE ANNEE A MA FAMILLE / A-L FRANCE 49</p></speak>",
+"SSML": "<speak>\n                    <p>BONNE ANNEE A MA FAMILLE / A-L FRANCE 49</p></speak>",
 
 
 "VoiceId": "Léa",
@@ -1443,7 +1443,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Well, she was almost 2 weeks late but worth the wait!: Ava Martin Crane arrived on Saturday the 8th of April. 7lbs 15 oz. and a long 20 3/4\".It was a very quick delivery and Oliver is a very exuberant big brother. Anoush was a rock, I was a tearful happy mess. Please join us in welcoming Miss Ava to our family and friends! Love chris</p></speak>",
+"SSML": "<speak>\n                    <p>Well, she was almost 2 weeks late but worth the wait!: Ava Martin Crane arrived on Saturday the 8th of April. 7lbs 15 oz. and a long 20 3/4\".It was a very quick delivery and Oliver is a very exuberant big brother. Anoush was a rock, I was a tearful happy mess. Please join us in welcoming Miss Ava to our family and friends! Love chris</p></speak>",
 
 
 "VoiceId": "Aditi",
@@ -1459,7 +1459,7 @@
 {
 
 
-"SSML": "<speak>                    <p>I hate u I hate u I hate u</p></speak>",
+"SSML": "<speak>\n                    <p>I hate u I hate u I hate u</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1475,13 +1475,13 @@
 {
 
 
-"SSML": "<speak>                    <p><speak>                    <prosody pitch=\"+3st\">Grishchuk Roman Pavlovich AND Gres Anna Leonidovna Married 01/04/2015 </prosody></speak></p></speak>",
+"SSML": "<speak>\n                    <p>Sergio e Marina Shakhdinarov: </p><break time=\"1s\"></break><p>viva gli sposi!</p></speak>",
 
 
-"VoiceId": "Amy",
+"VoiceId": "Carla",
 
 
-"MID": 355,
+"MID": 388,
 
 
 "SORTID": 94
@@ -1491,23 +1491,7 @@
 {
 
 
-"SSML": "<speak>                    <p>Sergio e Marina Shakhdinarov: </p><break time=\"1s\"></break><p>viva gli sposi!</p></speak>",
-
-
-"VoiceId": "Carla",
-
-
-"MID": 388,
-
-
-"SORTID": 95
-
-},
-
-{
-
-
-"SSML": "<speak>                    <p>I love you Becca, and I'm going to marry you!</p></speak>",
+"SSML": "<speak>\n                    <p>I love you Becca, and I'm going to marry you!</p></speak>",
 
 
 "VoiceId": "Geraint",
@@ -1516,7 +1500,7 @@
 "MID": 389,
 
 
-"SORTID": 96
+"SORTID": 95
 
 },
 
@@ -1532,7 +1516,7 @@
 "MID": 398,
 
 
-"SORTID": 97
+"SORTID": 96
 
 },
 
@@ -1548,7 +1532,7 @@
 "MID": 426,
 
 
-"SORTID": 98
+"SORTID": 97
 
 },
 
@@ -1564,7 +1548,7 @@
 "MID": 427,
 
 
-"SORTID": 99
+"SORTID": 98
 
 },
 
@@ -1580,14 +1564,14 @@
 "MID": 430,
 
 
-"SORTID": 100
+"SORTID": 99
 
 },
 
 {
 
 
-"SSML": "<speak><p>ILUVCHRISTINASAMPSON</p></speak>",
+"SSML": "<speak>\n                    <p>I LUV CHRISTINA SAMPSON</p></speak>",
 
 
 "VoiceId": "Emma",
@@ -1596,14 +1580,14 @@
 "MID": 431,
 
 
-"SORTID": 101
+"SORTID": 100
 
 },
 
 {
 
 
-"SSML": "<speak><p>\"A new scientific truth does not triumph by convincing itsopponents and making them see the light, but rather becauseits opponents eventually die, and a new generation grows upthat is familiar with it.\" -- Max Planck</p></speak>",
+"SSML": "<speak><p>\"A new scientific truth does not triumph by convincing its\nopponents and making them see the light, but rather because\nits opponents eventually die, and a new generation grows up\nthat is familiar with it.\" -- Max Planck\n</p></speak>",
 
 
 "VoiceId": "Brian",
@@ -1612,7 +1596,7 @@
 "MID": 432,
 
 
-"SORTID": 102
+"SORTID": 101
 
 },
 
@@ -1628,7 +1612,7 @@
 "MID": 455,
 
 
-"SORTID": 103
+"SORTID": 102
 
 },
 
@@ -1644,6 +1628,22 @@
 "MID": 456,
 
 
+"SORTID": 103
+
+},
+
+{
+
+
+"SSML": "<speak><p>Zachary Thomas Smith, \n\nI give myself - Jenna Marie Vaziri - to you, to be your wife, your best friend, and your home - just as you are to me.\nMy mind, body, and soul will only reflect you from now until the end of time.\nI am forever grateful to the Universe for aligning every single thing that has led up to this moment. \nMy love for you is endless and eternal.\n\nMy name from this day forward will be:\nJenna Marie Vaziri Smith\n\nWe will never die,\nBeside you in Time.\n\nJenna Marie Vaziri Smith </p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 465,
+
+
 "SORTID": 104
 
 },
@@ -1651,13 +1651,13 @@
 {
 
 
-"SSML": "<speak><p>Zachary Thomas Smith, I give myself - Jenna Marie Vaziri - to you, to be your wife, your best friend, and your home - just as you are to me.My mind, body, and soul will only reflect you from now until the end of time.I am forever grateful to the Universe for aligning every single thing that has led up to this moment. My love for you is endless and eternal.My name from this day forward will be:Jenna Marie Vaziri SmithWe will never die,Beside you in Time.Jenna Marie Vaziri Smith </p></speak>",
+"SSML": "<speak>\n                    <p>Happy Valentines day baby. You have brought so much joy into my life and I hope our love lasts as long as this message will!</p></speak>",
 
 
 "VoiceId": "Emma",
 
 
-"MID": 465,
+"MID": 470,
 
 
 "SORTID": 105
@@ -1667,13 +1667,13 @@
 {
 
 
-"SSML": "<speak><p>LOVEHappy Valentines day baby. You have brought so much joy into my life and I hope our love lasts as long as this message will!</p></speak>",
+"SSML": "<speak>\n                    <p>I love you so much. I hope to have thousands and thousands of happy days with you. -Robert</p></speak>",
 
 
 "VoiceId": "Emma",
 
 
-"MID": 470,
+"MID": 471,
 
 
 "SORTID": 106
@@ -1683,16 +1683,176 @@
 {
 
 
-"SSML": "<speak><p>LOVEI love you so much. I hope to have thousands and thousands of happy days with you. -Robert</p></speak>",
+"SSML": "<speak><p>May we remain together,till we are but figments,remanents,of sand settling,post fixtures,from heat death,of the universe,I am Forever Yours Sheila MS!- Your Snickerdoodle AJW</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 498,
+
+
+"SORTID": 107
+
+},
+
+{
+
+
+"SSML": "<speak><p>LOVE The Blockchain is forever, but you girlfriend may not be.</p></speak>",
+
+
+"VoiceId": "Kendra",
+
+
+"MID": 501,
+
+
+"SORTID": 108
+
+},
+
+{
+
+
+"SSML": "<speak><p>LOVE Elizabeth, I love you internally and externally you are my best friend and my lover. XOXO</p></speak>",
+
+
+"VoiceId": "Justin",
+
+
+"MID": 502,
+
+
+"SORTID": 109
+
+},
+
+{
+
+
+"SSML": "<speak><p>---BEGIN TRIBUTE--- #./BitLen           ::::::::::::::::::: :::::::.::.::.:.::: :.: :.' ' ' ' ' : : :.:'' ,,xiW,\"4x, '' :  ,dWWWXXXXi,4WX,  ' dWWWXXX7\"     `X,  lWWWXX7   __   _ X :WWWXX7 ,xXX7' \"^^X lWWWX7, _.+,, _.+., :WWW7,. `^\"-\" ,^-'   WW\",X:        X,    \"7^^Xl.    _(_x7'   l ( :X:       __ _  `. \" XX  ,xxWWWWX7   )X- \"\" 4X\" .___.  ,W X     :Xi  _,,_  WW X      4XiyXWWXd \"\" ,,      4XWWWWXX , R7X,       \"^447^ R, \"4RXk,      _, , TWk  \"4RXXi,   X',x lTWk,  \"4RRR7' 4 XH :lWWWk,  ^\"     `4  ::TTXWWi,_  Xll :.. =-=-=-=-=-=-=-=-=-= LEN \"rabbi\" SASSAMA      1980-2011      Len was our friend. A brilliant mind,   a kind soul, and    a devious schemer;  husband to Meredith brother to Calvin,  son to Jim and      Dana Hartshorn,     coauthor and        cofounder and       Shmoo and so much   more.  We dedicate  this silly hack to  Len, who would have found it absolutely hilarious.          --Dan Kaminsky,     Travis Goodspeed    P.S.  My apologies, BitCoin people.  He also would have     LOL'd at BitCoin's  new dependency upon    ASCII BERNANKE   :'::.:::::.:::.::.: : :.: ' ' ' ' : :': :.:     _.__    '.: :   _,^\"   \"^x,   : '  x7'        `4,    ´^             ^^  XX7            4XX  XX              XX  Xl ,xxx,   ,xxx,XX ( ' _,+o, | ,o+,\"    4   \"-^' X \"^-'\" 7  l,     ( ))     ,X  :Xx,_ ,xXXXxx,_,XX   4XXiX'-___-`XXXX'    4XXi,_   _iXX7'    , `4XXXXXXXXX^ _,   Xx,  \"\"^^^XX7,xX  W,\"4WWx,_ _,XxWWX7' Xwi, \"4WW7\"\"4WW7',W TXXWw, ^7 Xk 47 ,WH :TXXXWw,_ \"), ,wWT: ::TTXXWWW lXl WWT:  ----END TRIBUTE---- </p></speak>",
 
 
 "VoiceId": "Emma",
 
 
-"MID": 471,
+"MID": 510,
 
 
-"SORTID": 107
+"SORTID": 110
+
+},
+
+{
+
+
+"SSML": "<speak><p>Olivia,Will you marry me?Love,Paul</p></speak>",
+
+
+"VoiceId": "Russell",
+
+
+"MID": 530,
+
+
+"SORTID": 111
+
+},
+
+{
+
+
+"SSML": "<speak><p>I swear, since seeing Your face,the whole world is fraud and fantasyThe garden is bewildered as to what is leafor blossom. The distracted birdscan't distinguish the birdseed from the snare. A house of love with no limits,a presence more beautiful than venus or the moon,a beauty whose image fills the mirror of the heart.Rumici</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 540,
+
+
+"SORTID": 112
+
+},
+
+{
+
+
+"SSML": "<speak><p>what, is, love?</p></speak>",
+
+
+"VoiceId": "Joanna",
+
+
+"MID": 544,
+
+
+"SORTID": 113
+
+},
+
+{
+
+
+"SSML": "<speak><p>A successful man is one who makes more money than his wife can spend.A successful woman is one who can find such a man. -- Lana Turner</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 423,
+
+
+"SORTID": 114
+
+},
+
+{
+
+
+"SSML": "<speak><p>Baby, don't hurt me</p></speak>",
+
+
+"VoiceId": "Raveena",
+
+
+"MID": 546,
+
+
+"SORTID": 115
+
+},
+
+{
+
+
+"SSML": "<speak><p>I don't know why you're not thereI give you my love but you don't careSo what is right and what is wrong?Gimme a sign</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 547,
+
+
+"SORTID": 116
+
+},
+
+{
+
+
+"SSML": "<speak><p>Yuki will you marry me ? Tetsu.</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 634,
+
+
+"SORTID": 117
 
 }
 ]

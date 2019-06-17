@@ -1,4 +1,5 @@
 const _ = require('underscore')
+const fs = require('fs')
 
 function getDataCounts(table, dataHashes, connection, countCb, doneCb) {
 
@@ -511,7 +512,7 @@ function saveTts(connection, params) {
 	return query;
 }
 
-function editTts(connection, params) {
+function editTts(params) {
 	let query = `CALL edit_channel(?,?,?,?,?,?)` +
 		";"
 	return query;
@@ -531,13 +532,54 @@ function getEditData(connection, params) {
 }
 
 
-function delpolly(connection) {
+function delpolly() {
 	//let query = "delete from `mftm-Mess` where `mftm-Mess`.MID = ?"
 	let query = `CALL delete_tts(?,@tagoutid)` +
 		"; select @tagoutid" +
 		";"
 	return query;
 }
+
+const dbquery = (sql, args, pool) => {
+    return new Promise((resolve, reject) => {
+        pool.query(sql, args, (err, rows, fields) => {
+            console.log(rows);
+            if (err) reject(err);
+            else resolve(rows);
+        })
+    })
+}
+
+async function someFunc(sql, args, channelname, pool) {
+
+	await asyQuery (sql, args, pool)
+	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
+			"left join TTS_TAG " +
+			"on TTS_TAG.TTSID = TTS.TTSID " +
+			"left join TagGroup " +
+			"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
+			"where TagGroup.TagGroupID = " + currentchannel +
+			" order by TTS_TAG.SORTID"
+		";"
+
+	let rows = await dbquery(query, null, pool)
+	var jsonContent = JSON.stringify(rows, null, "\n");
+	var retrows = await writePromise(jsonContent, channelname)
+}
+
+async function asyQuery (sql, args, pool) {
+	let retval = await dbquery(sql, args, pool)
+	return retval
+}
+
+const writePromise = (text, tags) => {
+    return new Promise((resolve, reject) => {
+      fs.writeFile("www/channels/" + tags + "/data.json", text, err => {
+        if (err) reject(err);
+        else resolve();
+      });
+    });
+  };
 
 module.exports = {
 	buildSQLSelectQuery,
@@ -557,6 +599,8 @@ module.exports = {
 	getEditData,
 	delpolly,
 	editTts,
-	buildAll
-	// unionCount
+	buildAll,
+	dbquery,
+	asyQuery,
+	someFunc
 }

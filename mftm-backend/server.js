@@ -14,6 +14,7 @@ const _ = require('underscore')
 // Load the SDK
 const AWS = require('aws-sdk')
 const Stream = require('stream')
+const Qs = require("qs");
 
 // LOAD config.js
 const config = JSON.parse(fs.readFileSync('config.json', 'utf8'))
@@ -132,59 +133,59 @@ app.get('/api/filter/blocklist', (req, res) => {
 // the search api used by the www/review CMS
 app.get('/api/datatables/search.htm', (req, res) => {
 	let params = req.query
-	//console.log(`[mysql] ${query}`)
+	console.log(`[mysql] ${params}`)
 	dbPool.getConnection((err, connection) => {
-		let pageNumber = params.offset 
-	let pageSize = 25;
-	//offset = (page - 1) * itemsPerPage
-	var endRow = 0;
-	let startRow = ((pageNumber -1) * pageSize) +1
-	if(params.offset!=0) {
-		endRow = pageNumber * pageSize
-	}
-	else {
-		endRow = 25
-	}
+		let pageNumber = params.offset
+		let pageSize = 25;
+		//offset = (page - 1) * itemsPerPage
+		var endRow = 0;
+		let startRow = ((pageNumber - 1) * pageSize) + 1
+		if (params.offset != 0) {
+			endRow = pageNumber * pageSize
+		}
+		else {
+			endRow = 25
+		}
 
-	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
-	'm.`MID`, t.`SSML`, t.`VoiceId`, tgroup.TagName ' +
-	'FROM allmessages a ' +
-	'left join `mftm-Mess` m '+
-	'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
-	'left join `TTS` t ' +
-	'on t.`MID` = m.`MID` ' +
-	'left join `TTS_TAG` ttag on `ttag`.`TTSID` = t.`TTSID` ' +
-	'left join `TagGroup` tgroup on tgroup.TagGroupID = ttag.TAGID '
+		let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
+			'm.`MID`, t.`SSML`, t.`VoiceId`, tgroup.TagName ' +
+			'FROM allmessages a ' +
+			'left join `mftm-Mess` m ' +
+			'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
+			'left join `TTS` t ' +
+			'on t.`MID` = m.`MID` ' +
+			'left join `TTS_TAG` ttag on `ttag`.`TTSID` = t.`TTSID` ' +
+			'left join `TagGroup` tgroup on tgroup.TagGroupID = ttag.TAGID '
 		if (params.search ||
 			params.tags ||
 			typeof params.block_height !== 'undefined') {
-	
+
 			query += `WHERE `
-	
+
 			if (params.search) {
 				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
 			}
-	
+
 			if (params.tags) {
 				query += `tags LIKE '%${params.tags}%' `
 			}
-	
+
 			query = query.replace(/AND $/, '')
-	
-	}
-	
-	query += `order by block_height `
 
-	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
+		}
 
-	query += ';'
+		query += `order by block_height `
 
-	//query += `LIMIT ${params.offset ? Math.max(parseInt(params.offset), 0) + ',' : ''}${params.limit}`
+		query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
 
-	//connection.query(query, [req.query.offset, req.query.limit], (error, results) => {
-	connection.query(query,[startRow, endRow], (error, results) => {
-		if (error) {
-			throw error
+		query += ';'
+
+		//query += `LIMIT ${params.offset ? Math.max(parseInt(params.offset), 0) + ',' : ''}${params.limit}`
+
+		//connection.query(query, [req.query.offset, req.query.limit], (error, results) => {
+		connection.query(query, [startRow, endRow], (error, results) => {
+			if (error) {
+				throw error
 				res.sendStaus(504)
 				connection.release()
 			} else {
@@ -212,7 +213,7 @@ app.post('/api/datatables/search.htm', (req, res) => {
 
 		console.log(`[mysql] ${queryUniq}`)
 		console.log(`[mysql] ${query}`)
-		
+
 		// update the original and unique database in tandem
 		connection.query(queryUniq, cb)
 		connection.query(query, cb)
@@ -457,12 +458,12 @@ app.get('/writejsontags/:taggroupid', function (req, res) {
 				results.forEach(obj => {
 					obj.SSML = obj.SSML.split('').filter(function (x) {
 						var n = x.charCodeAt(0);
-				
+
 						return 31 < n;
 					}).join('');
 				});
-				
-				var jsonContent = JSON.stringify(results, null, "\n");				
+
+				var jsonContent = JSON.stringify(results, null, "\n");
 
 				fs.writeFile("www/channels/" + holder + "/data.json", jsonContent, 'utf8', function (err) {
 					if (err) {
@@ -500,10 +501,10 @@ app.post('/playtag', (req, res) => {
 
 				let stripval = results[0].SSML.split('').filter(function (x) {
 					var n = x.charCodeAt(0);
-			
+
 					return 31 < n;
 				}).join('');
-			
+
 
 				let params = {
 					'Text': stripval,
@@ -559,148 +560,178 @@ app.post('/api/savetags', (req, res) => {
 		Db: req.body.Db,
 		Id: req.body.Id,
 		Ssml: stripval,
-        VoiceId: req.body.VoiceId,		
+		VoiceId: req.body.VoiceId,
 		Annotation: req.body.Annotation,
 		ChannelChange: req.body.Channelchange
 	}
-	
-	console.log(params)
+
+	// console.log(params)
 
 	currentchannel = 8
 
-	if(params.Tags) {
-	switch (params.Tags) {
-		case "love":
-			currentchannel = 1;
-			break;
-		case "adverts":
-			currentchannel = 2
-			break;
-		case "tales":
-			currentchannel = 3
-			break;
-		case "hello-world":
-			currentchannel = 4
-			break;
-		case "memorials":
-			currentchannel = 5
-			break;
-		case "poetry":
-			currentchannel = 6
-			break;
-		case "shout-out":
-			currentchannel = 7
-			break;
-		default:
-			currentchannel = 8
-	}
-
-	oldchannel = currentchannel
-	if(params.ChannelChange) {
-		switch (params.ChannelChange) {
+	if (params.Tags) {
+		switch (params.Tags) {
 			case "love":
-			oldchannel = 1;
+				currentchannel = 1;
 				break;
 			case "adverts":
-			oldchannel = 2
+				currentchannel = 2
 				break;
 			case "tales":
-			oldchannel = 3
+				currentchannel = 3
 				break;
 			case "hello-world":
-			oldchannel = 4
+				currentchannel = 4
 				break;
 			case "memorials":
-			oldchannel = 5
+				currentchannel = 5
 				break;
 			case "poetry":
-			oldchannel = 6
+				currentchannel = 6
 				break;
 			case "shout-out":
-			oldchannel = 7
+				currentchannel = 7
 				break;
 			default:
-			oldchannel = 8
+				currentchannel = 8
 		}
-	}
-	
-}
 
-	if(params.Mid == null) {
-		dbPool.getConnection((err, connection) => {					
-			connection.query(`CALL insert_with_ano(?,?,?,?,?,?)`, [params.Id, params.Db, stripval, params.VoiceId, currentchannel, params.Annotation], (error, dbres) => {
-				if (error) {
-					throw error
-					res.sendStaus(504)
-					connection.release()
-				} else {
-					connection.release()
-					//res.send(dbres);
-				}
-			})
-		});
+		oldchannel = currentchannel
+		if (params.ChannelChange) {
+			switch (params.ChannelChange) {
+				case "love":
+					oldchannel = 1;
+					break;
+				case "adverts":
+					oldchannel = 2
+					break;
+				case "tales":
+					oldchannel = 3
+					break;
+				case "hello-world":
+					oldchannel = 4
+					break;
+				case "memorials":
+					oldchannel = 5
+					break;
+				case "poetry":
+					oldchannel = 6
+					break;
+				case "shout-out":
+					oldchannel = 7
+					break;
+				default:
+					oldchannel = 8
+			}
+		}
+
+	}
+
+	console.log("MessageId : " + params.Mid)
+	const url = `/spa?${Qs.stringify(params)}`;
+
+	if (params.Mid == null) {
+		var retprom = utils.someFunc(`CALL insert_with_ano(?,?,?,?,?,?)`, [params.Id, params.Db, stripval, params.VoiceId, currentchannel, params.Annotation], params.Tags, dbPool)
+		retprom.then(() => {
+			res.send()
+		})
 	}
 	else {
-		dbPool.getConnection((err, connection) => {			
-			connection.query(`CALL edit_ch_without_sort(?,?,?,?,?,?,?,?)`, [params.Mid, oldchannel, stripval, params.VoiceId, currentchannel, params.Id, params.Db, params.Annotation], (error, dbres) => {
-				if (error) {
-					throw error
-					res.sendStaus(504)
-					connection.release()
-				} else {
-					connection.release()
-					//res.send(dbres);
-				}
-			})
-		});	
+		var retprom = utils.someFunc(`CALL edit_ch_without_sort(?,?,?,?,?,?,?,?)`, [params.Mid, oldchannel, stripval, params.VoiceId, currentchannel, params.Id, params.Db, params.Annotation], params.Tags, dbPool)
+		retprom.then(() => {
+
+			res.send()
+		})
 	}
 
-	dbPool.getConnection((err, connection) => {
+	// let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
+	// 		"left join TTS_TAG " +
+	// 		"on TTS_TAG.TTSID = TTS.TTSID " +
+	// 		"left join TagGroup " +
+	// 		"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
+	// 		"where TagGroup.TagGroupID = " + currentchannel +
+	// 		" order by TTS_TAG.SORTID"
+	// 	";"
 
-		let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
-		"left join TTS_TAG " +
-		"on TTS_TAG.TTSID = TTS.TTSID " +
-		"left join TagGroup " +
-		"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
-		"where TagGroup.TagGroupID = " + currentchannel +
-		" order by TTS_TAG.SORTID"
-			";"
+	// let rows = utils.asyQuery(query, null, dbPool)
+	// var jsonContent = JSON.stringify(rows, null, "\n");
+	// var retrows = utils.callWrite(jsonContent, params.Tags)
+	//console.log(retrows)
 
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				var jsonContent = JSON.stringify(results, null, "\n");
 
-				console.log(jsonContent)
+	// if (params.Mid == null) {
+	// 	dbPool.getConnection((err, connection) => {
+	// 		connection.query(`CALL insert_with_ano(?,?,?,?,?,?)`, [params.Id, params.Db, stripval, params.VoiceId, currentchannel, params.Annotation], (error, dbres) => {
+	// 			if (error) {
+	// 				throw error
+	// 				res.sendStaus(504)
+	// 				connection.release()
+	// 			} else {
+	// 				connection.release()
+	// 			}
+	// 		})
+	// 	});
+	// }
+	// else {
+	// 	dbPool.getConnection((err, connection) => {
+	// 		connection.query(`CALL edit_ch_without_sort(?,?,?,?,?,?,?,?)`, [params.Mid, oldchannel, stripval, params.VoiceId, currentchannel, params.Id, params.Db, params.Annotation], (error, dbres) => {
+	// 			if (error) {
+	// 				throw error
+	// 				res.sendStaus(504)
+	// 				connection.release()
+	// 			} else {
+	// 				connection.release()
+	// 			}
+	// 		})
+	// 	});
+	// }
 
-				fs.writeFile("www/channels/" + params.Tags + "/data.json", jsonContent, 'utf8', function (err) {
-					if (err) {
-						console.log("An error occured while writing JSON Object to File.");
-						return console.log(err);
-					}
-					console.log("JSON file has been saved.");
-				});
-				res.send(results)
-			}
-		})
-	})
+	// dbPool.getConnection((err, connection) => {
+
+	// 	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
+	// 		"left join TTS_TAG " +
+	// 		"on TTS_TAG.TTSID = TTS.TTSID " +
+	// 		"left join TagGroup " +
+	// 		"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
+	// 		"where TagGroup.TagGroupID = " + currentchannel +
+	// 		" order by TTS_TAG.SORTID"
+	// 	";"
+
+	// 	connection.query(query, (error, results) => {
+	// 		if (error) {
+	// 			throw error
+	// 			res.sendStaus(504)
+	// 			connection.release()
+	// 		} else {
+	// 			connection.release()
+	// 			var jsonContent = JSON.stringify(results, null, "\n");
+
+	// 			console.log(jsonContent)
+
+	// 			fs.writeFile("www/channels/" + params.Tags + "/data.json", jsonContent, 'utf8', function (err) {
+	// 				if (err) {
+	// 					console.log("An error occured while writing JSON Object to File.");
+	// 					return console.log(err);
+	// 				}
+	// 				console.log("JSON file has been saved.");
+	// 			});
+	// 			res.send(results)
+	// 		}
+	// 	})
+	// })
 
 });
 
 
 app.use('/edittags', bodyParser.json())
 app.post('/edittags', (req, res) => {
-	
-	let stripval = req.body.Ssml.split('').filter(function (x) {
+
+	let stripval = req.body.ssml.split('').filter(function (x) {
 		var n = x.charCodeAt(0);
 
 		return 31 < n;
 	}).join('');
-	
+
 	let params = {
 		Mid: req.body.mid,
 		Chid: req.body.chid,
@@ -710,25 +741,13 @@ app.post('/edittags', (req, res) => {
 		TagId: req.body.tagid
 	}
 
-	console.log(params)
-
-	dbPool.getConnection((err, connection) => {
-		var query = utils.editTts(params, connection)
-		connection.query(query, [params.Mid, params.Chid, stripval, params.VoiceId, params.SortId, params.TagId], (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				var servResp = {};
-				servResp.success = true;
-				servResp.redirect = true;
-				servResp.redirectURL = "/datatables/showddbc.htm?channel=" + params.Chid;
-				res.send(servResp);
-			}
-		})
-	});
+	var query = utils.editTts(params)
+	utils.asyQuery(query, [params.Mid, params.Chid, stripval, params.VoiceId, params.SortId, params.TagId], dbPool)
+	var servResp = {};
+	servResp.success = true;
+	servResp.redirect = true;
+	servResp.redirectURL = "/datatables/showddbc.htm?channel=" + params.Chid;
+	res.send(servResp);
 
 });
 
@@ -756,25 +775,16 @@ app.get('/api/geteditdata', (req, res) => {
 
 app.get('/delpolly/:tmid', function (req, res) {
 
-	dbPool.getConnection((err, connection) => {
-		var query = utils.delpolly(connection)
-		connection.query(query, [parseInt(req.params.tmid)], (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
+	var query = utils.delpolly()
+	let results = utils.asyQuery(query, [parseInt(req.params.tmid)], dbPool)
 
-				var ch = results[0][0]['@tagid := TTS_TAG.TAGID'];
-				connection.release()
-				var servResp = {};
-				servResp.success = true;
-				servResp.redirect = true;
-				servResp.redirectURL = "https://46.30.12.248:8989/datatables/showddbc.htm?channel=" + ch;
-				res.send(servResp);
-				//res.redirect('www/datatables/showddbc.htm');
-			}
-		})
+	results.then((rows) => {
+		let ch = rows[0][0]['@tagid := TTS_TAG.TAGID'];
+		var servResp = {};
+		servResp.success = true;
+		servResp.redirect = true;
+		servResp.redirectURL = "/datatables/showddbc.htm?channel=" + ch
+		res.send(servResp);
 	})
 })
 
