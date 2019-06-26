@@ -19,7 +19,7 @@
         <span v-if="result.tags">          
         <i aria-hidden="true" class="fa fa-tags"></i>  {{ result.tags }}
         </span>
-        <span v-if="result.MID" class="pull-right">
+        <span v-if="result.MID" class="pull-right" @click="callSwap(presentchannelname)">
            {{ presentchannelname }}
         </span>
       </div>
@@ -196,6 +196,9 @@ export default {
       }
 
      this.$emit("selected", this.resultdata.transaction_hash);
+    },
+    callSwap(chan) {
+      this.$emit('swap', chan)
     }
   },
  mounted() {
