@@ -1,7 +1,7 @@
 <template>
   <div id="results">
     <result
-      v-for="result in Results"
+      v-for="result in results"
       :resultdata="result"
       :key="result.transaction_hash"
       :is-selected="selectedItem"
@@ -20,10 +20,13 @@ export default {
   components: {
     Result
   },
-  props: ["Results"],
+  computed: {
+    results() {
+      return this.$store.state.results
+    }
+  },
   data() {
     return {
-      resultsused: { ...this.Results },
       selectedItem: null
     };
   },

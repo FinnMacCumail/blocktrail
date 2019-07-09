@@ -23,7 +23,7 @@
                   </div>
                   <input
                     type="text"
-                    v-model="filter.search"
+                    v-model="searchval"
                     class="form-control"
                     id="search"
                     placeholder="Search"
@@ -44,13 +44,13 @@
                 <div class="form-item mr-auto my-flex-item">
                   <div class="select-wrap">
                     <select
-                      v-model="filter.tags"
+                      v-model="searchtags"
                       name="query-tags"
                       id="select"
                       class="custom-select tddl"
                       required
                     >
-                      <option selected value>tags</option>
+                      <option selected value></option>
                       <option value="ad">ad</option>
                       <option value="ascii-art">ascii-art</option>
                       <option value="birthday">birthday</option>
@@ -101,9 +101,29 @@ export default {
   props: ["filter"],
   methods: {
     search() {
-      this.$emit('click-search')
+      this.$store.commit('clearsearch')
+      this.$store.dispatch('callurl')
     }
-  }
+  },
+  computed: {
+    searchval: {
+      get() {
+        //return this.$store.state.filter.search
+        return ""
+      },
+      set(value) {
+        this.$store.commit('updatesearch', value)
+      }
+    },
+    searchtags:{
+      get() {
+        return this.$store.state.filter.tags
+      },
+      set(value) {
+        this.$store.commit('updatetags', value)
+      }
+    }
+  },
 };
 
 </script>
