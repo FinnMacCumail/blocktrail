@@ -15,11 +15,11 @@
         </span>
         </div>
       </div>
-      <div class="result-info d-flex justify-content-between">
-        <span v-if="result.tags">          
+      <div class="result-info d-flex">
+        <span v-if="result.tags" class="mr-auto">          
         <i aria-hidden="true" class="fa fa-tags"></i>  {{ result.tags }}
         </span>
-        <span v-if="result.MID" class="pull-right" @click="callSwap(presentchannelname)">
+        <span v-if="result.MID" class="ml-auto" @click="callSwap(presentchannelname)">
            {{ presentchannelname }}
         </span>
       </div>
@@ -201,4 +201,11 @@ margin-top: 1rem;
   /* color:rgb(219, 0, 88) */
  color: #055905
 }
+/*.result-info {
+  padding-top:4.8px;
+}
+ .chname {
+  clear:left;
+  pull:right;
+} */
 </style>
