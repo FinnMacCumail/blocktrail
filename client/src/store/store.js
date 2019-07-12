@@ -1,6 +1,7 @@
 import Vuex from 'vuex'
 import Vue from 'vue'
 import axios from 'axios'
+import { stat } from 'fs';
 
 Vue.use(Vuex)
 
@@ -11,15 +12,16 @@ export default new Vuex.Store({
   state: {
     filter: {
       search: "",
+      searchstr : "",
       tags: "",
       offset: 0
     },
     results: [],
-    progressCount: 0
+    progressCount: 0,
   },
 
   getters: {
-
+    
   },
   mutations: {
     setResults(state, json) {
@@ -35,6 +37,7 @@ export default new Vuex.Store({
       state.results = [...state.results, ...json];
     },
     updatesearch(state, searchval) {
+      state.filter.searchstr = searchval
       state.filter.search = encodeHexString(searchval)
     },
     updatetags(state, tagval) {
@@ -45,7 +48,6 @@ export default new Vuex.Store({
       state.results = []
     },
     increment(state) {
-      console.log(state.filter.offset)
       if (state.filter.offset == 0) {
         state.filter.offset = 2
       }
@@ -63,7 +65,6 @@ export default new Vuex.Store({
         source.start(audiocontext.currentTime);
       });
     }
-
   },
 
   actions: {
@@ -91,9 +92,7 @@ export default new Vuex.Store({
       })
     },
     PLAY: async (context, payload) => {
-
       const url = `${window.location.protocol}//${window.location.host}/api/play`
-
       const body = {
         voicedId: payload.VoiceId.replace(/[\u0300-\u036f]/g, ""),
         data: payload.SSML
@@ -106,14 +105,16 @@ export default new Vuex.Store({
         }, responseType: 'arraybuffer'
       })
       context.commit('PLAY', data)
+    },
+    SAVE: async  ({state, dispatch},  payload) => {
+      const tagurl = `${window.location.protocol}//${window.location.host}/api/savetags`
+      //state.results = []
+      await axios.post(tagurl, payload)
+      //await dispatch('callurl')
     }
   }
 
 });
-
-function commaFormatNumber(x) {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
 
 function encodeHexString(string) {
   let encoded = "";
@@ -134,13 +135,6 @@ function formatUTF8(result) {
   }
 }
 
-// function encodeTagsString(tags) {
-//   return `,${tags
-//       .split(",")
-//       .map(x => x.trim())
-//       .filter(x => x != "")
-//       .join(",")},`;
-// }
 
 function decodeTagString(string) {
   return string
@@ -150,11 +144,25 @@ function decodeTagString(string) {
     .replace(/, $/, ""); // remove trailing ', '
 }
 
-function hex_to_ascii(str1) {
-  const hex = str1.toString();
-  let str = "";
-  for (let n = 0; n < hex.length; n += 2) {
-    str += String.fromCharCode(parseInt(hex.substr(n, 2), 16));
-  }
-  return str;
-}
+
+// function encodeTagsString(tags) {
+//   return `,${tags
+//       .split(",")
+//       .map(x => x.trim())
+//       .filter(x => x != "")
+//       .join(",")},`;
+// }
+
+// function hex_to_ascii(str1) {
+//   const hex = str1.toString();
+//   let str = "";
+//   for (let n = 0; n < hex.length; n += 2) {
+//     str += String.fromCharCode(parseInt(hex.substr(n, 2), 16));
+//   }
+//   return str;
+// }
+
+
+// function commaFormatNumber(x) {
+//   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+// }

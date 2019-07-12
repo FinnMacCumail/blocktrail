@@ -70,7 +70,7 @@ export default {
       return this.isSelected === this.resultdata.transaction_hash;
     },
     presentchannelname() {
-      var temp = this.resultdata.TagName
+      var temp = this.result.TagName
       var capstring = temp.charAt(0).toUpperCase() + temp.slice(1)      
       return capstring.replace("-", " ")
     }
@@ -83,8 +83,6 @@ export default {
 
       if(this.result.TagName) {
 
-      const tagurl = `${window.location.protocol}//${window.location.host}/api/savetags`
-
       let params = {        
         Tags: this.result.TagName,
         Db: this.result.db,
@@ -96,44 +94,11 @@ export default {
         Channelchange: this.channelchange
       }
       
-      // $.ajax({
-      //   type: "POST",
-      //   contentType: "application/json",
-      //   url: tagurl,
-      //   data: JSON.stringify(params),
-      //   dataType: "json",
-      //   success: function(response, status, xhr) {
-      //     console.log(
-      //       "Success!" + response + ", Status: " + status + ", xhr: " + xhr
-      //     );
-      //     //window.location = response.redirectURL;
-      //     //window.location.reload();
-      //     this.$parent.$emit('click-search')
-      //     // if (response.redirect) {
-      //     //   console.log("redirect happened")
-      //     //   window.location = response.redirectURL;
-      //     // }
-      //   },
-      //   error: function(e) {
-      //     alert("Error!", e);
-      //     console.log("ERROR: ", e);
-      //   }
-      // });
-
-      this.$axios.post(tagurl, params).then(() => {
-        
-        this.$emit('refresh')
-      })
-      .catch((function (error){
-        console.log(error)
-      }))
-
+      this.$store.dispatch('SAVE', params)
 
       this.$emit("selected", null);
       } else {
-        //console.log("error detected")
         this.error = true
-        //console.log(this.error)
       }
     },
     changeDisplayedRating(val) {
@@ -161,7 +126,6 @@ export default {
   },
  mounted() {
    this.channelchange = this.result.TagName
-   //console.log(this.result.SSML)
    var temp = "";
    this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p></speak>"
    this.result.SSML = temp

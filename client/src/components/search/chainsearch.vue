@@ -50,6 +50,7 @@ export default {
   },
   beforeMount() {    
     this.$store.dispatch('callurl')
+    this.$store.getters.getChan
   }
 };
 </script>

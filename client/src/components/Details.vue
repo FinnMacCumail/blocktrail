@@ -108,8 +108,8 @@ export default {
   computed: {
     searchval: {
       get() {
-        //return this.$store.state.filter.search
-        return ""
+        return this.$store.state.filter.searchstr
+       // return ""
       },
       set(value) {
         this.$store.commit('updatesearch', value)
