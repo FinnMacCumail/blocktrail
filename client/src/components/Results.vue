@@ -7,7 +7,7 @@
       :is-selected="selectedItem"
       @selected="handleSelected($event)"
       :id="'r' + result.transaction_hash"
-      v-on="$listeners"    
+      v-on="$listeners"  
     ></result>
   </div>
 </template>
@@ -22,8 +22,8 @@ export default {
   },
   computed: {
     results() {
-      return this.$store.state.results
-    }
+      return this.$store.state.results      
+    } 
   },
   data() {
     return {

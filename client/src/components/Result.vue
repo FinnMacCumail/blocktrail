@@ -124,7 +124,7 @@ export default {
       this.$emit('swap', chan)
     }
   },
- mounted() {
+  created() {
    this.channelchange = this.result.TagName
    var temp = "";
    this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p></speak>"

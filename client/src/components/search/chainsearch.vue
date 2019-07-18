@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <Details></Details>
-    <Results></Results>
+    <Results v-on="$listeners"></Results>
   </div>
 </template>
 
@@ -33,6 +33,8 @@ export default {
   },
   methods: {    
     scroll() {
+    //console.log("store :" + this.$store.state.results)
+
       window.onscroll = () => {
         const bottomOfWindow =
           document.documentElement.scrollTop + window.innerHeight ===
@@ -40,17 +42,24 @@ export default {
 
         if (bottomOfWindow) {
          this.$store.commit('increment')
-         this.$store.dispatch('callurl')
+         this.$store.dispatch('callurl')         
         }
       };
     }    
   },
+  created() {
+    try {    
+    this.$store.dispatch('GETVOICES')    
+    } catch (err) {
+      this.error = err
+    }
+  },
   mounted() {    
-    this.scroll();    
+    this.scroll();        
   },
   beforeMount() {    
     this.$store.dispatch('callurl')
-    this.$store.getters.getChan
+    
   }
 };
 </script>

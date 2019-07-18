@@ -1,13 +1,12 @@
 import Vuex from 'vuex'
 import Vue from 'vue'
 import axios from 'axios'
-import { stat } from 'fs';
 
 Vue.use(Vuex)
 
 const Qs = require("qs");
 
-export default new Vuex.Store({
+export const store = new Vuex.Store({
 
   state: {
     filter: {
@@ -18,10 +17,21 @@ export default new Vuex.Store({
     },
     results: [],
     progressCount: 0,
-  },
+    aws: [],
 
+    selectValues:  ["Chinese Mandarin","Danish", "Dutch", "Australian English", "British English", "Indian English", "US English", "Welsh English", "French", "Canadian French", "German", "Indian English", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Brazilian Portuguese", "Romanian", "Russian", "Castilian Spanish", "Mexican Spanish", "US Spanish", "Swedish", "Welsh"],
+    DisplayValues: ["Chinese Mandarin","Danish", "Dutch", "English, Australian", "English, British", "English, Indian", "English, US", "English, Welsh", "French", "French, Canadian", "German", "Hindi", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Portuguese, Brazilian", "Romanian", "Russian", "Spanish, Castilian", "Spanish, Mexican", "Spanish, US", "Swedish", "Welsh"],
+
+    secondarySelectValues: ['Geraint'],
+    LanguageName: '',
+    //VoiceSelect: this.Polly.VoiceId,
+    VoiceSelect: '',
+    selectValue: 'British English'
+  },
   getters: {
-    
+    getaws: state => {
+      return state.aws
+    }
   },
   mutations: {
     setResults(state, json) {
@@ -35,6 +45,9 @@ export default new Vuex.Store({
       });
       state.progressCount = parseInt(state.filter.offset) + json.length;
       state.results = [...state.results, ...json];
+    },
+    GETVOICES: (state, payload) => {
+      state.aws = payload     
     },
     updatesearch(state, searchval) {
       state.filter.searchstr = searchval
@@ -64,9 +77,9 @@ export default new Vuex.Store({
         source.connect(audiocontext.destination);
         source.start(audiocontext.currentTime);
       });
-    }
+    },
   },
-
+  
   actions: {
     callurl(context) {
       return new Promise((resolve, reject) => {
@@ -89,6 +102,9 @@ export default new Vuex.Store({
             context.commit('setResults', response);
           });
         resolve()
+      }).catch(reject => {
+        //console.log(err)
+        reject()
       })
     },
     PLAY: async (context, payload) => {
@@ -111,10 +127,16 @@ export default new Vuex.Store({
       //state.results = []
       await axios.post(tagurl, payload)
       //await dispatch('callurl')
+    },
+    GETVOICES: async (context) => {
+      var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
+      var data = await axios.get(url)
+      context.commit('GETVOICES', data.data.Voices)
+      //console.log(data.data.Voices)
     }
   }
 
-});
+  })
 
 function encodeHexString(string) {
   let encoded = "";

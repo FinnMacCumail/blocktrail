@@ -14,12 +14,13 @@
       <div class="col">
         <select class="custom-select" v-model="VoiceSelect" id="second-choice" @change="changeVoice()">
           <option
-            v-for="secondarySelectValue in secondarySelectValues"
+            v-for="secondarySelectValue in getawsvoices()"
             :value="secondarySelectValue"
             :key="secondarySelectValue" :selected="VoiceSelect"
           >{{ secondarySelectValue }}  </option>
         </select>
       </div>
+      
     </div>
 
     <div class="start-page">  
@@ -72,7 +73,7 @@
 
 <script>
 import SelectChannel from './selectChannel'
-import VueSlider from 'vue-slider-component'
+
 import 'vue-slider-component/theme/default.css'
 import $ from 'jquery'
 
@@ -83,7 +84,7 @@ export default {
     Polly: Object,
     error:{
       type: Boolean
-    } 
+    },
   },
   data() {
     return {
@@ -172,12 +173,41 @@ export default {
     };
   },
   components: {
-    "selectchannel": SelectChannel,
-    VueSlider
+    "selectchannel": SelectChannel
   },
-  computed: {},
+  computed: {
+   
+  },
   methods: {    
+     getawsvoices() {
+        if(this.Polly.VoiceId) {
+          search = this.$store.getters.getaws.find(item => item.Name === this.Polly.VoiceId)
+          if(search) {
+            this.LanguageName = search.LanguageName
+          }
+      }
+      else
+      {
+          this.LanguageName = "British English"
+          this.VoiceSelect = "Amy"
+      }
+
+      // old way using forEach
+      // this.$store.getters.getaws.forEach(element => {
+      //   if(element.LanguageName === this.LanguageName) {
+      //     newArray.push(element.Name)
+      //   }
+      // });
+
+      // new way using Es6 arrow functions!
+      var finished = this.$store.getters.getaws.filter(item => {
+        return item.LanguageName === this.LanguageName
+      }).map(awsvoice => awsvoice.Name)
+
+      return finished
+    },
     
+
     markword(className) {
       document.execCommand(
         "insertHTML",
@@ -528,67 +558,58 @@ export default {
     },
     annotationchange() {
       this.$emit('annotationupdate', this.annotationValue)
-    }
+    },
   },
-  mounted() {
+  created() {
+
     this.annotationValue = this.Polly.annotation
-    let db = this.Polly.db;
-    let id = this.Polly.id;
-    let edref = "vueeditor" + id + "-" + db;
 
-    // this.$refs[edref].addEventListener("paste", function(e) {
-    //   e.preventDefault();
-    //   var text = e.clipboardData.getData("text/plain");
-    //   document.execCommand("insertHTML", false, text);
-    // });
-  
-    if(this.Polly.VoiceId){
-      var url = `${window.location.protocol}//${window.location.host}/api/awsdll`;
-      var dropdown = this.Polly.VoiceId;
-      this.secondarySelectValues = [];
-      var self = this;
-      $.getJSON(url, function(data) {
-        var key = dropdown;
-        $.each(data.Voices, function(eachkey, entry) {
-          switch (key) {
-            case entry.Name:
-              self.selectValue = entry.LanguageName;
-              self.secondarySelectValues.push(entry.Name);              
-              self.VoiceSelect = self.Polly.VoiceId;              
-              break;
-          }
-        });
-      });
-    }
-    else {
-      var url = `${window.location.protocol}//${
-        window.location.host
-      }/api/awsdll`;
-
-      this.secondarySelectValues = [];
+    // var url = `${window.location.protocol}//${window.location.host}/api/awsdll`;
+    // var self = this;
+    // if(this.Polly.VoiceId){
       
-      var self = this;
+    //   var dropdown = this.Polly.VoiceId;
+    //   this.secondarySelectValues = [];
+      
+      
+    //   $.getJSON(url, function(data) {
+    //     var key = dropdown;
+        
+    //     $.each(data.Voices, function(eachkey, entry) {
+    //       switch (key) {
+    //         case entry.Name:
+    //           self.selectValue = entry.LanguageName;
+    //           self.secondarySelectValues.push(entry.Name);              
+    //           self.VoiceSelect = self.Polly.VoiceId;              
+    //           break;
+    //       }
+    //     });
+    //   });
+    // }
+    // else {
 
-      $.getJSON(url, function(data) {
-        var key = "British English";
+    //   this.secondarySelectValues = [];
+      
+    //   $.getJSON(url, function(data) {
+    //     var key = "British English";
 
-        $.each(data.Voices, function(eachkey, entry) {
-          switch (key) {
-            case entry.LanguageName:
-              self.secondarySelectValues.push(entry.Name);              
-              self.VoiceSelect = self.secondarySelectValues[0];             
-              break;
-          }
-        });
-      });
-    }
+    //     $.each(data.Voices, function(eachkey, entry) {
+    //       switch (key) {
+    //         case entry.LanguageName:
+    //           self.secondarySelectValues.push(entry.Name);              
+    //           self.VoiceSelect = self.secondarySelectValues[0];             
+    //           break;
+    //       }
+    //     });
+    //   });
+    // }
     if(this.Polly.SSML) {      
       
       this.htmlSSML = "<speak>" + this.Polly.SSML + "</speak>";
     }
     else {
       this.htmlSSML = "<speak><p>" + this.Polly.displayData + "</p></speak>";
-    }
+    }    
   }
 };
 </script>
