@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col">
         <!-- <select id="first-choice" class="custom-select" @change="onFirstChange($event)"> -->
-        <select class="form-control" @change="handleChange" v-model="selectValue">
+        <select class="form-control" @change="handleChange" v-model="LanguageName">
           <option
             v-for="(selectValue, index) in selectValues"
             :value="selectValue"
@@ -95,7 +95,6 @@ export default {
       LanguageName: '',
       annotationValue: '',
       VoiceSelect: this.Polly.VoiceId,
-      selectValue: 'British English',
       delayvalue: 0,
       delayoptions: {
         dotSize: 14,
@@ -182,7 +181,7 @@ export default {
      getawsvoices() {
         if(this.Polly.VoiceId) {
           search = this.$store.getters.getaws.find(item => item.Name === this.Polly.VoiceId)
-          if(search) {
+          if(search) {            
             this.LanguageName = search.LanguageName
           }
       }
@@ -206,7 +205,22 @@ export default {
 
       return finished
     },
-    
+    handleChange: function() {
+      
+      var key = event.target.value;
+      this.secondarySelectValues = [];
+
+      this.secondarySelectValues = this.$store.getters.getaws.filter(item => {
+        return item.LanguageName === key
+      }).map(awsvoice => awsvoice.Name)
+
+      this.VoiceSelect = this.secondarySelectValues[0];
+      this.$emit('voiceUpdated',this.VoiceSelect)
+    },
+
+    changeVoice() {
+      this.$emit('voiceUpdated',this.VoiceSelect)
+    },
 
     markword(className) {
       document.execCommand(
@@ -514,30 +528,7 @@ export default {
       this.geteditcontent()
       this.$emit('changessml', this.parseSsml(this.htmlSSML))
       this.$emit("sendresult");
-    },
-    handleChange: function() {
-      var url = `${window.location.protocol}//${
-        window.location.host
-      }/api/awsdll`;
-      var dropdown = event.target.value;
-      this.secondarySelectValues = [];
-
-       var self = this;
-
-      $.getJSON(url, function(data) {
-        var key = dropdown;
-
-        $.each(data.Voices, function(eachkey, entry) {
-          switch (key) {
-            case entry.LanguageName:
-              self.secondarySelectValues.push(entry.Name);              
-              self.VoiceSelect = self.secondarySelectValues[0];
-              self.$emit('voiceUpdated',self.VoiceSelect)
-              break;
-          }
-        });
-      });
-    },
+    },    
     content () {
 
       //  the content editor is loaded with v-html data from this.htmlSSML
@@ -545,9 +536,6 @@ export default {
       html += this.htmlSSML
       return this.$sanitize(html)
       //return html
-    },
-    changeVoice() {
-      this.$emit('voiceUpdated',this.VoiceSelect)
     },
     geteditcontent() {
       let db = this.Polly.db;
@@ -610,7 +598,18 @@ export default {
     else {
       this.htmlSSML = "<speak><p>" + this.Polly.displayData + "</p></speak>";
     }    
+  },
+  mounted() {
+    //  if(this.Polly.VoiceId) {
+    //   //this.VoiceSelect = this.LanguageName;  
+    //   console.log("has value - " + this.Polly.VoiceId + " " + this.LanguageName)
+    // }
+    // else {
+    //   //this.VoiceSelect = this.secondarySelectValues[0]
+    //   console.log("doesn't have value - " + this.Polly.VoiceId + " " + this.LanguageName)
+    // }
   }
+
 };
 </script>
 

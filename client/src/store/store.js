@@ -17,16 +17,7 @@ export const store = new Vuex.Store({
     },
     results: [],
     progressCount: 0,
-    aws: [],
-
-    selectValues:  ["Chinese Mandarin","Danish", "Dutch", "Australian English", "British English", "Indian English", "US English", "Welsh English", "French", "Canadian French", "German", "Indian English", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Brazilian Portuguese", "Romanian", "Russian", "Castilian Spanish", "Mexican Spanish", "US Spanish", "Swedish", "Welsh"],
-    DisplayValues: ["Chinese Mandarin","Danish", "Dutch", "English, Australian", "English, British", "English, Indian", "English, US", "English, Welsh", "French", "French, Canadian", "German", "Hindi", "Icelandic", "Italian", "Japanese", "Korean", "Norwegian", "Polish", "Portuguese", "Portuguese, Brazilian", "Romanian", "Russian", "Spanish, Castilian", "Spanish, Mexican", "Spanish, US", "Swedish", "Welsh"],
-
-    secondarySelectValues: ['Geraint'],
-    LanguageName: '',
-    //VoiceSelect: this.Polly.VoiceId,
-    VoiceSelect: '',
-    selectValue: 'British English'
+    aws: []
   },
   getters: {
     getaws: state => {
