@@ -148,7 +148,7 @@ function _getBlocklist(params, table, connection, callback) {
 	query = query.replace(/AND $/, '')
 
 	query += 'ORDER BY block_height;'
-	console.log(query)
+	//console.log(query)
 	connection.query(query, (error, results, fields) => {
 		if (error) {
 			callback(error, null)
@@ -288,7 +288,6 @@ function buildAll(params, connection) {
 
 	query += ';'
 
-	//console.log(query)
 	return query
 }
 
@@ -581,6 +580,24 @@ const writePromise = (text, tags) => {
     });
   };
 
+async function getAsyncChan(args, pool) {
+
+	let sql = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, ' +
+	'CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, m.`MID`, t.`SSML`, t.`VoiceId` ' +
+	'FROM allmessages a ' +
+	'left join `mftm-Mess` m on m.`ID` = a.`id` && m.TBID = a.`db` ' +
+	'left join `TTS` t on t.`MID` = m.`MID` ' +
+	'left join TTS_TAG ts ' +
+	'on ts.TTSID = t.TTSID ' +
+	'left join TagGroup tg ' +
+	'on tg.TagGroupID = ts.TAGID  ' +
+	'where tg.TagGroupID = ?' + 
+	'order by ts.SORTID LIMIT 0,25;'
+
+	let retval = await dbquery(sql, args, pool)
+	return retval
+}
+
 module.exports = {
 	buildSQLSelectQuery,
 	buildSQLUpdateQuery,
@@ -602,5 +619,6 @@ module.exports = {
 	buildAll,
 	dbquery,
 	asyQuery,
-	someFunc
+	someFunc,
+	getAsyncChan
 }

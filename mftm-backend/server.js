@@ -133,9 +133,10 @@ app.get('/api/filter/blocklist', (req, res) => {
 // the search api used by the www/review CMS
 app.get('/api/datatables/search.htm', (req, res) => {
 	let params = req.query
-	console.log(`[mysql] ${params}`)
+	//console.log(`params.offset: ${params.offset}`)
 	dbPool.getConnection((err, connection) => {
 		let pageNumber = params.offset
+		//console.log(pageNumber)
 		let pageSize = 25;
 		//offset = (page - 1) * itemsPerPage
 		var endRow = 0;
@@ -146,6 +147,9 @@ app.get('/api/datatables/search.htm', (req, res) => {
 		else {
 			endRow = 25
 		}
+
+		//console.log('startRow: ' + startRow)
+		//console.log('endRow: ' + endRow)
 
 		let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
 			'm.`MID`, t.`SSML`, t.`VoiceId`, tgroup.TagName ' +
@@ -179,6 +183,8 @@ app.get('/api/datatables/search.htm', (req, res) => {
 		query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
 
 		query += ';'
+
+		//console.log(query)
 
 		//query += `LIMIT ${params.offset ? Math.max(parseInt(params.offset), 0) + ',' : ''}${params.limit}`
 
@@ -348,7 +354,7 @@ app.get('/getdlltags', function (req, res) {
 app.use('/api/play', bodyParser.json())
 app.post('/api/play', (req, res) => {
 
-	console.log("request address - " + req.connection.remoteAddress)
+	console.log(req.body.data)
 
 	let stripval = req.body.data.split('').filter(function (x) {
 		var n = x.charCodeAt(0);
@@ -364,15 +370,13 @@ app.post('/api/play', (req, res) => {
 		'TextType': 'ssml'
 	}
 
-	//console.log(req.body)
+	// console.log("------------------------ safe tag ------------------------")
 
-	console.log("------------------------ safe tag ------------------------")
+	// console.log(req.body.data)
 
-	console.log(req.body.data)
+	// console.log("------------------------ params ------------------------")
 
-	console.log("------------------------ params ------------------------")
-
-	console.log(params)
+	// console.log(params)
 
 	Polly.synthesizeSpeech(params, (err, data) => {
 		if (err) {
@@ -415,6 +419,32 @@ app.get('/listtags/:taggroupid', function (req, res) {
 			}
 		})
 	})
+})
+
+app.get('/api/listtags/:taggroupid', function (req, res) {
+
+	dbPool.getConnection((err, connection) => {
+		var query = utils.getTagSsml(connection, req.params.taggroupid)
+		connection.query(query, (error, results) => {
+			if (error) {
+				throw error
+				res.sendStaus(504)
+				connection.release()
+			} else {
+				connection.release()
+				//console.log(results)
+				res.send(results)
+			}
+		})
+	})
+})
+
+app.get('/api/listchannels/:taggroupid', function(req, res ){
+
+	var retprom = utils.getAsyncChan([req.params.taggroupid], dbPool)
+		retprom.then((results) => {
+			res.send(results)
+		})
 })
 
 
