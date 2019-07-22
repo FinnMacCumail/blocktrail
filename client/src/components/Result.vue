@@ -17,7 +17,7 @@
       </div>
       <div class="result-info d-flex">
         <span v-if="result.tags" class="mr-auto">          
-        <i aria-hidden="true" class="fa fa-tags"></i>  {{ result.tags }}
+        <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }}
         </span>
         <span v-if="result.MID" class="ml-auto" @click="callSwap(presentchannelname)">
            {{ presentchannelname }}
@@ -74,6 +74,9 @@ export default {
         var temp = this.result.TagName.replace("-", " ")
         return temp.replace(/\w\S*/g, function(txt){return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()})
       }
+    },
+    removeTagcommas() {
+      return this.result.tags.replace(/^,|,$/g,'')
     }
   },
   methods: {
