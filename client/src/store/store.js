@@ -5,6 +5,7 @@ import axios from 'axios'
 Vue.use(Vuex)
 
 const Qs = require("qs");
+const sanitize = require('sanitize-html')
 
 export const store = new Vuex.Store({
 
@@ -16,8 +17,12 @@ export const store = new Vuex.Store({
       offset: 0
     },
     results: [],
+  // need to check if below property is redudant!
     progressCount: 0,
-    aws: []
+    aws: [],
+    chanSelectValues:  ["1", "2", "3", "4", "5", "6", "7", "8"],      
+    chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
+    searchSpa: ""
   },
   getters: {
     getaws: state => {
@@ -26,6 +31,7 @@ export const store = new Vuex.Store({
   },
   mutations: {
     setResults(state, json) {
+      state.searchSpa = ""
       json.forEach(obj => {
         obj.expanded = false;
         obj.displayData = obj.utf8_data;
@@ -37,6 +43,23 @@ export const store = new Vuex.Store({
       state.progressCount = parseInt(state.filter.offset) + json.length;
       state.results = [...state.results, ...json];
     },
+    setChanResults(state, json) {
+      //state.searchSpa = false
+      json.forEach(obj => {
+        obj.expanded = false
+       obj.displayData = sanitize(obj.SSML, {
+        allowedTags: [],
+        allowedAttributes: {
+          'a': [ 'href' ]
+        },
+        //allowedIframeHostnames: ['www.youtube.com']
+      });
+      });
+      state.progressCount = parseInt(state.filter.offset) + json.length;
+      console.log(json)
+      state.results = [...state.results, ...json];
+      console.log(state.results)
+    },
     GETVOICES: (state, payload) => {
       state.aws = payload     
     },
@@ -47,9 +70,18 @@ export const store = new Vuex.Store({
     updatetags(state, tagval) {
       state.filter.tags = tagval
     },
-    clearsearch(state) {
+    // if payload bool is false the form search fields are called
+    clearsearch(state, payload) {
+      console.log(payload)
       state.filter.offset = 0
       state.results = []
+      state.searchSpa = ""
+      if(payload) {
+        console.log("chans called!")
+        state.filter.searchstr = ""
+        state.filter.tags = ""
+        state.searchSpa = payload
+      }
     },
     increment(state) {
       if (state.filter.offset == 0) {
@@ -68,35 +100,60 @@ export const store = new Vuex.Store({
         source.connect(audiocontext.destination);
         source.start(audiocontext.currentTime);
       });
-    },
+    }    
   },
   
   actions: {
-    callurl(context) {
-      return new Promise((resolve, reject) => {
-        const url = `${window.location.protocol}//${
-          window.location.host
-          }/api/datatables/search.htm?${Qs.stringify(context.state.filter)}`;
-
-        // fetch(url, { method: 'get', headers: getAuthHeaders() })
-        fetch(url, {
-          method: "get",
-
-          headers: new Headers({
-            "Content-Type": "application/json",
-            Accept: "application/json"
+    callurl(context) {      
+      let url = ``
+      if(context.state.searchSpa === "") {
+        url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(context.state.filter)}`;
+        return new Promise((resolve, reject) => {     
+          // fetch(url, { method: 'get', headers: getAuthHeaders() })
+          fetch(url, {
+            method: "get",
+            headers: new Headers({
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            })
           })
-        })
-          //
-          .then(res => res.json())
-          .then(response => {
-            context.commit('setResults', response);
-          });
-        resolve()
-      }).catch(reject => {
-        //console.log(err)
-        reject()
-      })
+            //
+            .then(res => res.json())
+            .then(response => {
+              context.commit('setResults', response);
+            });
+          resolve()
+        }).catch(reject => {
+          //console.log(err)
+          reject()
+        })   
+      }
+      else {
+        var pos = context.state.searchSpa
+        var arrpos = context.state.chanDisplayValues.indexOf(pos)
+        //var arrpos = context.state.chanDisplayValues.indexOf(payload)
+        var taggroupid = arrpos + 1
+        url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + taggroupid + `&offset=` + context.state.filter.offset
+        return new Promise((resolve, reject) => {     
+          // fetch(url, { method: 'get', headers: getAuthHeaders() })
+          fetch(url, {
+            method: "get",
+            headers: new Headers({
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            })
+          })
+            //
+            .then(res => res.json())
+            .then(response => {
+              context.commit('setChanResults', response);
+            });
+          resolve()
+        }).catch(reject => {
+          //console.log(err)
+          reject()
+        })   
+      }         
     },
     PLAY: async (context, payload) => {
       const url = `${window.location.protocol}//${window.location.host}/api/play`

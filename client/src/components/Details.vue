@@ -102,6 +102,7 @@ export default {
   methods: {
     search() {
       this.$store.commit('clearsearch')
+
       this.$store.dispatch('callurl')
     }
   },

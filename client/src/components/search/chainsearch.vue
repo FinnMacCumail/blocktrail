@@ -42,7 +42,12 @@ export default {
 
         if (bottomOfWindow) {
          this.$store.commit('increment')
-         this.$store.dispatch('callurl')         
+         if(this.$store.state.searchSpa) {
+          this.$store.dispatch('callurl')  
+         }
+         else {
+           this.$store.dispatch('callurl')
+         }
         }
       };
     }    

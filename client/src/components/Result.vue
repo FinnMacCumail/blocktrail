@@ -70,9 +70,10 @@ export default {
       return this.isSelected === this.resultdata.transaction_hash;
     },
     presentchannelname() {
-      var temp = this.result.TagName
-      var capstring = temp.charAt(0).toUpperCase() + temp.slice(1)      
-      return capstring.replace("-", " ")
+      if(this.result.TagName) {
+        var temp = this.result.TagName.replace("-", " ")
+        return temp.replace(/\w\S*/g, function(txt){return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()})
+      }
     }
   },
   methods: {
@@ -121,14 +122,19 @@ export default {
      this.$emit("selected", this.resultdata.transaction_hash);
     },
     callSwap(chan) {
-      this.$emit('swap', chan)
+      //this.$emit('swap', chan)
+      console.log(chan)
+      this.$store.commit('clearsearch',chan)
+      this.$store.dispatch('callurl')
     }
   },
   created() {
-   this.channelchange = this.result.TagName
-   var temp = "";
-   this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p></speak>"
-   this.result.SSML = temp
+  if(this.result.TagName) {
+    this.channelchange = this.result.TagName
+    var temp = "";
+    this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p></speak>"
+    this.result.SSML = temp
+  }
  }
 };
 </script>
