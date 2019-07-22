@@ -55,10 +55,8 @@ export const store = new Vuex.Store({
         //allowedIframeHostnames: ['www.youtube.com']
       });
       });
-      state.progressCount = parseInt(state.filter.offset) + json.length;
-      console.log(json)
-      state.results = [...state.results, ...json];
-      console.log(state.results)
+      state.progressCount = parseInt(state.filter.offset) + json.length;      
+      state.results = [...state.results, ...json];      
     },
     GETVOICES: (state, payload) => {
       state.aws = payload     
@@ -70,14 +68,12 @@ export const store = new Vuex.Store({
     updatetags(state, tagval) {
       state.filter.tags = tagval
     },
-    // if payload bool is false the form search fields are called
+    // if payload string not Empty searchSpa set with chan string
     clearsearch(state, payload) {
-      console.log(payload)
       state.filter.offset = 0
       state.results = []
       state.searchSpa = ""
       if(payload) {
-        console.log("chans called!")
         state.filter.searchstr = ""
         state.filter.tags = ""
         state.searchSpa = payload

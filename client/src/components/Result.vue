@@ -17,13 +17,25 @@
       </div>
       <div class="result-info d-flex">
         <span v-if="result.tags" class="mr-auto">          
-        <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }}
+        <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }} <i class="fa fa-info-circle" aria-hidden="true"></i>
         </span>
-        <span v-if="result.MID" class="ml-auto" @click="callSwap(presentchannelname)">
-           {{ presentchannelname }}
+        <span v-if="result.MID" class="ml-auto ddbclink" @click="callSwap(presentchannelname)">
+           {{ presentchannelname }} <i class="fa fa-info-circle" aria-hidden="true"></i>
         </span>
-      </div>
+      </div>      
       <div v-show="iAmSelected">
+        <div class="result-info d-flex flex-column">
+          <div v-if="result.tags" class="mr-auto ddbclink2">
+          <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel"> view transaction data</span>
+          </div>
+          <div v-if="viewTransaction" class="alert alert-dark">
+           <p>Block Hash: {{ this.result.block_hash}} </p>
+           <p>Block Height: {{ this.result.block_height }} </p>
+           <p>Block Timestamp: {{ this.result.block_timestamp }} </p>
+           <p>Transaction Hash: <a :href="blockchaininfo"> {{ this.result.transaction_hash}} </a></p>
+           <p>Data Hash:  {{ this.result.data_hash}} </p>
+          </div>
+      </div>
         <Polly
           v-bind:Polly="result"
           v-on:ratingUpdated="changeDisplayedRating"
@@ -33,8 +45,7 @@
           v-on:playmessage="play"
           :error="error"
           v-on:annotationupdate="annotationchange($event)"
-        ></Polly>
-        
+        ></Polly>        
       </div>
     </div>
   </div>
@@ -59,7 +70,8 @@ export default {
       channelchange: '',
       // radio button 'TagName', channel selected validation check
       error: false,
-      cleanedCh: ''
+      cleanedCh: '',
+      transactionShow: false
     };
   },
   components: {
@@ -77,6 +89,12 @@ export default {
     },
     removeTagcommas() {
       return this.result.tags.replace(/^,|,$/g,'')
+    },
+    viewTransaction() {
+      return this.transactionShow
+    },
+    blockchaininfo() {
+      return "https://blockchain.info/tx/" + this.result.transaction_hash
     }
   },
   methods: {
@@ -119,7 +137,7 @@ export default {
     },
     handleClick() {
       if(this.result.VoiceId == null) {
-        this.result.VoiceId= "Emma"
+        this.result.VoiceId= "Amy"
       }
 
      this.$emit("selected", this.resultdata.transaction_hash);
@@ -129,6 +147,14 @@ export default {
       console.log(chan)
       this.$store.commit('clearsearch',chan)
       this.$store.dispatch('callurl')
+    },
+    transactionpanel() {
+      if(this.transactionShow) {
+        this.transactionShow = false
+      }
+      else {
+        this.transactionShow = true
+      }
     }
   },
   created() {
@@ -204,17 +230,29 @@ margin-top: 1rem;
   margin-top: 0;
 }
 .result-info > span {
- padding-top: .3rem; 
+ padding-top: .3rem;  
 }
+/* .result-info > .trans {
+  margin-left: .3rem;
+  color: red;
+} */
 .card-header p, .vol {
   /* color:rgb(219, 0, 88) */
  color: #055905
 }
-/*.result-info {
-  padding-top:4.8px;
+.ddbclink, .ddbclink2 {
+  color: #034f84;
 }
- .chname {
-  clear:left;
-  pull:right;
-} */
+.alert-dark {
+  background-color: rgba(0, 0, 0, 0.03);
+  color: #055905;
+  margin-top: .5rem;
+  padding-bottom: 1rem;
+padding-left: 1rem;
+padding-right: 1rem;
+padding-top: 1rem;
+}
+.ddbclink2 a:hover, a:visited, a:active {
+  color: #034f84;
+}
 </style>

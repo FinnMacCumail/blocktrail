@@ -38,7 +38,7 @@ export default {
           this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body' });          
         } else {
           this.selectedItem = transaction_hash;    
-          console.log("offset")
+          //console.log("offset")
           this.$scrollTo('#' + 'r' + transaction_hash, 500, { container: 'body', offset: -600 });          
         }
       } else {
