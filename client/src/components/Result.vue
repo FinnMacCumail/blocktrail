@@ -88,6 +88,9 @@ export default {
         var temp = this.result.TagName.replace("-", " ")
         return temp.replace(/\w\S*/g, function(txt){return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()})
       }
+      else {
+        return ""
+      }
     },
     removeTagcommas() {
       return this.result.tags.replace(/^,|,$/g,'')
@@ -145,8 +148,6 @@ export default {
      this.$emit("selected", this.resultdata.transaction_hash);
     },
     callSwap(chan) {
-      //this.$emit('swap', chan)
-      console.log(chan)
       this.$store.commit('clearsearch',chan)
       this.$store.dispatch('callurl')
     },

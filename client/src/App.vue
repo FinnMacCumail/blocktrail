@@ -33,8 +33,6 @@ export default {
   },
   methods: {    
     scroll() {
-    //console.log("store :" + this.$store.state.results)
-
       window.onscroll = () => {
         const bottomOfWindow =
           document.documentElement.scrollTop + window.innerHeight ===

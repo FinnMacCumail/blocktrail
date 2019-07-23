@@ -5,8 +5,6 @@ import sanitizeHTML from 'sanitize-html';
 import { store } from './store/store'
 
 import axios from 'axios'
-//import VueAxios from 'vue-axios'
-
 
 Vue.prototype.$sanitize = sanitizeHTML
 Vue.prototype.$moment = moment

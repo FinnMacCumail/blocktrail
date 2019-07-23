@@ -574,11 +574,6 @@ margin: 1rem 0 1rem 0;
     left:0;
     bottom:0;
 }
-/* 
-.red.bottomdiv {
-    position: absolute;
-    bottom:0;
-} */
 
 #showres a:visited, #showres a:visited, #showres a:link, #showres a:active {
     color:#333;
@@ -603,3 +598,6 @@ margin: 1rem 0 1rem 0;
     color: #034f84;
   }
 
+.fa-info-circle {
+    color:green;
+}

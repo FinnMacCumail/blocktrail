@@ -359,8 +359,6 @@ export default {
 
     parseSsml(evt) {
 
-      //console.log(evt)
-
       var $newContent = $("<p/>");
       /* Wrap text */
       //$newContent.append(html);
@@ -499,13 +497,6 @@ export default {
     },
 
     sendSsml() {
-      // var tempval = this.parseSsml();
-      // console.log(tempval)
-      // return "<speak>" + tempval[0].innerHTML + "</speak>";
-     // return this.Polly.SSML;
-      //this.geteditcontent()
-     //this.$emit('changessml', this.parseSsml(this.htmlSSML))
-    //  console.log(this.Polly)
      this.$emit('playmessage',this.Polly)
     },
     save() {
