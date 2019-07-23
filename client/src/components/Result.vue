@@ -17,16 +17,18 @@
       </div>
       <div class="result-info d-flex">
         <span v-if="result.tags" class="mr-auto">          
-        <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }} <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }} <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Tags" data-content="Messages that have been 'tagged' by Blockchain researchers "><i class="fa fa-info-circle" aria-hidden="true"></i></a>       
         </span>
-        <span v-if="result.MID" class="ml-auto ddbclink" @click="callSwap(presentchannelname)">
-           {{ presentchannelname }} <i class="fa fa-info-circle" aria-hidden="true"></i>
+        <span v-if="result.MID" class="ml-auto ddbclink">
+           <span  @click="callSwap(presentchannelname)"> {{ presentchannelname }}</span> 
+           <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
         </span>
       </div>      
       <div v-show="iAmSelected">
         <div class="result-info d-flex flex-column">
           <div v-if="result.tags" class="mr-auto ddbclink2">
           <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel"> view transaction data</span>
+          <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
           </div>
           <div v-if="viewTransaction" class="alert alert-dark">
            <p>Block Hash: {{ this.result.block_hash}} </p>
@@ -56,8 +58,8 @@
 import Polly from "./Polly.vue";
 import $ from 'jquery'
 
-
 export default {
+  
   name: "Result",
   props: {
     resultdata: Object,
@@ -164,7 +166,12 @@ export default {
     this.result.SSML ? temp += this.result.SSML : temp += "<speak><p>" + this.result.displayData + "</p></speak>"
     this.result.SSML = temp
   }
- }
+ },
+ mounted: function() {
+  $(function () {
+    $('[data-toggle="popover"]').popover()
+    })
+  }
 };
 </script>
 
@@ -232,27 +239,10 @@ margin-top: 1rem;
 .result-info > span {
  padding-top: .3rem;  
 }
-/* .result-info > .trans {
-  margin-left: .3rem;
-  color: red;
-} */
+
 .card-header p, .vol {
   /* color:rgb(219, 0, 88) */
  color: #055905
 }
-.ddbclink, .ddbclink2 {
-  color: #034f84;
-}
-.alert-dark {
-  background-color: rgba(0, 0, 0, 0.03);
-  color: #055905;
-  margin-top: .5rem;
-  padding-bottom: 1rem;
-padding-left: 1rem;
-padding-right: 1rem;
-padding-top: 1rem;
-}
-.ddbclink2 a:hover, a:visited, a:active {
-  color: #034f84;
-}
+
 </style>

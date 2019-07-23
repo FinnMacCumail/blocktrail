@@ -12,6 +12,8 @@ Vue.prototype.$sanitize = sanitizeHTML
 Vue.prototype.$moment = moment
 Vue.prototype.$axios = axios
 
+let Bootstrap = require("bootstrap")
+
 Vue.config.productionTip = false
 
 // var Vue = require('vue');

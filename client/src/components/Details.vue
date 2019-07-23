@@ -29,8 +29,8 @@
                     placeholder="Search"
                     aria-label="search"
                     aria-describedby="search"
-                  >
-                </div>
+                  ><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Search" data-content="Use this search field to find messages via submitted text"><i class="fa fa-info-circle  mr" aria-hidden="true"></i></a>
+                </div>                
               </div>
 
               <div class="input-group mb-3 d-flex flex-row my-flex-container" >
@@ -76,9 +76,13 @@
                       <option value="test">test</option>
                       <option value="tribute">tribute</option>
                       <option value="xss">xss</option>
-                    </select>
+                    </select>                    
                   </div>
+                  
                 </div>
+                <a tabindex="0" role="button" class="ml-auto p-2" data-toggle="popover" data-trigger="focus" title="DDBC Search" data-content="Use this search field to find messages via submitted text"><i class="fa fa-info-circle  mr" aria-hidden="true"></i></a>
+ 
+
                 <button
                   id="filter-button"
                   type="button"

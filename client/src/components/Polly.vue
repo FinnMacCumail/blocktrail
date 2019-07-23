@@ -2,7 +2,6 @@
   <div>
     <div class="row">
       <div class="col">
-        <!-- <select id="first-choice" class="custom-select" @change="onFirstChange($event)"> -->
         <select class="form-control" @change="handleChange" v-model="LanguageName">
           <option
             v-for="(selectValue, index) in selectValues"
@@ -19,14 +18,10 @@
             :key="secondarySelectValue" :selected="VoiceSelect"
           >{{ secondarySelectValue }}  </option>
         </select>
-      </div>
-      
+      </div>      
     </div>
 
     <div class="start-page">  
-         
-        
-        <!-- <div contenteditable="true" class="editor" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()" @blur="highlightContent"> -->
         <div contenteditable="true" class="editor butmob" :ref="'vueeditor' + Polly.id + '-' + Polly.db" v-html="content()">
         </div>
         <div class="output-wrapper" v-if="this.showSSML">
@@ -34,8 +29,7 @@
         </div>
 
         <div class="row butmob">   
-          <div class="col-sm d-flex justify-content-between">       
-            
+          <div class="col-sm d-flex justify-content-between">                   
               <button class="buttons green" @click="sendSsml" id="myButton">PLAY</button>
           </div>
         </div>
@@ -48,19 +42,9 @@
           </div>
           <textarea v-model="annotationValue" rows="3" class="form-control" aria-label="annotation" @change="annotationchange"></textarea>
         </div>
-
-        <!-- <div class="row tagbox">          
-            <div class="d-flex flex-column d-flex justify-content-start">
-              <h4 class="d-flex align-items-start">channels</h4>
-              <selectchannel :selectedUserRating="Polly.TagName" :error="error"></selectchannel>
-            </div>
-            <div class="d-flex flex-column justify-content-end">
-              <button class="buttons red bottomdiv" id="saveButton" @click="save">SAVE</button>
-            </div>         
-        </div> -->
         <div>          
             <div class="d-flex flex-column d-flex justify-content-start">
-              <h4 class="d-flex align-items-start">channels</h4>
+              <h4 class="d-flex align-items-start">channels <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Select a Channel from the list below to associate the saved message with a DDBC Channel"><i class="fa fa-info-circle  mr" aria-hidden="true"></i></a></h4> 
               <selectchannel :selectedUserRating="Polly.TagName" :error="error"></selectchannel>
             </div>
             <div class="d-flex flex-column justify-content-end">
@@ -552,45 +536,6 @@ export default {
 
     this.annotationValue = this.Polly.annotation
 
-    // var url = `${window.location.protocol}//${window.location.host}/api/awsdll`;
-    // var self = this;
-    // if(this.Polly.VoiceId){
-      
-    //   var dropdown = this.Polly.VoiceId;
-    //   this.secondarySelectValues = [];
-      
-      
-    //   $.getJSON(url, function(data) {
-    //     var key = dropdown;
-        
-    //     $.each(data.Voices, function(eachkey, entry) {
-    //       switch (key) {
-    //         case entry.Name:
-    //           self.selectValue = entry.LanguageName;
-    //           self.secondarySelectValues.push(entry.Name);              
-    //           self.VoiceSelect = self.Polly.VoiceId;              
-    //           break;
-    //       }
-    //     });
-    //   });
-    // }
-    // else {
-
-    //   this.secondarySelectValues = [];
-      
-    //   $.getJSON(url, function(data) {
-    //     var key = "British English";
-
-    //     $.each(data.Voices, function(eachkey, entry) {
-    //       switch (key) {
-    //         case entry.LanguageName:
-    //           self.secondarySelectValues.push(entry.Name);              
-    //           self.VoiceSelect = self.secondarySelectValues[0];             
-    //           break;
-    //       }
-    //     });
-    //   });
-    // }
     if(this.Polly.SSML) {      
       
       this.htmlSSML = "<speak>" + this.Polly.SSML + "</speak>";
@@ -600,16 +545,10 @@ export default {
     }    
   },
   mounted() {
-    //  if(this.Polly.VoiceId) {
-    //   //this.VoiceSelect = this.LanguageName;  
-    //   console.log("has value - " + this.Polly.VoiceId + " " + this.LanguageName)
-    // }
-    // else {
-    //   //this.VoiceSelect = this.secondarySelectValues[0]
-    //   console.log("doesn't have value - " + this.Polly.VoiceId + " " + this.LanguageName)
-    // }
+     $(function () {
+        $('[data-toggle="popover"]').popover()
+      })
   }
-
 };
 </script>
 
