@@ -1,64 +1,94 @@
 <template>
-
-    <!-- <div class="row">
-      <div class="col">
-        <div class="card card-custom-wide">
-          <div
-            class="card-custom-wide-img"
-            style="background-image: url(http://res.cloudinary.com/d3/image/upload/c_scale,q_auto:good,w_1110/trianglify-v1-cs85g_cc5d2i.jpg);"></div>
-          <div class="card-custom-avatar">
-            <img
-              class="img-fluid"
-              src="http://res.cloudinary.com/d3/image/upload/c_pad,g_center,h_200,q_auto:eco,w_200/bootstrap-logo_u3c8dx.jpg"
-              alt="Avatar" >
-          </div>        
-          <button @click="swapComponent()">{{ componentDisplay }}</button>        
-        <keep-alive>
-            <div :is="currentComponent"></div>
-        </keep-alive>
-        </div>
-      </div>        
-    </div> -->
-    <div>
-  <keep-alive>
-            <div :is="currentComponent" @swap="swapComponent" ></div>
-        </keep-alive>
-</div>
+  <div id="app">
+    <Details></Details>
+    <Results v-on="$listeners"></Results>
+  </div>
 </template>
 
 <script>
 
-import chainsearch from './components/search/chainsearch.vue';
-import chanlist from './components/channels/channellist.vue';
+import Details from "./components/Details.vue";
+import Results from "./components/Results.vue";
+
+//serach filter
+const filter = {      
+  search: "",
+  tags: "",
+  offset: 0
+};
 
 export default {
-    components: {
-        'chainsearch': chainsearch,
-        'chanlist': chanlist
-    },
-    data () {
-        return {
-            currentComponent: 'chainsearch',
-            componentDisplay: 'Chain Search',
-            chanval: 'Love'
+  name: "app",
+  components: {
+    Details,
+    Results
+  },
+  data() {
+    return {
+      filter,
+      results: [],      
+      progressCount: 0,      
+      bottomloading: false
+    };
+  },
+  methods: {    
+    scroll() {
+    //console.log("store :" + this.$store.state.results)
+
+      window.onscroll = () => {
+        const bottomOfWindow =
+          document.documentElement.scrollTop + window.innerHeight ===
+          document.documentElement.offsetHeight;
+
+        if (bottomOfWindow) {
+         this.$store.commit('increment')
+         if(this.$store.state.searchSpa) {
+          this.$store.dispatch('callurl')  
+         }
+         else {
+           this.$store.dispatch('callurl')
+         }
         }
-    },
-    methods: {
-        swapComponent(chan) {
-          alert(chan)
-          if(this.currentComponent == 'chainsearch') {
-            this.currentComponent = 'chanlist'
-            this.componentDisplay = "Channel List"
-          }
-          else {
-            this.currentComponent = 'chainsearch'
-            this.componentDisplay = "Channel Search"
-          }
-        }
+      };
+    }    
+  },
+  created() {
+    try {    
+    this.$store.dispatch('GETVOICES')    
+    } catch (err) {
+      this.error = err
     }
-}
+  },
+  mounted() {    
+    this.scroll();        
+  },
+  beforeMount() {    
+    this.$store.dispatch('callurl')
+    
+  }
+};
 </script>
 
 <style>
+body {
+  /* background: #fff url("/img/header-back.png") repeat; */
+  background: #5cb85c;
+  border-top-color: rgb(51, 51, 51);
+  
+}
+.card-header {
+  padding: 0px;
+}
+.data {
+  margin-left: -15px;
+  margin-right: -15px;
+  margin-top: -14px;
+}
+
+.card-header {
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 10px;
+}
 
 </style>
