@@ -164,7 +164,7 @@ export default {
   methods: {    
      getawsvoices() {
         if(this.Polly.VoiceId) {
-          search = this.$store.getters.getaws.find(item => item.Name === this.Polly.VoiceId)
+         let search = this.$store.getters.getaws.find(item => item.Name === this.Polly.VoiceId)
           if(search) {            
             this.LanguageName = search.LanguageName
           }
