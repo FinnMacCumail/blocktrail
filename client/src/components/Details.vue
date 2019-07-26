@@ -66,8 +66,8 @@
 
                             </div>
                             <a tabindex="0" role="button" class="" data-toggle="popover" data-trigger="focus"
-                                title="DDBC Search"
-                                data-content="Use this search field to find messages via submitted text"><i
+                                title="DDBC Tags Search"
+                                data-content="Use this search field to find messages via DDBC Tags"><i
                                     class="fa fa-info-circle  mr " aria-hidden="true"></i></a>
 
 
