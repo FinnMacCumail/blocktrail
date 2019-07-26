@@ -26,16 +26,18 @@
       </div>      
       <div v-show="iAmSelected">
         <div class="result-info d-flex flex-column">
-          <div v-if="result.tags" class="mr-auto ddbclink2">
-          <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel"> view transaction data</span>
-          <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
-          </div>
-          <div v-if="viewTransaction" class="alert alert-dark">
-           <p>Block Hash: {{ this.result.block_hash}} </p>
-           <p>Block Height: {{ this.result.block_height }} </p>
-           <p>Block Timestamp: {{ this.result.block_timestamp }} </p>
-           <p>Transaction Hash: <a :href="blockchaininfo"> {{ this.result.transaction_hash}} </a></p>
-           <p>Data Hash:  {{ this.result.data_hash}} </p>
+          <div  class="mr-auto ddbclink2">
+            <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel"> view transaction data</span>
+            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
+            <div v-if="transactionShow">           
+              <div class="alert alert-dark">
+                <p>Block Hash: {{ this.result.block_hash}} </p>
+                <p>Block Height: {{ this.result.block_height }} </p>
+                <p>Block Timestamp: {{ this.result.block_timestamp }} </p>
+                <p>Transaction Hash: <a :href="blockchaininfo"> {{ this.result.transaction_hash}} </a></p>
+                <p>Data Hash:  {{ this.result.data_hash}} </p>
+              </div>
+            </div>
           </div>
       </div>
         <Polly
