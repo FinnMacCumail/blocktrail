@@ -497,7 +497,8 @@ export default {
     },
 
     sendSsml() {
-     this.$emit('playmessage',this.Polly)
+     //this.$emit('playmessage',this.Polly)
+     this.$store.dispatch('PLAY', this.Polly)
     },
     save() {
       this.geteditcontent()

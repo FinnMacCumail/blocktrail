@@ -153,9 +153,10 @@ export const store = new Vuex.Store({
     },
     PLAY: async (context, payload) => {
       const url = `${window.location.protocol}//${window.location.host}/api/play`
+
       const body = {
         voicedId: payload.VoiceId.replace(/[\u0300-\u036f]/g, ""),
-        data: payload.SSML
+        data: payload.SSML ? payload.SSML : "<speak>" + payload.displayData + "</speak>"
       };
 
       let { data } = await axios.post(url, JSON.stringify(body), {
