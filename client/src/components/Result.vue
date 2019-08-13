@@ -20,7 +20,7 @@
         <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }} <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Tags" data-content="Messages that have been 'tagged' by Blockchain researchers "><i class="fa fa-info-circle" aria-hidden="true"></i></a>       
         </span>
         <span v-if="result.TagName" class="ml-auto ddbclink">
-           <span  @click="callSwap(presentchannelname)"> {{ presentchannelname }}</span> 
+           <span @click="callSwap(presentchannelname)" class="sh"> {{ presentchannelname }}</span> 
            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
         </span>
       </div>      
@@ -246,6 +246,10 @@ margin-top: 1rem;
 .card-header p, .vol {
   /* color:rgb(219, 0, 88) */
  color: #055905
+}
+
+.sh:hover {
+cursor:pointer;
 }
 
 </style>
