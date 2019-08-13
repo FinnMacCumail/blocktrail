@@ -130,7 +130,8 @@ export default {
       }
     },
     changeDisplayedRating(val) {
-      this.result.TagName = val;
+      this.result.TagName = val
+      this.error = false
     },
     changeVoiceId(val) {
       this.result.VoiceId = val;
