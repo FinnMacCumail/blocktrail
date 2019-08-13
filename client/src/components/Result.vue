@@ -27,7 +27,7 @@
       <div v-show="iAmSelected">
         <div class="result-info">
           <div  class="mr-auto ddbclink2">
-            <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel"> view transaction data</span>
+            <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel" class="sh"> view transaction data</span>
             <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
             <div v-if="transactionShow">           
               <div class="alert alert-dark">
