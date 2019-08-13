@@ -3,7 +3,7 @@
         <div class="col">
             <div class="card card-custom-wide">
                 <div class="text-center">
-                    <a href="https://ddbc.io/" title="ddbc home page"><img class="img-fluid"
+                    <a href="https://ddbc.io/" title="ddbc home page"><img class="img-fluid ddbclg"
                             src="../assets/ddbclogo.png" alt="Avatar"></a>
                 </div>
 
@@ -118,4 +118,7 @@
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+.ddbclg {
+    padding: .9rem .9rem 0 .9rem;
+}
 </style>
