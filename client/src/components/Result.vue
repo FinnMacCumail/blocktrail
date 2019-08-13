@@ -19,7 +19,7 @@
         <span v-if="result.tags" class="mr-auto">          
         <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }} <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Tags" data-content="Messages that have been 'tagged' by Blockchain researchers "><i class="fa fa-info-circle" aria-hidden="true"></i></a>       
         </span>
-        <span v-if="result.MID" class="ml-auto ddbclink">
+        <span v-if="result.TagName" class="ml-auto ddbclink">
            <span  @click="callSwap(presentchannelname)"> {{ presentchannelname }}</span> 
            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
         </span>
@@ -74,7 +74,6 @@ export default {
       channelchange: '',
       // radio button 'TagName', channel selected validation check
       error: false,
-      cleanedCh: '',
       transactionShow: false
     };
   },
@@ -112,20 +111,20 @@ export default {
 
       if(this.result.TagName) {
 
-      let params = {        
-        Tags: this.result.TagName,
-        Db: this.result.db,
-        Id: this.result.id,
-        Ssml: this.result.SSML ? this.result.SSML : this.result.displayData,
-        VoiceId: this.result.VoiceId,
-        Mid : this.result.MID,
-        Annotation: this.result.annotation,
-        Channelchange: this.channelchange
-      }
-      
-      this.$store.dispatch('SAVE', params)
+        let params = {        
+          Tags: this.result.TagName,
+          Db: this.result.db,
+          Id: this.result.id,
+          Ssml: this.result.SSML ? this.result.SSML : this.result.displayData,
+          VoiceId: this.result.VoiceId,
+          Mid : this.result.MID,
+          Annotation: this.result.annotation,
+          Channelchange: this.channelchange
+        }
+        
+        this.$store.dispatch('SAVE', params)
 
-      this.$emit("selected", null);
+        this.$emit("selected", null);
       } else {
         this.error = true
       }
