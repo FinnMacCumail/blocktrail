@@ -180,7 +180,7 @@ router.get('/api/getdata', (req, res) => {
 				connection.release()
 			} else {
 				connection.release()
-				console.log(results)
+				//console.log(results)
 				res.send(results)
 			}
 		})
