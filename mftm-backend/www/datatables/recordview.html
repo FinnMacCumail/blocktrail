@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 
 <head>
@@ -106,7 +106,7 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
-    <script type="text/javascript" src="../auth.js"></script>
+    <script type="text/javascript" src="datatablesjs/auth.js"></script>
 
     <script type="text/javascript">
 
@@ -129,19 +129,28 @@
 
             var db = getUrlParameter('db');
             var id = getUrlParameter('id');
+            var dbnumber = 1
 
             switch (db) {
-                // case "file_address_messages":
-                //     $("#htag").append("Filebased Messages")
-                //     break
-                case "1":
-                    $("#htag").append("Unique Address Messages")
+                case "file_address_messages":
+                    $("#htag").append("Filebased Messages")
                     break
-                case "3":
+                // case "coinbase_messages_unique":
+                //     $("#htag").append("Unique Coinbase Messages")
+                //     dbnumber = 2
+                //     break
+                case "address_messages_unique":
+                    $("#htag").append("Unique Address Messages")
+                    dbnumber = 1
+                    break
+                case "op_return_file_address_messages":
                     $("#htag").append("Unique Op-return Address Messages")
+                    dbnumber = 3
                     break
                 default:
                     $("#htag").append("Unique Coinbase Messages")
+                    dbnumber = 2
+                    break
             }
 
             var url = `${window.location.protocol}//${window.location.host}/api/recordset?id=${id}&db=${db}`
@@ -161,7 +170,7 @@
                         $(".ptable").append("<div class='pline'><a href='#collapseExample' data-toggle='collapse'><i class='fa fa-database'></i>Unformatted Data</a><div class='collapse' id='collapseExample'><div class='card card-body'>" + author.data + "</div></div>")
                                                                                           
                         if(author.utf8_data != null){
-                            $(".ptable").append("<div class='pline'><i class='fa fa-database'></i> Data <span class='pull-right spnpad'><a href='/datatables/polly.htm?id=" + id + "&db=" + db + "'>" + author.utf8_data + "</a></span></div>")
+                            $(".ptable").append("<div class='pline'><i class='fa fa-database'></i> Data <span class='pull-right spnpad'><a href='/datatables/polly.htm?id=" + id + "&db=" + dbnumber + "'>" + author.utf8_data + "</a></span></div>")
                             $("#ModalId").append(addNewlines(author.utf8_data))
                         }
 
@@ -172,46 +181,46 @@
                         {
                             $(".ptable").append("<div class='pline'><i class='fa fa-file-code-o'></i> File type <span class='pull-right'>" + author.filetype + "</span></div>")
                             if(author.filetype == 'gif'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i> Image <span><img src='/datatables/gif/" + author.data_hash + ".gif' style='float:right;'/></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i> Image <span><img src='/datatables/blockchainmedia/gif/" + author.data_hash + ".gif' style='float:right;'/></span></div>")
                             }                            
                             else if(author.filetype == 'jpeg'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i> Image <span><img src='/datatables/dimg/" + author.data_hash + ".jpg' style='float:right;'/></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i> Image <span><img src='/datatables/blockchainmedia/dimg/" + author.data_hash + ".jpg' style='float:right;'/></span></div>")
                             }  
                             else if(author.filetype == 'png'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i> Image <span><img src='/datatables/png/" + author.data_hash + ".png' style='float:right;'/></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i> Image <span><img src='/datatables/blockchainmedia/png/" + author.data_hash + ".png' style='float:right;'/></span></div>")
                             } 
                             else if(author.filetype == 'tiff'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i>Download tiff Image <span><a href='/datatables/tiff/" + author.data_hash + ".tiff' style='float:right;'>" + author.data_hash + ".tiff</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-file-image-o'></i>Download tiff Image <span><a href='/datatables/blockchainmedia/tiff/" + author.data_hash + ".tiff' style='float:right;'>" + author.data_hash + ".tiff</a></span></div>")
                             }
                             else if(author.filetype == 'pdf'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-file-pdf-o'></i>Download pdf file <span><a href='/datatables/pdf/" + author.data_hash + ".pdf' style='float:right;'>" + author.data_hash + ".pdf</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-file-pdf-o'></i>Download pdf file <span><a href='/datatables/blockchainmedia/pdf/" + author.data_hash + ".pdf' style='float:right;'>" + author.data_hash + ".pdf</a></span></div>")
                             } 
                             else if(author.filetype == '7z'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download 7z file <span><a href='/datatables/7z/" + author.data_hash + ".7z' style='float:right;'>" + author.data_hash + ".7z</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download 7z file <span><a href='/datatables/blockchainmedia/7z/" + author.data_hash + ".7z' style='float:right;'>" + author.data_hash + ".7z</a></span></div>")
                             }   
                             else if(author.filetype == 'bz2'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download bz2 file <span><a href='/datatables/bz2/" + author.data_hash + ".bz2' style='float:right;'>" + author.data_hash + ".bz2</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download bz2 file <span><a href='/datatables/blockchainmedia/bz2/" + author.data_hash + ".bz2' style='float:right;'>" + author.data_hash + ".bz2</a></span></div>")
                             }
                             else if(author.filetype == 'bz2'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download bz2 file <span><a href='/datatables/bz2/" + author.data_hash + ".bz2' style='float:right;'>" + author.data_hash + ".bz2</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download bz2 file <span><a href='/datatables/blockchainmedia/bz2/" + author.data_hash + ".bz2' style='float:right;'>" + author.data_hash + ".bz2</a></span></div>")
                             }
                             else if(author.filetype == 'flv'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-film'></i>Download flv file <span><a href='/datatables/flv/" + author.data_hash + ".flv' style='float:right;'>" + author.data_hash + ".flv</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-film'></i>Download flv file <span><a href='/datatables/blockchainmedia/flv/" + author.data_hash + ".flv' style='float:right;'>" + author.data_hash + ".flv</a></span></div>")
                             }
                             else if(author.filetype == 'gzip'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download gzip file <span><a href='/datatables/gzip/" + author.data_hash + ".gzip' style='float:right;'>" + author.data_hash + ".gzip</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-compress'></i>Download gzip file <span><a href='/datatables/blockchainmedia/gzip/" + author.data_hash + ".gzip' style='float:right;'>" + author.data_hash + ".gzip</a></span></div>")
                             } 
                             else if(author.filetype == 'mp3'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-film'></i>Play mp3 file <span><audio controls><source src='/datatables/mp3/" + author.data_hash + ".mp3' type='audio/mpeg' style='float:right;'></audio></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-film'></i>Play mp3 file <span><audio controls><source src='/datatables/blockchainmedia/mp3/" + author.data_hash + ".mp3' type='audio/mpeg' style='float:right;'></audio></span></div>")
                             }
                             else if(author.filetype == 'swf'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-film'></i>Downlaod swf file <span><a href='/datatables/swf/" + author.data_hash + ".swf' style='float:right;'>" + author.data_hash + ".swf</a> <object width='400' height='250'><embed src='/datatables/swf/" + author.data_hash + ".swf' width='400' height='250'></embed></object></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-film'></i>Downlaod swf file <span><a href='/datatables/blockchainmedia/swf/" + author.data_hash + ".swf' style='float:right;'>" + author.data_hash + ".swf</a> <object width='400' height='250'><embed src='/datatables/swf/" + author.data_hash + ".swf' width='400' height='250'></embed></object></span></div>")
                             }
                             else if(author.filetype == 'xml'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-table'></i>Download xml file <span><a href='/datatables/xml/" + author.data_hash + ".xml' style='float:right;' download>" + author.data_hash + ".xml</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-table'></i>Download xml file <span><a href='/datatables/blockchainmedia/xml/" + author.data_hash + ".xml' style='float:right;' download>" + author.data_hash + ".xml</a></span></div>")
                             }
                             else if(author.filetype == 'utf8'){
-                                $(".ptable").append("<div class='pline'><i class='fa fa-file-text '></i>Download utf8 file <span><a href='/datatables/utf8/" + author.data_hash + ".utf8' style='float:right;' download>" + author.data_hash + ".utf8</a></span></div>")
+                                $(".ptable").append("<div class='pline'><i class='fa fa-file-text '></i>Download utf8 file <span><a href='/datatables/blockchainmedia/utf8/" + author.data_hash + ".utf8' style='float:right;' download>" + author.data_hash + ".utf8</a></span></div>")
                             }     
                         }
 

@@ -55,12 +55,12 @@
                 <div class="col">
                     <div class="card card-custom-wide">
                         <div class="card-custom-wide-img"
-                            style="background-image: url(http://res.cloudinary.com/d3/image/upload/c_scale,q_auto:good,w_1110/trianglify-v1-cs85g_cc5d2i.jpg);">
+                            style="background-image: url(https://res.cloudinary.com/d3/image/upload/c_scale,q_auto:good,w_1110/trianglify-v1-cs85g_cc5d2i.jpg);">
                         </div>
                         <div class="card-custom-avatar">
 
                             <img class="img-fluid"
-                                src="http://res.cloudinary.com/d3/image/upload/c_pad,g_center,h_200,q_auto:eco,w_200/bootstrap-logo_u3c8dx.jpg"
+                                src="https://res.cloudinary.com/d3/image/upload/c_pad,g_center,h_200,q_auto:eco,w_200/bootstrap-logo_u3c8dx.jpg"
                                 alt="Avatar" />
                         </div>
                         <div class="card-body">
@@ -139,24 +139,16 @@
                         </transition>
 
                         <transition name="bottomfade">
-                                <div class="bottomloading" v-show="bottomloading">
-                                    <span class="fa fa-spinner fa-spin"></span> Loading
-                                </div>
-                            </transition>
+                            <div class="bottomloading" v-show="bottomloading">
+                                <span class="fa fa-spinner fa-spin"></span> Loading
+                            </div>
+                        </transition>
 
 
                         <div class="form-group">
                             <div id="results-count"><label for="results-count" class="form-check-label">{{
                                    commaFormatNumber(progressCount) }}
                                     results</label></div>
-                        </div>
-                        <div class="row">
-
-                            <!-- <div class="col-2">
-                                <button id="next-button" type="button" class="btn btn-success">Next</button></div>
-                            <div class="col">
-                                <button id="prev-button" type="button" class="btn btn-success">Previous</button></div> -->
-
                         </div>
 
                         <div id="results">
@@ -198,11 +190,6 @@
                                             <div class="line-item">tx: <a
                                                     :href='"https://blockchain.info/tx/" + result.transaction_hash'
                                                     target='_blank'> {{ result.transaction_hash }} </a></div>
-
-                                            <div class="line-item">
--                                                <a :href='"recordview.html?id=" + result.id + "&db=" + result.db'>view
--                                                    recordset</a>
--                                            </div>
 
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -248,7 +235,7 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
     <script src="/socket.io/socket.io.js"></script>
-    <script type="text/javascript" src="../auth.js"></script>
+    <script type="text/javascript" src="datatablesjs/auth.js"></script>
     <script type="text/javascript" src="datatablesjs/main.js"></script>
 
 

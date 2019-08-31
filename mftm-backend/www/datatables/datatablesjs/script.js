@@ -120,19 +120,17 @@ ssml.listners = {
             return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
         };
 
-        //fetch(url, { method: 'get', headers: getAuthHeaders() })
-        fetch(url)
-            .then((resp) => resp.json())
-            .then(function (res) {
-                let dataset = res;
-                console.log(dataset);
-                dataset.map(function (data) {
-                    $(".editor").append("<p>" + data.utf8_data + "</p>");
+        fetch(url, { method: 'get', headers: getAuthHeaders() })
+                .then((resp) => resp.json())
+                .then(function (res) {
+                    let dataset = res;
+                    console.log("------- dataset ----------")
+                    console.log(dataset)
+                    $(".editor").append("<p>" + dataset[0].utf8_data + "</p>");
                 })
-            })
-            .catch(function (error) {
-                console.log(JSON.stringify(error));
-            });
+                .catch(function (error) {
+                    console.log(JSON.stringify(error));
+                });
 
     }
 },
@@ -331,6 +329,8 @@ button.addEventListener('click', function (e) {
         voicedId: $("#second-choice").val().normalize('NFD').replace(/[\u0300-\u036f]/g, ""),
         data: ss
     }
+
+    console.log(body)
 
     const headers = new Headers()
     headers.append('Accept', 'application/json')

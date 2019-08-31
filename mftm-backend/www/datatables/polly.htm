@@ -347,7 +347,7 @@
             src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
         <script type="text/javascript"
             src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
-        <script type="text/javascript" src="../auth.js"></script>
+        <script type="text/javascript" src="datatablesjs/auth.js"></script>
         <script src="datatablesjs/script.js"></script>
 
         <script type="text/javascript">
@@ -369,8 +369,7 @@
                 });
 
                 var ddlurl = `${window.location.protocol}//${window.location.host}/getdlltags`
-                //fetch(ddlurl, { method: 'get', headers: getAuthHeaders() })
-                fetch(ddlurl)
+                fetch(ddlurl, { method: 'get', headers: getAuthHeaders() })
                     .then((resp) => resp.json())
                     .then(function (res) {
                         var $select = $('#tag-choice');
@@ -465,7 +464,7 @@
 
             $("#first-choice").change(function () {
 
-                var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
+                var url = `${window.location.protocol}//${window.location.host}/awsdll`
 
                 var $dropdown = $(this);
 

@@ -3,7 +3,7 @@
 {
 
 
-"SSML": "<speak>\n                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
+"SSML": "<speak>                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
 
 
 "VoiceId": "Matthew",
@@ -35,7 +35,7 @@
 {
 
 
-"SSML": "<speak>\n                    <p>dom loves angela always</p></speak>",
+"SSML": "<speak>                    <p>dom loves angela always</p></speak>",
 
 
 "VoiceId": "Miguel",
@@ -1853,6 +1853,54 @@
 
 
 "SORTID": 117
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>   I LIKE TURTLES   </p></speak>",
+
+
+"VoiceId": "Marlene",
+
+
+"MID": 314,
+
+
+"SORTID": 118
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>Eye'm the strongest!</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 18,
+
+
+"SORTID": 119
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
+
+
+"VoiceId": "Russell",
+
+
+"MID": 9,
+
+
+"SORTID": 120
 
 }
 ]

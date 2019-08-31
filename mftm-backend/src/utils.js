@@ -1,6 +1,9 @@
 const _ = require('underscore')
 const fs = require('fs')
 
+// ------------------------ mftm code ------------------------------------------
+
+
 function getDataCounts(table, dataHashes, connection, countCb, doneCb) {
 
 	let pairs = dataHashes.map(hash => {
@@ -37,6 +40,8 @@ function getResultsCount(params, connection, callback) {
 	})
 }
 
+// mftm function
+// router.get('/api/block/messages'
 // get an array of all of the messages from a certain block (using it's index)
 // from the mysql database. searches three tables:
 //     - coinbase_messages
@@ -90,6 +95,8 @@ function _processMessageResults(results, type) {
 	})
 }
 
+// mftm func
+// router.get('/api/filter/blocklist',
 // get a list of block height indicies that contain address messages. 
 // nsfw and bookmarked params act as a filter. nsfw actually == !nsfw (whoops!)
 function getBlocklist(params, connection, callback) {
@@ -148,7 +155,6 @@ function _getBlocklist(params, table, connection, callback) {
 	query = query.replace(/AND $/, '')
 
 	query += 'ORDER BY block_height;'
-	//console.log(query)
 	connection.query(query, (error, results, fields) => {
 		if (error) {
 			callback(error, null)
@@ -243,126 +249,6 @@ function buildSQLSelectQuery(params, connection) {
 	return query
 }
 
-function buildAll(params, connection) {
-	
-	let pageNumber = params.offset 
-	let pageSize = 25;
-	//offset = (page - 1) * itemsPerPage
-	var endRow = 0;
-	let startRow = ((pageNumber -1) * pageSize) +1
-	if(params.offset!=0) {
-		endRow = pageNumber * pageSize
-	}
-	else {
-		endRow = 25
-	}
-    
-	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
-	'm.`MID`, t.`SSML`, t.`VoiceId` ' +
-	'FROM allmessages a ' +
-	'left join `mftm-Mess` m '+
-	'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
-	'left join `TTS` t ' +
-	'on t.`MID` = m.`MID` ' 
-		if (params.search ||
-			params.tags ||
-			typeof params.block_height !== 'undefined') {
-	
-			query += `WHERE `
-	
-			if (params.search) {
-				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-			}
-	
-			if (params.tags) {
-				query += `tags LIKE '%${params.tags}%' `
-			}
-	
-			query = query.replace(/AND $/, '')
-	
-		}
-		
-	query += `order by block_height `
-
-	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
-
-	query += ';'
-
-	return query
-}
-
-
-// function unionCount(params, connection) {
-// 	let query = `SELECT COUNT(*) as namesCount FROM  (`
-// 	query += `SELECT block_height, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` +
-// 		`FROM address_messages_unique `
-// 		if (params.search ||
-// 			params.tags ||
-// 			typeof params.block_height !== 'undefined') {
-	
-// 			query += `WHERE `
-	
-// 			if (params.search) {
-// 				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-// 			}
-	
-// 			if (params.tags) {
-// 				query += `tags LIKE '%${params.tags}%' `
-// 			}
-	
-// 			query = query.replace(/AND $/, '')
-	
-// 		}
-// 		query += `UNION ` 
-// 		query += `SELECT block_height,CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
-// 		query += `FROM coinbase_messages_unique ` 
-// 		if (params.search ||
-// 			params.tags ||
-// 			typeof params.block_height !== 'undefined') {
-	
-// 			query += `WHERE `
-	
-// 			if (params.search) {
-// 				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-// 			}
-	
-// 			if (params.tags) {
-// 				query += `tags LIKE '%${params.tags}%' `
-// 			}
-	
-// 			query = query.replace(/AND $/, '')
-	
-// 		}
-// 		query +=`UNION ` 
-// 		query += `SELECT block_height, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data ` 
-// 		query += `FROM op_return_address_messages_unique `
-
-// 	if (params.search ||
-// 		params.tags ||
-// 		typeof params.block_height !== 'undefined') {
-
-// 		query += `WHERE `
-
-// 		if (params.search) {
-// 			query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
-// 		}
-
-// 		if (params.tags) {
-// 			query += `tags LIKE '%${params.tags}%' `
-// 		}
-
-// 		query = query.replace(/AND $/, '')
-
-// 	}
-
-// 	query += `order by block_height `
-	
-// 	query += ') AS t1;'
-// 	//console.log("-------------- union count --------------")
-// 	//console.log(query)
-// 	return query
-// }
-
 // build a simple mysql UPDATE query from a limited params object
 function buildSQLUpdateQuery(params, connection) {
 
@@ -391,7 +277,11 @@ function _formatUTF8(data) {
 	return formatted
 }
 
+// -------------- html client ---------------------------------------------------------------------------
+
 // d.f. comment
+// router.get('/api/db/:dbname'
+// api called from datatables htm pages 
 // build a semi-complex mysql query from a params object - GET url params
 // 1 of 4 'unique' database tables returned
 function buildSelectQueryDB(params, connection) {
@@ -422,6 +312,8 @@ function buildSelectQueryDB(params, connection) {
 }
 
 // d.f. comment
+// router.get('/api/recordset'
+// called from datatables/recordview.html
 // params table and id 
 // form sql query using 1 of 4 'DISTINCT' unique tables  
 function getDbTable(params, connection) {
@@ -445,7 +337,7 @@ function getDbTable(params, connection) {
 			tab ="coinbase_messages_unique"
 	}
 	
-	let query = `SELECT *, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM ${tab} `
+	let query = `SELECT *, CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM ${db} `
 	//let query = `SELECT * FROM ${params.table}`
 	query += ` WHERE id = ${params.id}`
 
@@ -455,6 +347,9 @@ function getDbTable(params, connection) {
 }
 
 // d.f. comment - get uff8 data query
+// router.get('/api/getdata'
+// used in datatables edit
+// /datatables/polly.htm
 function getRowData(params, connection) {
 
 	let query = `SELECT CONVERT(UNHEX(\`data\`) USING utf8mb4) as utf8_data FROM allmessages `
@@ -465,6 +360,9 @@ function getRowData(params, connection) {
 }
 
 // df - get list of drop down options for tss Tag groups
+// used in datatables edit
+// polly htm save and /datatables/polly.htm
+// router.get('/getdlltags'
 function getTagDll(connection) {
 	let query = `SELECT * FROM messages_from_the_mines.TagGroup;`
 	return query;
@@ -472,6 +370,8 @@ function getTagDll(connection) {
 
 // d.f. - comment
 // returns a query that holds id, dat_hash and filetype for all gif, png, jpeg images in file table
+// router.get('/api/getimages',
+// datatables/gallery.htm
 function getImages(connection) {
 	let query = `SELECT id, data_hash, filetype FROM messages_from_the_mines.file_address_messages `
 	//let query = `SELECT * FROM ${params.table}`
@@ -481,7 +381,8 @@ function getImages(connection) {
 	return query;
 }
 
-
+// showddbc.htm SAVEALL handler - used to write out list of tts for a channel
+// router.get('/writejsontags/:taggroupid'
 function getTagSsml(connection, taggroupid) {
 	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
 		"left join TTS_TAG " +
@@ -494,6 +395,9 @@ function getTagSsml(connection, taggroupid) {
 	return query;
 }
 
+// aws play back in channel htm edit - datatables/showddbc.htm
+// called when playall is clicked
+// router.use('/playtag',
 function getDbSsml(connection, mid) {
 	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
 		"left join TTS_TAG " +
@@ -505,19 +409,8 @@ function getDbSsml(connection, mid) {
 	return query;
 }
 
-function saveTts(connection, params) {
-	let query = `CALL insert_channel(?,?,?,?,?)` +
-		";"
-	return query;
-}
-
-function editTts(params) {
-	let query = `CALL edit_channel(?,?,?,?,?,?)` +
-		";"
-	return query;
-}
-
-//df - check for redundancy - dry (getDdSsml)
+//df - called from editscript.js - editpolly.htm
+// router.get('/api/geteditdata'
 function getEditData(connection, params) {
 	let query = "select TTS.SSML, TTS_TAG.SORTID, TTS.VoiceId , TTS_TAG.TAGID, " +
 		"(select max(TTS_TAG.SORTID) from TTS_TAG " +
@@ -530,7 +423,17 @@ function getEditData(connection, params) {
 	return query;
 }
 
+// showddbc.htm save edit 
+// router.use('/edittags',
+function editTts(params) {
+	let query = `CALL edit_channel(?,?,?,?,?,?)` +
+		";"
+	return query;
+}
 
+// showddbc.htm delete tts message
+// router.get('/delpolly/:tmid'
+// depolly called before asyQuery called
 function delpolly() {
 	//let query = "delete from `mftm-Mess` where `mftm-Mess`.MID = ?"
 	let query = `CALL delete_tts(?,@tagoutid)` +
@@ -539,36 +442,22 @@ function delpolly() {
 	return query;
 }
 
+// showddbc.htm save edit 
+// router.use('/edittags'
+async function asyQuery (sql, args, pool) {
+	let retval = await dbquery(sql, args, pool)
+	return retval
+}
+
+// called by dbquery
 const dbquery = (sql, args, pool) => {
     return new Promise((resolve, reject) => {
         pool.query(sql, args, (err, rows, fields) => {
-            console.log(rows);
+            //console.log(rows);
             if (err) reject(err);
             else resolve(rows);
         })
     })
-}
-
-async function someFunc(sql, args, channelname, pool) {
-
-	await asyQuery (sql, args, pool)
-	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
-			"left join TTS_TAG " +
-			"on TTS_TAG.TTSID = TTS.TTSID " +
-			"left join TagGroup " +
-			"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
-			"where TagGroup.TagGroupID = " + currentchannel +
-			" order by TTS_TAG.SORTID"
-		";"
-
-	let rows = await dbquery(query, null, pool)
-	var jsonContent = JSON.stringify(rows, null, "\n");
-	var retrows = await writePromise(jsonContent, channelname)
-}
-
-async function asyQuery (sql, args, pool) {
-	let retval = await dbquery(sql, args, pool)
-	return retval
 }
 
 const writePromise = (text, tags) => {
@@ -579,24 +468,6 @@ const writePromise = (text, tags) => {
       });
     });
   };
-
-async function getAsyncChan(args, pool) {
-
-	let sql = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, ' +
-	'CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, m.`MID`, t.`SSML`, tg.TagName, t.`VoiceId` ' +
-	'FROM allmessages a ' +
-	'left join `mftm-Mess` m on m.`ID` = a.`id` && m.TBID = a.`db` ' +
-	'left join `TTS` t on t.`MID` = m.`MID` ' +
-	'left join TTS_TAG ts ' +
-	'on ts.TTSID = t.TTSID ' +
-	'left join TagGroup tg ' +
-	'on tg.TagGroupID = ts.TAGID  ' +
-	'where tg.TagGroupID = ?' + 
-	'order by ts.SORTID LIMIT 0,25;'
-
-	let retval = await dbquery(sql, args, pool)
-	return retval
-}
 
 module.exports = {
 	buildSQLSelectQuery,
@@ -612,13 +483,8 @@ module.exports = {
 	getTagDll,
 	getTagSsml,
 	getDbSsml,
-	saveTts,
 	getEditData,
 	delpolly,
 	editTts,
-	buildAll,
-	dbquery,
-	asyQuery,
-	someFunc,
-	getAsyncChan
+	asyQuery
 }

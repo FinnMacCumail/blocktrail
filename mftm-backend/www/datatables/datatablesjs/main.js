@@ -59,17 +59,13 @@ var app = new Vue({
 			for (key in filter) {
 				if (filter[key] == "undefined") filter[key] = undefined
 			}
-
-			//this.results = []
 			
 			console.log(this.filter.offset)
             const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
-            //console.log(filter.offset)
-			//fetch(url, { method: 'get', headers: getAuthHeaders() })
 			
 			this.loading = true;
 
-            fetch(url)
+            fetch(url, { method: 'get', headers: getAuthHeaders() })
                 .then(res => res.json())
                 .then(json => {
                     console.log("search results")
@@ -90,7 +86,6 @@ var app = new Vue({
 					})
 					this.loading = false;
 					this.progressCount = parseInt(this.filter.offset) + json.length
-					//app.results = json
 
                     this.results = [...this.results, ...json];
 				});
@@ -116,8 +111,8 @@ var app = new Vue({
 					console.log(filter.offset)
 					const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
 					this.bottomloading = true;
-                    //fetch(url, { method: 'get', headers: getAuthHeaders() })
-                    fetch(url)
+
+                    fetch(url, { method: 'get', headers: getAuthHeaders() })
                         .then(res => res.json())
                         .then(json => {
                             console.log("scroll results")

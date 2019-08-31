@@ -322,7 +322,7 @@
                             </select>
                         </div>
                         <div class="col-md-12">
-                            <button class="buttons red pull-right" id="saveButton">EDIT</button>
+                            <button class="buttons red pull-right" id="saveButton">SAVE EDIT</button>
                         </div>
                     </div>
                 </div>
@@ -346,7 +346,7 @@
             src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
         <script type="text/javascript"
             src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
-        <script type="text/javascript" src="../auth.js"></script>
+        <script type="text/javascript" src="datatablesjs/auth.js"></script>
         <script src="datatablesjs/editscript.js"></script>
 
         <script type="text/javascript">
@@ -427,7 +427,7 @@
 
             $("#first-choice").change(function () {
 
-                var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
+                var url = `${window.location.protocol}//${window.location.host}/awsdll`
 
                 var $dropdown = $(this);
 

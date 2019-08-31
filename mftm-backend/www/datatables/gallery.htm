@@ -24,7 +24,7 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
-    <script type="text/javascript" src="../auth.js"></script>
+    <script type="text/javascript" src="datatablesjs/auth.js"></script>
 
 
     <link href="css/jquery.bsPhotoGallery-min.css" rel="stylesheet">
@@ -104,19 +104,19 @@
 
                         if (author.filetype == 'jpeg') {
                             $(".first").append("<li class='col-xl-3 col-lg-2 col-md-4 col-sm-4 bspHasModal' 'data-bsp-li-index='" + index + "'" + ">" +
-                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/dimg/" + author.data_hash + ".jpg&apos;);'></div>" +
+                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/blockchainmedia/dimg/" + author.data_hash + ".jpg&apos;);'></div>" +
                                 "<p><span><a href='/datatables/recordview.html?id=" + author.id + "&db=file_address_messages'>" + author.data_hash + "." + author.filetype + "</a></span>" +
                                 "</p></li>")
                         }
                         else if (author.filetype == 'png') {
                             $(".first").append("<li class='col-xl-3 col-lg-2 col-md-4 col-sm-4 bspHasModal' 'data-bsp-li-index='" + index + "'" + ">" +
-                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/png/" + author.data_hash + ".png&apos;);'></div>" +
+                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/blockchainmedia/png/" + author.data_hash + ".png&apos;);'></div>" +
                                 "<p><span><a href='/datatables/recordview.html?id=" + author.id + "&db=file_address_messages'>" + author.data_hash + "." + author.filetype + "</a></span>" +
                                 "</p></li>")
                         }
                         else {
                             $(".first").append("<li class='col-xl-3 col-lg-2 col-md-4 col-sm-4 bspHasModal' 'data-bsp-li-index='" + index + "'" + ">" +
-                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/gif/" + author.data_hash + ".gif&apos;);'></div>" +
+                                "<div class='bspImgWrapper' style='background:url(&apos;/datatables/blockchainmedia/gif/" + author.data_hash + ".gif&apos;);'></div>" +
                                 "<p><span><a href='/datatables/recordview.html?id=" + author.id + "&db=file_address_messages'>" + author.data_hash + "." + author.filetype + "</a></span>" +
                                 "</p></li>")
                         }

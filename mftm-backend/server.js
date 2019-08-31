@@ -8,18 +8,17 @@ const socketio = require('socket.io')
 const express = require('express')
 const cors = require('cors')
 const bodyParser = require('body-parser')
-//const basicAuth = require('express-basic-auth')
-const utils = require('./src/utils')
+const utils = require('./src/vue-utils')
 const _ = require('underscore')
 // Load the SDK
 const AWS = require('aws-sdk')
 const Stream = require('stream')
 const Qs = require("qs");
 
+const routes = require('./routes/routes')
+
 // LOAD config.js
 const config = JSON.parse(fs.readFileSync('config.json', 'utf8'))
-
-let cookieParser = require('cookie-parser');
 
 // MYSQL server connection -----------------------------------------------------
 
@@ -50,87 +49,15 @@ app.use(cors())
 //app.use(basicAuth(config.basicAuth))
 
 
-app.use(cookieParser());
+//app.use(cookieParser());
 
 app.use(express.static('www/'))
 
 // static server for the www/ folder
 app.use(express.static('www/spa/'))
 
-// the bitcoind rest API doesn't support CORs from localhost:8989, so we
-// essentially proxy a request to that API exposed at /api/block
-// e.g. http://localhost:8989/api/block?index=0 gives the genesis block
-app.get('/api/block', (req, res) => {
-	console.log(`[http]  GET ${req.url}`)
-	const index = parseInt(req.query.index)
-	// given the block index, use the bitcoind JSON RPC api to get the
-	// corresponding block hash
-	rpcClient.getBlockHash(index, (err, hash) => {
-		if (err) {
-			res.status(200).send({ error: err.message, code: err.code })
-		}
-		else {
-			// make the "proxied" request to the bitcoind REST API using the block hash
-			const url = `http://localhost:${config.bitcoinRPCClient.port}/rest/block/${hash}.json`
-			http.get(url, apiRes => {
-
-				res.set({ 'content-type': 'application/json; charset=UTF-8' })
-				// couldn't get streaming to work (didn't try too hard)
-				// so instead we will store the buffer in mem, yuck!
-				let dat = Buffer.from('')
-
-				apiRes.on('data', data => {
-					dat += data
-				})
-
-				// once we get the result from the bitcoind REST API, forward
-				// it along as the result to the original /api/block request
-				apiRes.on("end", () => {
-					res.end(dat)
-				})
-			})
-		}
-	})
-})
-
-// get an array of message objects for a block using it's block height index
-// e.g. http://localhost:8989/api/block/messages?index=0
-// could probably use some error handling in here, but ヽ(´ー｀)┌
-app.get('/api/block/messages', (req, res) => {
-	console.log(`[http]  GET ${req.url}`)
-	const index = parseInt(req.query.index)
-	dbPool.getConnection((err, connection) => {
-		utils.getBlockMessages(index, connection, (err, messages) => {
-			console.log('err')
-			console.log(err)
-			console.log('message')
-			console.log(messages)
-			res.json(messages)
-			connection.release()
-		})
-	})
-})
-
-app.get('/api/filter/blocklist', (req, res) => {
-	console.log(`[http]  GET ${req.url}`)
-	dbPool.getConnection((err, connection) => {
-		console.log('OUT HERE')
-		console.log(req.query)
-		utils.getBlocklist(req.query, connection, (err, list) => {
-			res.send(list)
-		})
-	})
-})
-
-
-// let cookiedata = { 
-// 	Tag : "", 
-// 	Offset : "0",
-// 	Search : ""
-// } 
-
 // d.f - copy of /api/review - old route handler 
-// the search api used by the www/review CMS
+// the search api used by both datatables search and vue client
 app.get('/api/datatables/search.htm', (req, res) => {
 	let params = req.query
 	//console.log(`params.offset: ${params.offset}`)
@@ -240,83 +167,9 @@ app.post('/api/datatables/search.htm', (req, res) => {
 	})
 })
 
+app.use(routes)
 
-
-// d.f. comment 
-// express path for the database json 
-// :dbname is a numerical querystring param representing 1-4 db tables 
-app.get('/api/db/:dbname', (req, res) => {
-
-	const dbname = req.params.dbname;
-	//var params = { id: id, table: dbtable }
-	//console.log(`[http]  GET ${req.url}`)
-	dbPool.getConnection((err, connection) => {
-
-		var query2 = utils.buildSelectQueryDB(dbname, connection)
-		//console.log(`[mysql] ${query2}`)
-		connection.query(query2, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				res.send(results)
-			}
-		})
-	});
-})
-
-// d.f. comment
-// get recordset from database table
-// using id & db querystring param vaules 
-app.get('/api/recordset', (req, res) => {
-
-	console.log(`[http]  GET ${req.url}`)
-	const id = parseInt(req.query.id)
-
-	const dbtable = req.query.db
-
-	// const id = "1"
-	// const dbtable = "coinbase_messages_unique"
-	var params = { id: id, table: dbtable }
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getDbTable(params, connection)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				res.send(results)
-			}
-		})
-	})
-})
-
-// d.f. - get data field as utf field from tables
-app.get('/api/getdata', (req, res) => {
-
-	const id = parseInt(req.query.id)
-	const db = req.query.db
-	var params = { id: id, table: db }
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getRowData(params, connection)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				console.log(results)
-				res.send(results)
-			}
-		})
-	})
-})
-
+// aws call to get list of all amazon voices
 app.get('/api/awsdll', function (req, res) {
 	var params3 = {
 		IncludeAdditionalLanguageCodes: true
@@ -332,29 +185,11 @@ app.get('/api/awsdll', function (req, res) {
 
 })
 
-// df - get ddbc Tags
-app.get('/getdlltags', function (req, res) {
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getTagDll(connection)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				//console.log(results)
-				res.send(results)
-			}
-		})
-	})
-})
-
 // d.f. - Polly call returns mp3 data
-app.use('/api/play', bodyParser.json())
-app.post('/api/play', (req, res) => {
-
-	console.log(req.body.data)
+// play route - polly htm
+// api/play route - client vue
+app.use(['/play','/api/play'], bodyParser.json())
+app.post(['/play','/api/play'], (req, res) => {
 
 	let stripval = req.body.data.split('').filter(function (x) {
 		var n = x.charCodeAt(0);
@@ -362,21 +197,12 @@ app.post('/api/play', (req, res) => {
 		return 31 < n;
 	}).join('');
 
-
 	let params = {
 		'Text': stripval,
 		'OutputFormat': 'mp3',
 		'VoiceId': req.body.voicedId,
 		'TextType': 'ssml'
 	}
-
-	// console.log("------------------------ safe tag ------------------------")
-
-	// console.log(req.body.data)
-
-	// console.log("------------------------ params ------------------------")
-
-	// console.log(params)
 
 	Polly.synthesizeSpeech(params, (err, data) => {
 		if (err) {
@@ -402,176 +228,20 @@ app.post('/api/play', (req, res) => {
 	})
 });
 
-// df - list tag categories for show ddbc view
-app.get('/listtags/:taggroupid', function (req, res) {
+// list channels in client vue
+app.get('/api/listchannels', function(req, res ){
+		let pageNumber = req.query.offset
+		let pageSize = 25;
+		var endRow = 0;
+		let startRow = ((pageNumber - 1) * pageSize) + 1
 
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getTagSsml(connection, req.params.taggroupid)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				//console.log(results)
-				res.send(results)
-			}
-		})
-	})
-})
-
-app.get('/api/listtags/:taggroupid', function (req, res) {
-
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getTagSsml(connection, req.params.taggroupid)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				//console.log(results)
-				res.send(results)
-			}
-		})
-	})
-})
-
-app.get('/api/listchannels/:taggroupid', function(req, res ){
-
-	var retprom = utils.getAsyncChan([req.params.taggroupid], dbPool)
+	var retprom = utils.getAsyncChan([req.query.taggroupid], startRow, dbPool)
 		retprom.then((results) => {
 			res.send(results)
 		})
 })
 
-
-app.get('/writejsontags/:taggroupid', function (req, res) {
-
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getTagSsml(connection, req.params.taggroupid)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				var holder = ""
-				switch (req.params.taggroupid) {
-					case "1":
-						holder = "love";
-						break;
-					case "2":
-						holder = "adverts"
-						break;
-					case "3":
-						holder = "tales"
-						break;
-					case "4":
-						holder = "hello-world"
-						break;
-					case "5":
-						holder = "memorials"
-						break;
-					case "6":
-						holder = "poetry"
-						break;
-					case "7":
-						holder = "shout-out"
-					default:
-						holder = "faith"
-				}
-
-				results.forEach(obj => {
-					obj.SSML = obj.SSML.split('').filter(function (x) {
-						var n = x.charCodeAt(0);
-
-						return 31 < n;
-					}).join('');
-				});
-
-				var jsonContent = JSON.stringify(results, null, "\n");
-
-				fs.writeFile("www/channels/" + holder + "/data.json", jsonContent, 'utf8', function (err) {
-					if (err) {
-						console.log("An error occured while writing JSON Object to File.");
-						return console.log(err);
-					}
-					console.log("JSON file has been saved.");
-				});
-
-
-				res.send(results)
-				//console.log(results)
-				//res.send(results)
-
-			}
-		})
-	})
-})
-
-// play back ssm tag db
-app.use('/playtag', bodyParser.json())
-app.post('/playtag', (req, res) => {
-
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getDbSsml(connection, req.body.mid)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-
-				//console.log(results)
-
-				let stripval = results[0].SSML.split('').filter(function (x) {
-					var n = x.charCodeAt(0);
-
-					return 31 < n;
-				}).join('');
-
-
-				let params = {
-					'Text': stripval,
-					'OutputFormat': 'mp3',
-					'VoiceId': results[0].VoiceId,
-					'TextType': 'ssml'
-				}
-
-				Polly.synthesizeSpeech(params, (err, data) => {
-					if (err) {
-						console.log(err.code)
-					} else if (data) {
-
-						const bufferStream = new Stream.PassThrough();
-						bufferStream.end(new Buffer(data.AudioStream));
-
-						// Make sure to set your content type
-						res.set({
-							'Content-Type': 'audio/mpeg',
-						});
-
-						// If the stream fails at all, make sure you end the stream. 
-						bufferStream.on('error', bufferError => {
-							res.status(400).end();
-						});
-
-						// Pipe it to something else  (i.e. stdout)
-						bufferStream.pipe(res);
-					}
-				})
-
-			}
-		})
-	})
-
-});
-
+// save tts message - vue client
 app.use('/api/savetags', bodyParser.json())
 app.post('/api/savetags', (req, res) => {
 
@@ -658,7 +328,7 @@ app.post('/api/savetags', (req, res) => {
 	}
 
 	console.log("MessageId : " + params.Mid)
-	const url = `/spa?${Qs.stringify(params)}`;
+	//const url = `/spa?${Qs.stringify(params)}`;
 
 	if (params.Mid == null) {
 		var retprom = utils.someFunc(`CALL insert_with_ano(?,?,?,?,?,?)`, [params.Id, params.Db, stripval, params.VoiceId, currentchannel, params.Annotation], params.Tags, dbPool)
@@ -673,166 +343,7 @@ app.post('/api/savetags', (req, res) => {
 			res.send()
 		})
 	}
-
-	// let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
-	// 		"left join TTS_TAG " +
-	// 		"on TTS_TAG.TTSID = TTS.TTSID " +
-	// 		"left join TagGroup " +
-	// 		"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
-	// 		"where TagGroup.TagGroupID = " + currentchannel +
-	// 		" order by TTS_TAG.SORTID"
-	// 	";"
-
-	// let rows = utils.asyQuery(query, null, dbPool)
-	// var jsonContent = JSON.stringify(rows, null, "\n");
-	// var retrows = utils.callWrite(jsonContent, params.Tags)
-	//console.log(retrows)
-
-
-	// if (params.Mid == null) {
-	// 	dbPool.getConnection((err, connection) => {
-	// 		connection.query(`CALL insert_with_ano(?,?,?,?,?,?)`, [params.Id, params.Db, stripval, params.VoiceId, currentchannel, params.Annotation], (error, dbres) => {
-	// 			if (error) {
-	// 				throw error
-	// 				res.sendStaus(504)
-	// 				connection.release()
-	// 			} else {
-	// 				connection.release()
-	// 			}
-	// 		})
-	// 	});
-	// }
-	// else {
-	// 	dbPool.getConnection((err, connection) => {
-	// 		connection.query(`CALL edit_ch_without_sort(?,?,?,?,?,?,?,?)`, [params.Mid, oldchannel, stripval, params.VoiceId, currentchannel, params.Id, params.Db, params.Annotation], (error, dbres) => {
-	// 			if (error) {
-	// 				throw error
-	// 				res.sendStaus(504)
-	// 				connection.release()
-	// 			} else {
-	// 				connection.release()
-	// 			}
-	// 		})
-	// 	});
-	// }
-
-	// dbPool.getConnection((err, connection) => {
-
-	// 	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
-	// 		"left join TTS_TAG " +
-	// 		"on TTS_TAG.TTSID = TTS.TTSID " +
-	// 		"left join TagGroup " +
-	// 		"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
-	// 		"where TagGroup.TagGroupID = " + currentchannel +
-	// 		" order by TTS_TAG.SORTID"
-	// 	";"
-
-	// 	connection.query(query, (error, results) => {
-	// 		if (error) {
-	// 			throw error
-	// 			res.sendStaus(504)
-	// 			connection.release()
-	// 		} else {
-	// 			connection.release()
-	// 			var jsonContent = JSON.stringify(results, null, "\n");
-
-	// 			console.log(jsonContent)
-
-	// 			fs.writeFile("www/channels/" + params.Tags + "/data.json", jsonContent, 'utf8', function (err) {
-	// 				if (err) {
-	// 					console.log("An error occured while writing JSON Object to File.");
-	// 					return console.log(err);
-	// 				}
-	// 				console.log("JSON file has been saved.");
-	// 			});
-	// 			res.send(results)
-	// 		}
-	// 	})
-	// })
-
 });
-
-
-app.use('/edittags', bodyParser.json())
-app.post('/edittags', (req, res) => {
-
-	let stripval = req.body.ssml.split('').filter(function (x) {
-		var n = x.charCodeAt(0);
-
-		return 31 < n;
-	}).join('');
-
-	let params = {
-		Mid: req.body.mid,
-		Chid: req.body.chid,
-		Ssml: stripval,
-		VoiceId: req.body.voiceid,
-		SortId: req.body.sortid,
-		TagId: req.body.tagid
-	}
-
-	var query = utils.editTts(params)
-	utils.asyQuery(query, [params.Mid, params.Chid, stripval, params.VoiceId, params.SortId, params.TagId], dbPool)
-	var servResp = {};
-	servResp.success = true;
-	servResp.redirect = true;
-	servResp.redirectURL = "/datatables/showddbc.htm?channel=" + params.Chid;
-	res.send(servResp);
-
-});
-
-// d.f. - get data field as utf field from tables
-app.get('/api/geteditdata', (req, res) => {
-
-	const mid = parseInt(req.query.mid)
-	const chid = parseInt(req.query.chid)
-	var params = { mid: mid, chid: chid }
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getEditData(params, connection)
-		connection.query(query, [params.chid, params.mid], (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				res.send(results)
-			}
-		})
-	})
-})
-
-
-app.get('/delpolly/:tmid', function (req, res) {
-
-	var query = utils.delpolly()
-	let results = utils.asyQuery(query, [parseInt(req.params.tmid)], dbPool)
-
-	results.then((rows) => {
-		let ch = rows[0][0]['@tagid := TTS_TAG.TAGID'];
-		var servResp = {};
-		servResp.success = true;
-		servResp.redirect = true;
-		servResp.redirectURL = "/datatables/showddbc.htm?channel=" + ch
-		res.send(servResp);
-	})
-})
-
-app.get('/api/getimages', (req, res) => {
-	dbPool.getConnection((err, connection) => {
-		var query = utils.getImages(connection)
-		connection.query(query, (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				res.send(results)
-			}
-		})
-	})
-})
 
 // start the server
 httpsServer.listen(config.port, () => {
