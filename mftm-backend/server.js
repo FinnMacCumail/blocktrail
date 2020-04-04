@@ -15,6 +15,17 @@ const AWS = require('aws-sdk')
 const Stream = require('stream')
 const Qs = require("qs");
 
+// database sequalize
+const db = require("./models");
+const Role = db.role;
+
+db.sequelize.sync()
+// force: true will drop the table if it already exists
+// db.sequelize.sync({force: true}).then(() => {
+//   console.log('Drop and Resync Database with { force: true }');
+//   initial();
+// });
+
 const routes = require('./routes/routes')
 
 // LOAD config.js
@@ -168,6 +179,9 @@ app.post('/api/datatables/search.htm', (req, res) => {
 })
 
 app.use(routes)
+// routes
+require('./routes/auth.routes')(app);
+require('./routes/user.routes')(app);
 
 // aws call to get list of all amazon voices
 app.get('/api/awsdll', function (req, res) {
@@ -349,4 +363,21 @@ app.post('/api/savetags', (req, res) => {
 httpsServer.listen(config.port, () => {
 	console.log(`[https]  server listening at https://localhost:${config.port}`)
 })
+
+function initial() {
+	Role.create({
+	  id: 1,
+	  name: "user"
+	});
+   
+	Role.create({
+	  id: 2,
+	  name: "moderator"
+	});
+   
+	Role.create({
+	  id: 3,
+	  name: "admin"
+	});
+  }
 
