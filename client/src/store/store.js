@@ -43,8 +43,7 @@ export const store = new Vuex.Store({
       state.progressCount = parseInt(state.filter.offset) + json.length;
       state.results = [...state.results, ...json];
     },
-    setChanResults(state, json) {
-      //state.searchSpa = false
+    setChanResults(state, json) {      
       json.forEach(obj => {
         obj.expanded = false
        obj.displayData = sanitize(obj.SSML, {
@@ -104,7 +103,7 @@ export const store = new Vuex.Store({
       let url = ``
       if(context.state.searchSpa === "") {
         url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(context.state.filter)}`;
-        return new Promise((resolve, reject) => {     
+        return new Promise((resolve) => {     
           // fetch(url, { method: 'get', headers: getAuthHeaders() })
           fetch(url, {
             method: "get",
@@ -120,7 +119,7 @@ export const store = new Vuex.Store({
             });
           resolve()
         }).catch(reject => {
-          //console.log(err)
+        // need to check redundancy of reject()
           reject()
         })   
       }
@@ -130,7 +129,7 @@ export const store = new Vuex.Store({
         //var arrpos = context.state.chanDisplayValues.indexOf(payload)
         var taggroupid = arrpos + 1
         url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + taggroupid + `&offset=` + context.state.filter.offset
-        return new Promise((resolve, reject) => {     
+        return new Promise((resolve) => {     
           // fetch(url, { method: 'get', headers: getAuthHeaders() })
           fetch(url, {
             method: "get",
@@ -146,8 +145,8 @@ export const store = new Vuex.Store({
             });
           resolve()
         }).catch(reject => {
-          //console.log(err)
           reject()
+          // need to check redundancy of reject()
         })   
       }         
     },
@@ -169,15 +168,14 @@ export const store = new Vuex.Store({
     },
     SAVE: async  ({state, dispatch},  payload) => {
       const tagurl = `${window.location.protocol}//${window.location.host}/api/savetags`
-      //state.results = []
       await axios.post(tagurl, payload)
-      //await dispatch('callurl')
+      //call to savetags is made but no mutation of state?
+      // need to investigate how saved state is reflected in UI?
     },
     GETVOICES: async (context) => {
       var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
       var data = await axios.get(url)
       context.commit('GETVOICES', data.data.Voices)
-      //console.log(data.data.Voices)
     }
   }
 
