@@ -2,6 +2,12 @@ import Vuex from 'vuex'
 import Vue from 'vue'
 import axios from 'axios'
 
+import AuthService from '../services/auth.service';
+const user = JSON.parse(localStorage.getItem('user'));
+const initialState = user
+  ? { status: { loggedIn: true }, user }
+  : { status: { loggedIn: false }, user: null };
+
 Vue.use(Vuex)
 
 const Qs = require("qs");
@@ -22,7 +28,8 @@ export const store = new Vuex.Store({
     aws: [],
     chanSelectValues:  ["1", "2", "3", "4", "5", "6", "7", "8"],      
     chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
-    searchSpa: ""
+    searchSpa: "",
+    initialState: initialState 
   },
   getters: {
     getaws: state => {
@@ -95,7 +102,25 @@ export const store = new Vuex.Store({
         source.connect(audiocontext.destination);
         source.start(audiocontext.currentTime);
       });
-    }    
+    },
+    loginSuccess(state, user) {
+      state.initialState.status.loggedIn = true;
+      state.initialState.user = user;
+    },
+    loginFailure(state) {
+      state.initialState.status.loggedIn = false;
+      state.initialState.user = null;
+    },
+    logout(state) {
+      state.initialState.status.loggedIn = false;
+      state.initialState.user = null;
+    },
+    registerSuccess(state) {
+      state.initialState.status.loggedIn = false;
+    },
+    registerFailure(state) {
+      state.initialState.status.loggedIn = false;
+    } 
   },
   
   actions: {
@@ -176,9 +201,36 @@ export const store = new Vuex.Store({
       var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
       var data = await axios.get(url)
       context.commit('GETVOICES', data.data.Voices)
+    },
+    login({ commit }, user) {
+      return AuthService.login(user).then(
+        user => {
+          commit('loginSuccess', user);
+          return Promise.resolve(user);
+        },
+        error => {
+          commit('loginFailure');
+          return Promise.reject(error);
+        }
+      );
+    },
+    logout({ commit }) {
+      AuthService.logout();
+      commit('logout');
+    },
+    register({ commit }, user) {
+      return AuthService.register(user).then(
+        response => {
+          commit('registerSuccess');
+          return Promise.resolve(response.data);
+        },
+        error => {
+          commit('registerFailure');
+          return Promise.reject(error);
+        }
+      );
     }
   }
-
   })
 
 function encodeHexString(string) {
