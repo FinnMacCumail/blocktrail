@@ -1,7 +1,8 @@
 <template>
   <div>
-    <nav class="navbar navbar-expand navbar-dark bg-dark">
-      <a href class="navbar-brand" @click.prevent>bezKoder</a>
+    <nav class="navbar navbar-expand navbar-light bg-light">
+      <a href class="navbar-brand" @click.prevent><img class="img-fluid ddbclg"
+                            src="../assets/admin-logo.png" alt="Avatar"></a>
       <div class="navbar-nav mr-auto">
         <li class="nav-item">
           <router-link to="/home" class="nav-link">
@@ -19,13 +20,13 @@
         </li>
       </div>
 
-      <div v-if="!currentUser" class="navbar-nav ml-auto">
-        <li class="nav-item">
+      <div class="navbar-nav ml-auto">
+        <li v-if="showAdminBoard" class="nav-item">
           <router-link to="/register" class="nav-link">
             <font-awesome-icon icon="user-plus" />Sign Up
           </router-link>
         </li>
-        <li class="nav-item">
+        <li v-if="!currentUser" class="nav-item">
           <router-link to="/login" class="nav-link">
             <font-awesome-icon icon="sign-in-alt" />Login
           </router-link>
@@ -79,3 +80,14 @@ export default {
   }
 };
 </script>
+<style lang="scss">
+.bg-light {
+background-color:#fff !important;
+}
+.navbar-light .navbar-nav .nav-link {
+  color: #055905;
+}
+.navbar-nav svg {
+  margin-right:.2rem;
+}
+</style>

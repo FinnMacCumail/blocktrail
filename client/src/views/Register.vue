@@ -1,5 +1,6 @@
 <template>
   <div class="col-md-12">
+  <Navigation></Navigation>
     <div class="card card-container">
       <img
         id="profile-img"
@@ -67,6 +68,7 @@
 
 <script>
 import User from '../models/user';
+import Navigation from '@/views/Navigation';
 
 export default {
   name: 'Register',
@@ -78,23 +80,23 @@ export default {
       message: ''
     };
   },
-  computed: {
-    loggedIn() {
-      return this.$store.state.initialState.status.loggedIn;
-    }
-  },
-  mounted() {
-    if (this.loggedIn) {
-      this.$router.push('/profile');
-    }
-  },
+  // computed: {
+  //   loggedIn() {
+  //     return this.$store.state.initialState.status.loggedIn;
+  //   }
+  // },
+  // mounted() {
+  //   if (this.loggedIn) {
+  //     this.$router.push('/profile');
+  //   }
+  // },
   methods: {
     handleRegister() {
       this.message = '';
       this.submitted = true;
       this.$validator.validate().then(isValid => {
         if (isValid) {
-          this.$store.dispatch('auth/register', this.user).then(
+          this.$store.dispatch('/register', this.user).then(
             data => {
               this.message = data.message;
               this.successful = true;
@@ -110,6 +112,9 @@ export default {
         }
       });
     }
+  },
+  components: { 
+  'Navigation': Navigation 
   }
 };
 </script>
