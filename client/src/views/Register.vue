@@ -1,6 +1,6 @@
 <template>
   <div class="col-md-12">
-  <Navigation></Navigation>
+    <Navigation></Navigation>
     <div class="card card-container">
       <img
         id="profile-img"
@@ -21,7 +21,9 @@
             <div
               v-if="submitted && errors.has('username')"
               class="alert-danger"
-            >{{errors.first('username')}}</div>
+            >
+              {{ errors.first("username") }}
+            </div>
           </div>
           <div class="form-group">
             <label for="email">Email</label>
@@ -32,10 +34,9 @@
               class="form-control"
               name="email"
             />
-            <div
-              v-if="submitted && errors.has('email')"
-              class="alert-danger"
-            >{{errors.first('email')}}</div>
+            <div v-if="submitted && errors.has('email')" class="alert-danger">
+              {{ errors.first("email") }}
+            </div>
           </div>
           <div class="form-group">
             <label for="password">Password</label>
@@ -49,7 +50,22 @@
             <div
               v-if="submitted && errors.has('password')"
               class="alert-danger"
-            >{{errors.first('password')}}</div>
+            >
+              {{ errors.first("password") }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="roles">Roles</label>
+            <!-- <select v-for="color in colors" v-model="user.roles">
+              <option v-for="option in color.options" :value="option">
+              {{ option }}
+              </option>
+            </select> -->
+            <select v-model="user.roles" multiple class="selectpicker form-control">
+              <option>user</option>
+              <option>moderator</option>
+              <option>admin</option>
+            </select>
           </div>
           <div class="form-group">
             <button class="btn btn-primary btn-block">Sign Up</button>
@@ -61,23 +77,31 @@
         v-if="message"
         class="alert"
         :class="successful ? 'alert-success' : 'alert-danger'"
-      >{{message}}</div>
+      >
+        {{ message }}
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import User from '../models/user';
-import Navigation from '@/views/Navigation';
+import User from "../models/user";
+import Navigation from "@/views/Navigation";
 
 export default {
-  name: 'Register',
+  name: "Register",
   data() {
     return {
-      user: new User('', '', ''),
+      user: new User("", "", "", ["user"]),
       submitted: false,
       successful: false,
-      message: ''
+      message: "",
+      colors: [
+        {
+          options: ["user", "mod", "admin"],
+          selectedOption: "user"
+        }
+      ]
     };
   },
   // computed: {
@@ -92,11 +116,11 @@ export default {
   // },
   methods: {
     handleRegister() {
-      this.message = '';
+      this.message = "";
       this.submitted = true;
       this.$validator.validate().then(isValid => {
         if (isValid) {
-          this.$store.dispatch('/register', this.user).then(
+          this.$store.dispatch("register", this.user).then(
             data => {
               this.message = data.message;
               this.successful = true;
@@ -113,8 +137,8 @@ export default {
       });
     }
   },
-  components: { 
-  'Navigation': Navigation 
+  components: {
+    Navigation: Navigation
   }
 };
 </script>
