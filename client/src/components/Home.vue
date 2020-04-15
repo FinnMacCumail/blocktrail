@@ -10,26 +10,11 @@
 import Details from "@/components/Details.vue";
 import Results from "@/components/Results.vue";
 
-//serach filter
-const filter = {      
-  search: "",
-  tags: "",
-  offset: 0
-};
-
 export default {
   name: "home",
   components: {
     Details,
     Results
-  },
-  data() {
-    return {
-      filter,
-      results: [],      
-      progressCount: 0,      
-      bottomloading: false
-    };
   },
   methods: {    
     scroll() {
@@ -69,7 +54,6 @@ export default {
 
 <style>
 body {
-  /* background: #fff url("/img/header-back.png") repeat; */
   background: #5cb85c;
   border-top-color: rgb(51, 51, 51);
   
@@ -88,5 +72,4 @@ body {
   padding-right: 12px;
   padding-top: 10px;
 }
-
 </style>
