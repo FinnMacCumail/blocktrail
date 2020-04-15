@@ -18,7 +18,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt);
-let Bootstrap = require("bootstrap")
 
 import axios from 'axios'
 
@@ -28,7 +27,6 @@ Vue.prototype.$axios = axios
 
 Vue.config.productionTip = false
 
-// var Vue = require('vue');
 var VueScrollTo = require('vue-scrollto');
 Vue.use(VueScrollTo)
 Vue.use(VeeValidate);

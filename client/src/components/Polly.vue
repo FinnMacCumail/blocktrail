@@ -59,7 +59,6 @@
 import SelectChannel from './selectChannel'
 
 import 'vue-slider-component/theme/default.css'
-import $ from 'jquery'
 
 export default {
   name: "Polly",

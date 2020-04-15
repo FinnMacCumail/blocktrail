@@ -58,7 +58,6 @@
 
 <script>
 import Polly from "./Polly.vue";
-import $ from 'jquery'
 
 export default {
   
