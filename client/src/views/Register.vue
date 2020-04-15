@@ -56,12 +56,12 @@
           </div>
           <div class="form-group">
             <label for="roles">Roles</label>
-            <!-- <select v-for="color in colors" v-model="user.roles">
-              <option v-for="option in color.options" :value="option">
-              {{ option }}
-              </option>
-            </select> -->
-            <select v-model="user.roles" multiple class="selectpicker form-control">
+            <select
+              v-model="user.roles"
+              class="selectpicker"
+              multiple
+              data-max-options="3"
+            >
               <option>user</option>
               <option>moderator</option>
               <option>admin</option>
@@ -85,8 +85,11 @@
 </template>
 
 <script>
+
 import User from "../models/user";
 import Navigation from "@/views/Navigation";
+
+require('bootstrap-select/js/bootstrap-select.js');
 
 export default {
   name: "Register",
@@ -101,19 +104,18 @@ export default {
           options: ["user", "mod", "admin"],
           selectedOption: "user"
         }
-      ]
+      ],
+      currentuser: this.$store.state.initialState.user
     };
   },
-  // computed: {
-  //   loggedIn() {
-  //     return this.$store.state.initialState.status.loggedIn;
-  //   }
-  // },
-  // mounted() {
-  //   if (this.loggedIn) {
-  //     this.$router.push('/profile');
-  //   }
-  // },
+  mounted() {
+    if (this.currentuser === null) {
+      this.$router.push('/profile');
+    }
+    else if(!this.currentuser.roles.includes("ROLE_ADMIN")) {
+      this.$router.push('/profile');      
+      }      
+  },
   methods: {
     handleRegister() {
       this.message = "";
