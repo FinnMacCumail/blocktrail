@@ -27,7 +27,8 @@ export const store = new Vuex.Store({
     progressCount: 0,
     aws: [],
     chanSelectValues:  ["1", "2", "3", "4", "5", "6", "7", "8"],      
-    chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
+    //chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
+    chanDisplayValues: [],
     searchSpa: "",
     initialState: initialState 
   },
@@ -66,6 +67,9 @@ export const store = new Vuex.Store({
     },
     GETVOICES: (state, payload) => {
       state.aws = payload     
+    },
+    Getchannels: (state, payload) => {
+      state.chanDisplayValues = payload
     },
     updatesearch(state, searchval) {
       state.filter.searchstr = searchval
@@ -201,6 +205,14 @@ export const store = new Vuex.Store({
       var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
       var data = await axios.get(url)
       context.commit('GETVOICES', data.data.Voices)
+    },
+    Getchannels: async (context) => {
+      var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
+      var data = await axios.get(url)
+      let result = data.data.map(a => a.TagName.replace('-',' ').replace(/\b\w/g, function(c) {
+        return c.toUpperCase();
+      }));
+      context.commit('Getchannels', result)
     },
     login({ commit }, user) {
       return AuthService.login(user).then(

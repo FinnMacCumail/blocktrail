@@ -41,6 +41,11 @@ export default {
     } catch (err) {
       this.error = err
     }
+    try {    
+    this.$store.dispatch('Getchannels')    
+    } catch (err) {
+      this.error = err
+    }
   },
   mounted() {    
     this.scroll();        
