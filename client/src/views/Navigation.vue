@@ -53,7 +53,7 @@ export default {
   name: 'Navigation',
   computed: {
     currentUser() {
-      return this.$store.state.initialState.user;
+      return this.$store.state.auth.user;
     },
     showAdminBoard() {
       if (this.currentUser && this.currentUser.roles) {
@@ -72,7 +72,7 @@ export default {
   },
   methods: {
     logOut() {
-      this.$store.dispatch('logout');
+      this.$store.dispatch('auth/logout');
       this.$router.push('/login');
     }
   }

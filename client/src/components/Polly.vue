@@ -163,7 +163,7 @@ export default {
   methods: {    
      getawsvoices() {
         if(this.Polly.VoiceId) {
-         let search = this.$store.getters.getaws.find(item => item.Name === this.Polly.VoiceId)
+         let search = this.$store.getters['messages/getaws'].find(item => item.Name === this.Polly.VoiceId)
           if(search) {            
             this.LanguageName = search.LanguageName
           }
@@ -175,14 +175,14 @@ export default {
       }
 
       // old way using forEach
-      // this.$store.getters.getaws.forEach(element => {
+      // this.$store.state.auth.getters.getaws.forEach(element => {
       //   if(element.LanguageName === this.LanguageName) {
       //     newArray.push(element.Name)
       //   }
       // });
 
       // new way using Es6 arrow functions!
-      var finished = this.$store.getters.getaws.filter(item => {
+      var finished = this.$store.getters['messages/getaws'].filter(item => {
         return item.LanguageName === this.LanguageName
       }).map(awsvoice => awsvoice.Name)
 
@@ -193,7 +193,7 @@ export default {
       var key = event.target.value;
       this.secondarySelectValues = [];
 
-      this.secondarySelectValues = this.$store.getters.getaws.filter(item => {
+      this.secondarySelectValues = this.$store.getters['messages/getaws'].filter(item => {
         return item.LanguageName === key
       }).map(awsvoice => awsvoice.Name)
 
@@ -497,7 +497,7 @@ export default {
 
     sendSsml() {
      //this.$emit('playmessage',this.Polly)
-     this.$store.dispatch('PLAY', this.Polly)
+     this.$store.dispatch('messages/PLAY', this.Polly)
     },
     save() {
       this.geteditcontent()

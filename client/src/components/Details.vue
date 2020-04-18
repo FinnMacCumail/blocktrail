@@ -88,27 +88,27 @@
         props: ["filter"],
         methods: {
             search() {
-                this.$store.commit('clearsearch')
+                this.$store.commit('messages/clearsearch')
 
-                this.$store.dispatch('callurl')
+                this.$store.dispatch('messages/callurl')
             }
         },
         computed: {
             searchval: {
                 get() {
-                    return this.$store.state.filter.searchstr
+                    return this.$store.state.messages.filter.searchstr
                     // return ""
                 },
                 set(value) {
-                    this.$store.commit('updatesearch', value)
+                    this.$store.commit('messages/updatesearch', value)
                 }
             },
             searchtags: {
                 get() {
-                    return this.$store.state.filter.tags
+                    return this.$store.state.messages.filter.tags
                 },
                 set(value) {
-                    this.$store.commit('updatetags', value)
+                    this.$store.commit('messages/updatetags', value)
                 }
             }
         },

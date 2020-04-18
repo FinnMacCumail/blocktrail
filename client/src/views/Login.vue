@@ -67,7 +67,7 @@ export default {
   },
   computed: {
     loggedIn() {
-      return this.$store.state.initialState.status.loggedIn;
+      return this.$store.state.auth.status.loggedIn;
     }
   },
   created() {
@@ -85,7 +85,7 @@ export default {
         }
 
         if (this.user.username && this.user.password) {
-          this.$store.dispatch('login', this.user).then(
+          this.$store.dispatch('auth/login', this.user).then(
             () => {
               this.$router.push('/profile');
             },

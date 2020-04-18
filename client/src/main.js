@@ -2,7 +2,8 @@ import Vue from 'vue'
 import App from './App.vue'
 import moment from 'moment';
 import sanitizeHTML from 'sanitize-html';
-import { store } from './store/store'
+//import { store } from './store/store'
+import store from './store';
 import { router } from './router';
 //import 'bootstrap';
 //import 'bootstrap/dist/css/bootstrap.min.css';

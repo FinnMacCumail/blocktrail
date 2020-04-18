@@ -22,7 +22,7 @@ export default {
   },
   computed: {
     results() {
-      return this.$store.state.results      
+      return this.$store.state.messages.results      
     } 
   },
   data() {

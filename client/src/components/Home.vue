@@ -24,12 +24,12 @@ export default {
           document.documentElement.offsetHeight;
 
         if (bottomOfWindow) {
-         this.$store.commit('increment')
-         if(this.$store.state.searchSpa) {
-          this.$store.dispatch('callurl')  
+         this.$store.commit('messages/increment')
+         if(this.$store.state.messages.searchSpa) {
+          this.$store.dispatch('messages/callurl')  
          }
          else {
-           this.$store.dispatch('callurl')
+           this.$store.dispatch('messages/callurl')
          }
         }
       };
@@ -37,12 +37,12 @@ export default {
   },
   created() {
     try {    
-    this.$store.dispatch('GETVOICES')    
+    this.$store.dispatch('messages/GETVOICES')    
     } catch (err) {
       this.error = err
     }
     try {    
-    this.$store.dispatch('Getchannels')    
+    this.$store.dispatch('messages/Getchannels')    
     } catch (err) {
       this.error = err
     }
@@ -51,7 +51,7 @@ export default {
     this.scroll();        
   },
   beforeMount() {    
-    this.$store.dispatch('callurl')
+    this.$store.dispatch('messages/callurl')
     
   }
 };

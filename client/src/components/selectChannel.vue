@@ -26,7 +26,7 @@ export default {
   name: "selectChannel",
   data() {
     return {      
-      displayValues: this.$store.state.chanDisplayValues,
+      displayValues: this.$store.state.messages.chanDisplayValues,
       selectValue: "",
     };
   },

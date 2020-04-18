@@ -104,7 +104,7 @@ export default {
   },
   methods: {
     play(result) {
-      this.$store.dispatch('PLAY', result)
+      this.$store.dispatch('messages/PLAY', result)
     },
     sendresult() {
 
@@ -121,7 +121,7 @@ export default {
           Channelchange: this.channelchange
         }
         
-        this.$store.dispatch('SAVE', params)
+       this.$store.dispatch('messages/SAVE', params)
 
         this.$emit("selected", null);
       } else {
@@ -149,8 +149,8 @@ export default {
      this.$emit("selected", this.resultdata.transaction_hash);
     },
     callSwap(chan) {
-      this.$store.commit('clearsearch',chan)
-      this.$store.dispatch('callurl')
+      this.$store.commit('messages/clearsearch',chan)
+      this.$store.dispatch('messages/callurl')
     },
     transactionpanel() {
       if(this.transactionShow) {

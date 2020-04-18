@@ -46,7 +46,7 @@ export default {
   name: "Profile",
   computed: {
     currentUser() {
-      return this.$store.state.initialState.user;
+      return this.$store.state.auth.user;
     }
   },
   mounted() {
