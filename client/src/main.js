@@ -5,8 +5,14 @@ import sanitizeHTML from 'sanitize-html';
 //import { store } from './store/store'
 import store from './store';
 import { router } from './router';
-//import 'bootstrap';
-//import 'bootstrap/dist/css/bootstrap.min.css';
+
+import 'bootstrap';
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+import './assets/styles/main.css'
+
+
+
 import VeeValidate from 'vee-validate';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -15,12 +21,19 @@ import {
   faUser,
   faUserPlus,
   faSignInAlt,
-  faSignOutAlt
+  faSignOutAlt,
+  faVolumeUp,
+  faInfoCircle,
+  faTags,
+  faSearch,
+  faDatabase
 } from '@fortawesome/free-solid-svg-icons';
 
-library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt);
+library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt, faVolumeUp, faInfoCircle, faTags, faSearch, faDatabase);
 
 import axios from 'axios'
+import vSelect from 'vue-select'
+Vue.component('v-select', vSelect)
 
 Vue.prototype.$sanitize = sanitizeHTML
 Vue.prototype.$moment = moment

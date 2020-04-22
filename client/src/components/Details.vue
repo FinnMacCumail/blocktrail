@@ -13,21 +13,21 @@
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="search">
-                                        <i class="fa fa-search" aria-hidden="true"></i>
+                                        <font-awesome-icon icon="search" aria-hidden="true" />
                                     </span>
                                 </div>
                                 <input type="text" v-model="searchval" class="form-control" id="search"
                                     placeholder="Search" aria-label="search" aria-describedby="search"><a tabindex="0"
                                     role="button" data-toggle="popover" data-trigger="focus" title="DDBC Search"
-                                    data-content="Use this search field to find messages via submitted text"><i
-                                        class="fa fa-info-circle  mr" aria-hidden="true"></i></a>
+                                    data-content="Use this search field to find messages via submitted text">                                    
+                                    <font-awesome-icon icon="info-circle" class="mr" aria-hidden="true" /></a>
                             </div>
                         </div>
 
                         <div class="input-group mb-2 d-flex flex-row">
                             <div class="input-group-prepend">
                                 <span class="input-group-text" id="tags">
-                                    <i class="fa fa-tags" aria-hidden="true"></i>
+                                   <font-awesome-icon icon="tags" aria-hidden="true" />
                                 </span>
                             </div>
 
@@ -67,8 +67,9 @@
                             </div>
                             <a tabindex="0" role="button" class="" data-toggle="popover" data-trigger="focus"
                                 title="DDBC Tags Search"
-                                data-content="Use this search field to find messages via DDBC Tags"><i
-                                    class="fa fa-info-circle  mr " aria-hidden="true"></i></a>
+                                data-content="Use this search field to find messages via DDBC Tags">
+                                <font-awesome-icon icon="info-circle" class="mr" aria-hidden="true" />
+                                </a>
 
 
                             <button id="filter-button" type="button" class="btn bg-success text-white ml-auto"

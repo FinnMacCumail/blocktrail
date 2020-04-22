@@ -7,28 +7,35 @@
           <p @click="handleClick">{{ result.displayData }} 
             </p>
             <span v-if="result.MID" >
-          <i
+            <font-awesome-icon icon="volume-up" v-on:click="play(result)" class="fa-lg vol" />
+          <!-- <i
             class="fa fa-volume-up fa-lg vol" 
             aria-hidden="true"
             v-on:click="play(result)" 
-          ></i>
+          ></i> -->
         </span>
         </div>
       </div>
       <div class="result-info d-flex">
         <span v-if="result.tags" class="mr-auto">          
-        <i aria-hidden="true" class="fa fa-tags"></i>  {{ removeTagcommas }} <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Tags" data-content="Messages that have been 'tagged' by Blockchain researchers "><i class="fa fa-info-circle" aria-hidden="true"></i></a>       
+        <font-awesome-icon icon="tags" aria-hidden="true" />  {{ removeTagcommas }} <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Tags" data-content="Messages that have been 'tagged' by Blockchain researchers ">
+        <font-awesome-icon icon="info-circle" aria-hidden="true" />
+        </a>       
         </span>
         <span v-if="result.TagName" class="ml-auto ddbclink">
            <span @click="callSwap(presentchannelname)" class="sh"> {{ presentchannelname }}</span> 
-           <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
+           <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels">
+           <font-awesome-icon icon="info-circle" aria-hidden="true" />
+           </a></span>
         </span>
       </div>      
       <div v-show="iAmSelected">
         <div class="result-info">
           <div  class="mr-auto ddbclink2">
-            <i class="fa fa-database" aria-hidden="true"></i> <span @click="transactionpanel" class="sh"> view transaction data</span>
-            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction"><i class="fa fa-info-circle" aria-hidden="true"></i></a></span>
+            <font-awesome-icon icon="database" aria-hidden="true" /> <span @click="transactionpanel" class="sh"> view transaction data</span>
+            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction">
+            <font-awesome-icon icon="info-circle" aria-hidden="true" />
+            </a></span>
             <div v-if="transactionShow">           
               <div class="alert alert-dark">
                 <p>Block Hash: {{ this.result.block_hash}} </p>
@@ -58,6 +65,7 @@
 
 <script>
 import Polly from "./Polly.vue";
+import $ from 'jquery'
 
 export default {
   
