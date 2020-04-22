@@ -1,5 +1,5 @@
 <template>
-  <div class="col-md-12">
+  <div class="container">
     <Navigation></Navigation>
     <div class="card card-container">
       <img
@@ -54,19 +54,16 @@
               {{ errors.first("password") }}
             </div>
           </div>
-          <div class="form-group">
+
+          <div class="form-group spb">
             <label for="roles">Roles</label>
-            <select
+            <v-select
               v-model="user.roles"
-              class="selectpicker"
               multiple
-              data-max-options="3"
-            >
-              <option>user</option>
-              <option>moderator</option>
-              <option>admin</option>
-            </select>
+              :options="ddbcroles"
+            ></v-select>
           </div>
+
           <div class="form-group">
             <button class="btn btn-primary btn-block">Sign Up</button>
           </div>
@@ -85,11 +82,10 @@
 </template>
 
 <script>
-
 import User from "../models/user";
 import Navigation from "@/views/Navigation";
 
-require('bootstrap-select/js/bootstrap-select.js');
+import "vue-select/dist/vue-select.css";
 
 export default {
   name: "Register",
@@ -99,35 +95,29 @@ export default {
       submitted: false,
       successful: false,
       message: "",
-      colors: [
-        {
-          options: ["user", "mod", "admin"],
-          selectedOption: "user"
-        }
-      ],
-      currentuser: this.$store.state.auth.user
+      ddbcroles: ["user", "moderator", "admin"],
+      currentuser: this.$store.state.auth.user,
     };
   },
   mounted() {
     if (this.currentuser === null) {
-      this.$router.push('/profile');
+      this.$router.push("/profile");
+    } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
+      this.$router.push("/profile");
     }
-    else if(!this.currentuser.roles.includes("ROLE_ADMIN")) {
-      this.$router.push('/profile');      
-      }      
   },
   methods: {
     handleRegister() {
       this.message = "";
       this.submitted = true;
-      this.$validator.validate().then(isValid => {
+      this.$validator.validate().then((isValid) => {
         if (isValid) {
           this.$store.dispatch("auth/register", this.user).then(
-            data => {
+            (data) => {
               this.message = data.message;
               this.successful = true;
             },
-            error => {
+            (error) => {
               this.message =
                 (error.response && error.response.data) ||
                 error.message ||
@@ -137,11 +127,11 @@ export default {
           );
         }
       });
-    }
+    },
   },
   components: {
-    Navigation: Navigation
-  }
+    Navigation: Navigation,
+  },
 };
 </script>
 
@@ -177,5 +167,9 @@ label {
   -moz-border-radius: 50%;
   -webkit-border-radius: 50%;
   border-radius: 50%;
+}
+
+.spb {
+  margin-bottom: 2rem;
 }
 </style>
