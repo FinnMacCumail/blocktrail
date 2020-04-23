@@ -2,84 +2,62 @@
   <div class="container">
     <Navigation></Navigation>
     <div class="alert alert-dark profile-card">
-      <div class="col-md-6">>
-        <h4>Channel List</h4>
-        <ul>
-          <li v-for="(channel, index) in channels" :key="index">
-            <router-link
-              :to="{
-                name: 'customer-details',
-                params: { customer: channel, id: channel.TagGroupID },
-              }"
-            >
-              {{ channel.TagName }}
-            </router-link>
-          </li>
-        </ul>
+      <div class="row gridbor">
+        <div class="col-sm-8">
+          <h2 style="font-size: 2rem;" class="rowtop text-left">{{ title.TagName }}</h2>
+        </div>
+        <div class="col-sm-4">
+          <v-select
+            label="TagName"
+            v-model="selected"
+            :options="channels"
+            @input="setSelected"
+          ></v-select>
+        </div>
       </div>
 
-      <div class="row rowtop">
-        <div class="col-md-3">
-          <select class="custom-select" id="tag-choice">
-            <option value="1">Love</option>
-            <option value="2">Adverts</option>
-            <option value="3">Tales</option>
-            <option value="4">Hello World</option>
-            <option value="5">Memorials</option>
-            <option value="6">Poetry</option>
-            <option value="7">Shout Out</option>
-            <option value="8">Faith</option>
-          </select>
-        </div>
-        <div class="col">
-          <table class="table">
-            <thead>
-              <tr>
-                <th scope="col">SSML</th>
-                <th scope="col">VoiceID</th>
-                <th scope="col">Order</th>
-                <th scope="col">Play</th>
-                <th scope="col">Edit</th>
-                <th scope="col">Delete</th>
+      <div class="row">
+      <div class="col-sm-12">
+        <table class="table table-hover">
+          <thead class="thead-dark">
+            <tr>
+              <th scope="col">SSML</th>
+              <th scope="col">VoiceID</th>
+              <th scope="col">Order</th>
+              <th scope="col">Play</th>
+              <th scope="col">Edit</th>
+              <th scope="col">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="showres">
+            
+              <tr v-for="vals in results" v-bind:key="vals.MID">
+                <td v-html="vals.SSML">{{ vals.SSML }}</td>
+                <td>{{ vals.VoiceId }}</td>
+                <th scope="row">{{ vals.SORTID }}</th>
+                <td>
+                  <button
+                    class="buttons red pull-right"                    
+                    @click="sendSsml(vals.MID)">
+                    PLAY
+                  </button>
+                </td>
+                <td style="display:none;">{{ vals.MID }}</td>
+                <td>
+                  <a
+                    href="/datatables/editpolly.htm?mid= vals.MID &chid= selectchannel "
+                    ><font-awesome-icon icon="edit" aria-hidden="true"
+                  /></a>
+                </td>
+                <td>
+                  <a href="#"
+                    ><font-awesome-icon icon="trash-alt" aria-hidden="true"
+                  /></a>
+                </td>
               </tr>
-            </thead>
-            <tbody id="showres">
-              <!-- <select v-model="selected">
-          <option v-for="result in results" v-bind:value="result.SSML">
-            {{ result.SSML }}
-          </option>
-        </select>
-        <span>Selected: {{ selected }}</span> -->
-              <template v-for="vals in results">
-                <tr>
-                  <td v-html="vals.SSML">{{ vals.SSML }}</td>
-                  <td>{{ vals.VoiceId }}</td>
-                  <th scope="row">{{ vals.SORTID }}</th>
-                  <td>
-                    <button
-                      class="buttons red pull-right"
-                      data-action="ssml.helpers.sendSsml()"
-                      id="myButton"
-                    >
-                      PLAY
-                    </button>
-                  </td>
-                  <td style="display:none;">{{ vals.MID }}</td>
-                  <td>
-                    <a
-                      href="/datatables/editpolly.htm?mid= vals.MID &chid= selectchannel "
-                      ><i class="fa fa-pencil" aria-hidden="true"></i
-                    ></a>
-                  </td>
-                  <td>
-                    <a href="#"
-                      ><i class="fa fa-trash" aria-hidden="true"></i
-                    ></a>
-                  </td>
-                </tr>
-              </template>
-            </tbody>
-          </table>
+            
+          </tbody>
+        </table>
         </div>
       </div>
     </div>
@@ -90,19 +68,25 @@
 import UserService from "../services/user.service";
 import Navigation from "@/views/Navigation";
 
+import "vue-select/dist/vue-select.css";
+
 export default {
   name: "Admin",
   data() {
     return {
       channels: [],
-      selected: "love",
-      messages: [],
+      selected: { TagGroupID: "1", TagName: "Love" },
     };
   },
   mounted() {
     UserService.getAdminBoard().then(
       (response) => {
-        this.channels = response.data;
+        this.channels = response.data.map((a) => ({
+          TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function(c) {
+            return c.toUpperCase();
+          }),
+          TagGroupID: a.TagGroupID,
+        }));
       },
       (error) => {
         this.channels =
@@ -113,7 +97,7 @@ export default {
     );
   },
   beforeMount() {
-    this.$store.dispatch("admin/getmessages");
+    this.$store.dispatch("admin/getmessages", "1");
   },
   components: {
     Navigation: Navigation,
@@ -122,6 +106,17 @@ export default {
     results() {
       return this.$store.state.admin.results;
     },
+    title() {
+      return this.selected;
+    },
+  },
+  methods: {
+    setSelected(value) {
+      this.$store.dispatch("admin/getmessages", value.TagGroupID);
+    },
+    sendSsml(val) {
+      this.$store.dispatch("admin/playmessage", val)
+    }
   },
 };
 </script>
@@ -132,5 +127,7 @@ export default {
 .profile-card ul {
   list-style: none;
 }
-
+.gridbor {
+padding-bottom:.75rem;
+}
 </style>
