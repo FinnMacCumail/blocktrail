@@ -97,7 +97,6 @@
 <script>
 import SelectChannel from "./selectChannel";
 
-import "vue-slider-component/theme/default.css";
 import $ from "jquery";
 
 export default {
@@ -112,6 +111,7 @@ export default {
   data() {
     return {
       selectValues: [
+        "Arabic",
         "Chinese Mandarin",
         "Danish",
         "Dutch",
@@ -141,6 +141,7 @@ export default {
         "Welsh",
       ],
       DisplayValues: [
+        "Arabic",
         "Chinese Mandarin",
         "Danish",
         "Dutch",
@@ -169,83 +170,10 @@ export default {
         "Swedish",
         "Welsh",
       ],
-
       secondarySelectValues: [],
       LanguageName: "",
       annotationValue: "",
       VoiceSelect: this.Polly.VoiceId,
-      delayvalue: 0,
-      delayoptions: {
-        dotSize: 14,
-        width: "auto",
-        height: 4,
-        direction: "ltr",
-        data: null,
-        min: 0,
-        max: 10,
-        interval: 1,
-        disabled: false,
-        clickable: true,
-        duration: 0.5,
-        adsorb: false,
-        lazy: false,
-        tooltip: "focus",
-        tooltipPlacement: "top",
-        tooltipFormatter: void 0,
-        useKeyboard: false,
-        enableCross: true,
-        fixed: false,
-        minRange: void 0,
-        maxRange: void 0,
-        order: true,
-        marks: false,
-        dotOptions: void 0,
-        process: true,
-        dotStyle: void 0,
-        railStyle: void 0,
-        processStyle: void 0,
-        tooltipStyle: void 0,
-        stepStyle: void 0,
-        stepActiveStyle: void 0,
-        labelStyle: void 0,
-        labelActiveStyle: void 0,
-      },
-      timbrevalue: 0,
-      timbreoptions: {
-        dotSize: 14,
-        width: "auto",
-        height: 4,
-        direction: "ltr",
-        data: null,
-        min: -50,
-        max: 100,
-        interval: 1,
-        disabled: false,
-        clickable: true,
-        duration: 0.5,
-        adsorb: false,
-        lazy: false,
-        tooltip: "focus",
-        tooltipPlacement: "top",
-        tooltipFormatter: void 0,
-        useKeyboard: false,
-        enableCross: true,
-        fixed: false,
-        minRange: void 0,
-        maxRange: void 0,
-        order: true,
-        marks: false,
-        dotOptions: void 0,
-        process: true,
-        dotStyle: void 0,
-        railStyle: void 0,
-        processStyle: void 0,
-        tooltipStyle: void 0,
-        stepStyle: void 0,
-        stepActiveStyle: void 0,
-        labelStyle: void 0,
-        labelActiveStyle: void 0,
-      },
       showSSML: false,
       htmlSSML: "",
     };
@@ -267,13 +195,6 @@ export default {
         this.LanguageName = "British English";
         this.VoiceSelect = "Amy";
       }
-
-      // old way using forEach
-      // this.$store.state.auth.getters.getaws.forEach(element => {
-      //   if(element.LanguageName === this.LanguageName) {
-      //     newArray.push(element.Name)
-      //   }
-      // });
 
       // new way using Es6 arrow functions!
       var finished = this.$store.getters["messages/getaws"]
@@ -301,294 +222,6 @@ export default {
     changeVoice() {
       this.$emit("voiceUpdated", this.VoiceSelect);
     },
-
-    markword(className) {
-      document.execCommand(
-        "insertHTML",
-        false,
-        "<span class='" + className + "'>" + document.getSelection() + "</span>"
-      );
-    },
-
-    markTimbre(className) {
-      //var addtim = $("#storlek_testet").val();
-      document.execCommand(
-        "insertHTML",
-        false,
-        "<span class='" +
-          className +
-          "' data-last-value='" +
-          this.timbrevalue +
-          "'>" +
-          document.getSelection() +
-          "</span/>"
-      );
-    },
-
-    insertDelay() {
-      //var tmDelay = $("#delay").val();
-      document.execCommand(
-        "insertHTML",
-        false,
-        "<i class='fa fa-clock-o' contenteditable='false' data-last-value='" +
-          this.delayvalue +
-          "'/>"
-      );
-      //$("#delayslider").slider("value", 0);
-      //$("#delay").val(0);
-      this.delayvalue = 0;
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-      this.toggleDelay();
-    },
-
-    insertBreath(breath) {
-      document.execCommand(
-        "insertHTML",
-        false,
-        "<i class='fa fa-heartbeat' contenteditable='false' id='breath" +
-          breath +
-          "' />"
-      );
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-      this.toggleBreathMenu();
-    },
-
-    emphasis() {
-      this.markword("emphasis");
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    whisper() {
-      this.markword("whisper");
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    soft() {
-      this.markword("soft");
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    drc() {
-      this.markword("drc");
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    timbre() {
-      this.markTimbre("timbre");
-      // $("#storlekslider").slider("value", 0);
-      // $("#storlek_testet").val(0);
-      this.timbrevalue = 0;
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-      $(".choose-timbre").toggle("slow");
-    },
-
-    pitchUp() {
-      this.markword("pitch-up");
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    pitchDown() {
-      this.markword("pitch-down");
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    speed(pace) {
-      this.markword("speed-pace-" + pace);
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-      this.toggleSpeedMenu();
-    },
-
-    volmue(pace) {
-      this.markword("volume-" + pace);
-      this.toggleVolume();
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-    },
-
-    preventPastOfHtmlTags() {
-      document
-        .querySelector("div[contenteditable]")
-        .addEventListener("paste", function(e) {
-          e.preventDefault();
-          var text = e.clipboardData.getData("text/plain");
-          document.execCommand("insertHTML", false, text);
-        });
-    },
-
-    ssmlReveal() {
-      this.showSSML = !this.showSSML;
-
-      let edref = "vueeditor" + this.Polly.id + "-" + this.Polly.db;
-      this.$emit("changessml", this.parseSsml(this.$refs[edref].innerHTML));
-    },
-
-    toggleSpeedMenu() {
-      $(".choose-speed").toggle("fast");
-    },
-
-    toggleBreathMenu() {
-      $(".choose-breathSpeed").toggle("fast");
-    },
-
-    toggleTimbre() {
-      $(".choose-timbre").toggle("slow");
-    },
-
-    toggleVolume() {
-      $(".choose-volume").toggle("slow");
-    },
-
-    toggleDelay() {
-      $(".choose-delay").toggle("slow");
-    },
-
-    parseSsml(evt) {
-      var $newContent = $("<p/>");
-      /* Wrap text */
-      //$newContent.append(html);
-      $newContent.append(evt);
-
-      /* replace nbsp */
-      $newContent.html(function(i, html) {
-        return html.replace(/&nbsp;/g, " ");
-      });
-
-      /* replace linebreaks */
-      $newContent.find("p").each(function() {
-        if ($.trim($(this).text()) == "") {
-          $(this).remove();
-        }
-      });
-
-      /* replace pause */
-      $newContent.find("br").replaceWith(function() {
-        return "";
-      });
-
-      /* replace strong */
-      $newContent.find(".emphasis").replaceWith(function() {
-        return '<emphasis level="strong">' + this.innerHTML + "</emphasis>";
-      });
-
-      /* replace whisper */
-      $newContent.find(".whisper").replaceWith(function() {
-        return (
-          '<amazon:effect name="whispered">' + this.innerHTML + "</amazon>"
-        );
-      });
-
-      /* replace whisper */
-      $newContent.find(".soft").replaceWith(function() {
-        return (
-          '<amazon:effect phonation="soft">' + this.innerHTML + "</amazon>"
-        );
-      });
-
-      /* replace timbre */
-      $newContent.find(".timbre").replaceWith(function() {
-        var tmRange = this.getAttribute("data-last-value");
-        return (
-          '<amazon:effect vocal-tract-length="' +
-          tmRange +
-          "%" +
-          '">' +
-          this.innerHTML +
-          "</amazon>"
-        );
-      });
-
-      /* replace drc*/
-      $newContent.find(".drc").replaceWith(function() {
-        return '<amazon:effect name="drc">' + this.innerHTML + "</amazon>";
-      });
-
-      /* replace pause */
-      $newContent.find(".fa-clock-o").replaceWith(function() {
-        var tmDelay = this.getAttribute("data-last-value");
-        return '<break time="' + tmDelay + 's"></break>';
-      });
-
-      /* replace pitch up */
-      $newContent.find(".pitch-up").replaceWith(function() {
-        return '<prosody pitch="+3st">' + this.innerHTML + "</prosody>";
-      });
-
-      /* replace pitch up */
-      $newContent.find(".pitch-down").replaceWith(function() {
-        return '<prosody pitch="-3st">' + this.innerHTML + "</prosody>";
-      });
-
-      /* replace speed slow*/
-      $newContent.find(".speed-pace-slow").replaceWith(function() {
-        return '<prosody rate="slow">' + this.innerHTML + "</prosody>";
-      });
-
-      /* replace speed medium*/
-      $newContent.find(".speed-pace-medium").replaceWith(function() {
-        return '<prosody rate="medium">' + this.innerHTML + "</prosody>";
-      });
-
-      /* replace speed fast*/
-      $newContent.find(".speed-pace-fast").replaceWith(function() {
-        return '<prosody rate="fast">' + this.innerHTML + "</prosody>";
-      });
-
-      /* Amazon breath speed settings */
-      /* replace speed slow*/
-      $newContent.find("#breathslow").replaceWith(function() {
-        return '<amazon:breath duration="short" volume="loud"/>';
-      });
-
-      /* replace speed medium*/
-      $newContent.find("#breathmedium").replaceWith(function() {
-        return '<amazon:breath duration="medium" volume="medium"/>';
-      });
-
-      /* replace speed fast*/
-      $newContent.find("#breathfast").replaceWith(function() {
-        return '<amazon:breath duration="long" volume="medium"/>';
-      });
-
-      /* volume */
-      $newContent.find(".volume-silent").replaceWith(function() {
-        return '<prosody volume="silent">' + this.innerHTML + "</prosody>";
-      });
-
-      /* volume */
-      $newContent.find(".volume-x-soft").replaceWith(function() {
-        return '<prosody volume="x-soft">' + this.innerHTML + "</prosody>";
-      });
-
-      /* volume */
-      $newContent.find(".volume-soft").replaceWith(function() {
-        return '<prosody volume="soft">' + this.innerHTML + "</prosody>";
-      });
-      /* volume */
-      $newContent.find(".volume-medium").replaceWith(function() {
-        return '<prosody volume="medium">' + this.innerHTML + "</prosody>";
-      });
-      /* volume */
-      $newContent.find(".volume-loud").replaceWith(function() {
-        return '<prosody volume="loud">' + this.innerHTML + "</prosody>";
-      });
-      /* volume */
-      $newContent.find(".volume-x-loud").replaceWith(function() {
-        return '<prosody volume="x-loud">' + this.innerHTML + "</prosody>";
-      });
-
-      return $newContent[0].innerHTML;
-    },
-
     sendSsml() {
       //this.$emit('playmessage',this.Polly)
       this.$store.dispatch("messages/PLAY", this.Polly);
