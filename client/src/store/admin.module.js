@@ -29,11 +29,11 @@ export const admin = {
             })
             context.commit('playmessage', data)
         },
-        // getchannels: async (context) => {
-        //     const url = 'https://localhost:8989/api/channels'
-        //     let data = await Axios.get(url, { headers: authHeader() })
-        //     context.commit('getchannels', data.data)
-        // }
+        getchannels: async (context) => {
+            const url = 'https://localhost:8989/api/channels'
+            let data = await Axios.get(url, { headers: authHeader() })
+            context.commit('getchannels', data.data)
+        }
     },
     mutations: {
         getmessages: (state, payload) => {
@@ -49,13 +49,13 @@ export const admin = {
                 source.start(audiocontext.currentTime);
             });
         },
-        // getchannels: (state, payload) => {
-        //     state.channels = payload.map((a) => ({
-        //         TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
-        //             return c.toUpperCase();
-        //         }),
-        //         TagGroupID: a.TagGroupID,
-        //     }));
-        // }
+        getchannels: (state, payload) => {
+            state.channels = payload.map((a) => ({
+                TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                    return c.toUpperCase();
+                }),
+                TagGroupID: a.TagGroupID,
+            }));
+        }
     }
 };

@@ -92,30 +92,13 @@ export default {
   },
   data() {
     return {
-      channels: [],
       selected: { TagGroupID: "1", TagName: "Love" },
       showModal: false,
       currentuser: this.$store.state.auth.user
     };
   },
-  mounted() {
-    UserService.getAdminBoard().then(
-      (response) => {
-        this.channels = response.data.map((a) => ({
-          TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function(c) {
-            return c.toUpperCase();
-          }),
-          TagGroupID: a.TagGroupID,
-        }));
-      },
-      (error) => {
-        this.channels =
-          (error.response && error.response.data) ||
-          error.message ||
-          error.toString();
-      }
-    );
-    
+  mounted() {    
+    this.$store.dispatch("admin/getchannels");    
   },
   beforeMount() {
     if (this.currentuser === null) {
@@ -135,6 +118,9 @@ export default {
     title() {
       return this.selected;
     },
+    channels() {
+      return this.$store.state.admin.channels;
+    }
   },
   methods: {
     setSelected(value) {
