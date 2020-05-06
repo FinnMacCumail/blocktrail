@@ -4,6 +4,7 @@ import Router from 'vue-router';
 import Home from '@/components/Home.vue'
 import Login from './views/Login.vue';
 import Register from './views/Register.vue';
+import MessageEdit from './views/MessageEdit.vue'
 
 Vue.use(Router);
 
@@ -37,7 +38,17 @@ export const router = new Router({
       path: '/admin',
       name: 'admin',
       // lazy-loaded
-      component: () => import('./views/BoardAdmin.vue')
+      component: () => import('./views/BoardAdmin.vue'),
+      children: [
+        {
+          meta: {
+            showModal: true
+          },
+          path: ':Mid',
+          component: MessageEdit,
+          props: true
+        }
+      ]
     },
     {
       path: '/mod',

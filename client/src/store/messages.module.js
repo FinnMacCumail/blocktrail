@@ -2,6 +2,7 @@
 import axios from 'axios'
 const Qs = require("qs");
 const sanitize = require('sanitize-html')
+const lang = require('../models/countries')
 
 export const messages = {
     namespaced: true,
@@ -16,15 +17,22 @@ export const messages = {
         // need to check if below property is redudant!
         progressCount: 0,
         aws: [],
-        chanSelectValues: ["1", "2", "3", "4", "5", "6", "7", "8"],
+        //chanSelectValues: ["1", "2", "3", "4", "5", "6", "7", "8"],
+        chanSelectValues: [],
         //chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
         chanDisplayValues: [],
-        searchSpa: ""
+        searchSpa: "",
+        language: lang.countries.map(a => a.Language),
+        displayName: lang.countries.map(a => a.DisplayName),
+        countryCode: lang.countries.map(a => a.CountryCode)
     },
     getters: {
         getaws: state => {
             return state.aws
-        }
+        },
+        // getLangCodes: state => {
+        //     return [... new Set(state.aws.map(data => data.LanguageCode))]
+        // }
     },
     mutations: {
         setResults(state, json) {

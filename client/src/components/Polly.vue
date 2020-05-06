@@ -5,13 +5,13 @@
         <select
           class="form-control"
           @change="handleChange"
-          v-model="LanguageName"
+          v-model="countryCode"
         >
           <option
-            v-for="(selectValue, index) in selectValues"
+            v-for="(selectValue, index) in getcountryCode"
             :value="selectValue"
             :key="index"
-            >{{ DisplayValues[index] }}</option
+            >{{ getdisplay[index] }}</option
           >
         </select>
       </div>
@@ -109,79 +109,27 @@ export default {
     },
   },
   data() {
-    return {
-      selectValues: [
-        "Arabic",
-        "Chinese Mandarin",
-        "Danish",
-        "Dutch",
-        "Australian English",
-        "British English",
-        "Indian English",
-        "US English",
-        "Welsh English",
-        "French",
-        "Canadian French",
-        "German",
-        "Indian English",
-        "Icelandic",
-        "Italian",
-        "Japanese",
-        "Korean",
-        "Norwegian",
-        "Polish",
-        "Portuguese",
-        "Brazilian Portuguese",
-        "Romanian",
-        "Russian",
-        "Castilian Spanish",
-        "Mexican Spanish",
-        "US Spanish",
-        "Swedish",
-        "Welsh",
-      ],
-      DisplayValues: [
-        "Arabic",
-        "Chinese Mandarin",
-        "Danish",
-        "Dutch",
-        "English, Australian",
-        "English, British",
-        "English, Indian",
-        "English, US",
-        "English, Welsh",
-        "French",
-        "French, Canadian",
-        "German",
-        "Hindi",
-        "Icelandic",
-        "Italian",
-        "Japanese",
-        "Korean",
-        "Norwegian",
-        "Polish",
-        "Portuguese",
-        "Portuguese, Brazilian",
-        "Romanian",
-        "Russian",
-        "Spanish, Castilian",
-        "Spanish, Mexican",
-        "Spanish, US",
-        "Swedish",
-        "Welsh",
-      ],
+    return {     
       secondarySelectValues: [],
       LanguageName: "",
       annotationValue: "",
       VoiceSelect: this.Polly.VoiceId,
       showSSML: false,
       htmlSSML: "",
+      countryCode: ""
     };
   },
   components: {
     selectchannel: SelectChannel,
   },
-  computed: {},
+  computed: {
+    getcountryCode() {
+      return this.$store.state.messages.countryCode
+    },
+    getdisplay() {
+      return this.$store.state.messages.displayName
+    }
+  },
   methods: {
     getawsvoices() {
       if (this.Polly.VoiceId) {
@@ -189,17 +137,17 @@ export default {
           (item) => item.Name === this.Polly.VoiceId
         );
         if (search) {
-          this.LanguageName = search.LanguageName;
+          this.countryCode = search.LanguageCode;
         }
       } else {
-        this.LanguageName = "British English";
+        this.countryCode = "en-GB";
         this.VoiceSelect = "Amy";
       }
 
       // new way using Es6 arrow functions!
       var finished = this.$store.getters["messages/getaws"]
         .filter((item) => {
-          return item.LanguageName === this.LanguageName;
+          return item.LanguageCode === this.countryCode;
         })
         .map((awsvoice) => awsvoice.Name);
 
@@ -211,7 +159,7 @@ export default {
 
       this.secondarySelectValues = this.$store.getters["messages/getaws"]
         .filter((item) => {
-          return item.LanguageName === key;
+          return item.LanguageCode === key;
         })
         .map((awsvoice) => awsvoice.Name);
 

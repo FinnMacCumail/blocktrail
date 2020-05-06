@@ -28,10 +28,11 @@ import {
   faSearch,
   faDatabase,
   faEdit,
-  faTrashAlt
+  faTrashAlt,
+  faWindowClose
 } from '@fortawesome/free-solid-svg-icons';
 
-library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt, faVolumeUp, faInfoCircle, faTags, faSearch, faDatabase, faEdit, faTrashAlt);
+library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt, faVolumeUp, faInfoCircle, faTags, faSearch, faDatabase, faEdit, faTrashAlt, faWindowClose);
 
 import axios from 'axios'
 import vSelect from 'vue-select'

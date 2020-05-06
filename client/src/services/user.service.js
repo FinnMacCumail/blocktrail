@@ -19,7 +19,12 @@ class UserService {
 
   getAdminBoard() {
     return axios.get('https://localhost:8989/api/channels', { headers: authHeader() });
+    //return axios.get(API_URL + 'admin', { headers: authHeader() });
   }
+
+  // getChannels() {
+  //   return axios.get('https://localhost:8989/api/channels', { headers: authHeader() });
+  // }
 }
 
 export default new UserService();

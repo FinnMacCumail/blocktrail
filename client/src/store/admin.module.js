@@ -5,11 +5,12 @@ import authHeader from '../services/auth-header';
 export const admin = {
     namespaced: true,
     state: {
-        results:[]
+        results: [],
+        channels: []
     },
     actions: {
-        getmessages: async (context, chanid) => {
-            const url = 'https://localhost:8989/api/getmessages/' + chanid
+        getmessages: async (context, mid) => {
+            const url = 'https://localhost:8989/api/getmessagetts/' + mid
             let data = await Axios.get(url, { headers: authHeader() })
             context.commit('getmessages', data.data)
         },
@@ -19,7 +20,7 @@ export const admin = {
             const tagbody = {
                 mid: mid
             }
-            
+
             let { data } = await Axios.post(url, JSON.stringify(tagbody), {
                 headers: {
                     'Accept': 'application/json',
@@ -27,7 +28,12 @@ export const admin = {
                 }, responseType: 'arraybuffer'
             })
             context.commit('playmessage', data)
-        }
+        },
+        // getchannels: async (context) => {
+        //     const url = 'https://localhost:8989/api/channels'
+        //     let data = await Axios.get(url, { headers: authHeader() })
+        //     context.commit('getchannels', data.data)
+        // }
     },
     mutations: {
         getmessages: (state, payload) => {
@@ -42,6 +48,14 @@ export const admin = {
                 source.connect(audiocontext.destination);
                 source.start(audiocontext.currentTime);
             });
-        }
+        },
+        // getchannels: (state, payload) => {
+        //     state.channels = payload.map((a) => ({
+        //         TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+        //             return c.toUpperCase();
+        //         }),
+        //         TagGroupID: a.TagGroupID,
+        //     }));
+        // }
     }
 };

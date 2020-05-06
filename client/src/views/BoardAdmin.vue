@@ -4,7 +4,9 @@
     <div class="alert alert-dark profile-card">
       <div class="row gridbor">
         <div class="col-sm-8">
-          <h2 style="font-size: 2rem;" class="rowtop text-left">{{ title.TagName }}</h2>
+          <h2 style="font-size: 2rem;" class="rowtop text-left">
+            {{ title.TagName }}
+          </h2>
         </div>
         <div class="col-sm-4">
           <v-select
@@ -17,37 +19,39 @@
       </div>
 
       <div class="row">
-      <div class="col-sm-12">
-        <table class="table table-hover">
-          <thead class="thead-dark">
-            <tr>
-              <th scope="col">SSML</th>
-              <th scope="col">VoiceID</th>
-              <th scope="col">Order</th>
-              <th scope="col">Play</th>
-              <th scope="col">Edit</th>
-              <th scope="col">Delete</th>
-            </tr>
-          </thead>
-          <tbody id="showres">
-            
+        <div class="col-sm-12">
+          <table class="table table-hover">
+            <thead class="thead-dark">
+              <tr>
+                <th scope="col">SSML</th>
+                <th scope="col">VoiceID</th>                
+                <th scope="col">Play</th>
+                <th scope="col">Edit</th>
+                <th scope="col">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="showres">
               <tr v-for="vals in results" v-bind:key="vals.MID">
                 <td v-html="vals.SSML">{{ vals.SSML }}</td>
-                <td>{{ vals.VoiceId }}</td>
-                <th scope="row">{{ vals.SORTID }}</th>
+                <td>{{ vals.VoiceId }}</td>               
                 <td>
                   <button
-                    class="buttons red pull-right"                    
-                    @click="sendSsml(vals.MID)">
+                    class="buttons red pull-right"
+                    @click="sendSsml(vals.MID)"
+                  >
                     PLAY
                   </button>
                 </td>
                 <td style="display:none;">{{ vals.MID }}</td>
-                <td>
-                  <a
-                    href="/datatables/editpolly.htm?mid= vals.MID &chid= selectchannel "
-                    ><font-awesome-icon icon="edit" aria-hidden="true"
-                  /></a>
+                <td class="contact-list">
+                  <router-link
+                    tag="div"
+                    class="item"
+                    :to="`/admin/${vals.MID}`"
+                    
+                  >
+                    <font-awesome-icon icon="edit" aria-hidden="true"/>
+                  </router-link>
                 </td>
                 <td>
                   <a href="#"
@@ -55,12 +59,18 @@
                   /></a>
                 </td>
               </tr>
-            
-          </tbody>
-        </table>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
+
+      <div v-if="showModal" class="modal-route">
+      <div class="modal-content">
+        <router-view></router-view>
+      </div>
+    </div>
+
   </div>
 </template>
 
@@ -72,10 +82,20 @@ import "vue-select/dist/vue-select.css";
 
 export default {
   name: "Admin",
+  watch: {
+    $route: {
+      immediate: true,
+      handler: function(newVal, oldVal) {
+        this.showModal = newVal.meta && newVal.meta.showModal;
+      }
+    }
+  },
   data() {
     return {
       channels: [],
       selected: { TagGroupID: "1", TagName: "Love" },
+      showModal: false,
+      currentuser: this.$store.state.auth.user
     };
   },
   mounted() {
@@ -95,8 +115,14 @@ export default {
           error.toString();
       }
     );
+    
   },
   beforeMount() {
+    if (this.currentuser === null) {
+      this.$router.push("/profile");
+    } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
+      this.$router.push("/profile");
+    }
     this.$store.dispatch("admin/getmessages", "1");
   },
   components: {
@@ -115,8 +141,8 @@ export default {
       this.$store.dispatch("admin/getmessages", value.TagGroupID);
     },
     sendSsml(val) {
-      this.$store.dispatch("admin/playmessage", val)
-    }
+      this.$store.dispatch("admin/playmessage", val);
+    },
   },
 };
 </script>
@@ -128,6 +154,38 @@ export default {
   list-style: none;
 }
 .gridbor {
-padding-bottom:.75rem;
+  padding-bottom: 0.75rem;
+}
+</style>
+
+<style lang="scss" scoped>
+.contact-list {
+  .item {
+    &:not(:last-child) {
+      margin-bottom: 8px;
+    }
+
+    padding: 16px;
+    border-radius: 4px;
+    border: solid 1px #efefef;
+  }
+}
+
+.modal-route {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba($color: #000000, $alpha: 0.5);
+
+  .modal-content {
+    width: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+  }
 }
 </style>
