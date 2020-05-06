@@ -130,6 +130,18 @@ export default {
       this.$store.dispatch("admin/playmessage", val);
     },
   },
+  created() {
+    try {    
+    this.$store.dispatch('messages/GETVOICES')    
+    } catch (err) {
+      this.error = err
+    }
+    try {    
+    this.$store.dispatch('messages/Getchannels')    
+    } catch (err) {
+      this.error = err
+    }
+  }
 };
 </script>
 <style scoped>

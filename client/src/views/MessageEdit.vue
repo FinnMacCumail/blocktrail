@@ -1,251 +1,131 @@
 <template>
   <div class="contact-info">
-    <router-link to="/admin"><font-awesome-icon icon="window-close" aria-hidden="true" class="faicon" /></router-link>
-    <h3>{{ result.SSML }}</h3>
-
-    <h4>Voice ID</h4>
-    <span>{{ result.VoiceId }}</span>
+  <div class="alert">
+    <router-link to="/admin" class="clearfix"
+      ><font-awesome-icon icon="window-close" aria-hidden="true" class="faicon float-right"
+    /></router-link>
     
-    <h4>Sort Order</h4>
-    <span>{{ result.SORTID }}</span>
-
-<div class="row">
-      <div class="col">
-      <select
-          class="form-control"
-          @change="handleChange"
-          v-model="LanguageName">
-          <option
-            v-for="(selectValue, index) in selectValues"
-            :value="selectValue"
-            :key="index">{{ DisplayValues[index] }}</option>
-        </select>
-      </div>
-      
-</div>      
-
-
-<!-- <div class="row">
-      <div class="col">
-        <select
-          class="form-control"
-          @change="handleChange"
-          v-model="LanguageName"
-        >
-          <option
-            v-for="(selectValue, index) in selectValues"
-            :value="selectValue"
-            :key="index"
-            >{{ DisplayValues[index] }}</option
-          >
-        </select>
-      </div>
-      <div class="col">
-        <select
-          class="custom-select"
-          v-model="VoiceSelect"
-          id="second-choice"
-          @change="changeVoice()"
-        >
-          <option
-            v-for="secondarySelectValue in getawsvoices()"
-            :value="secondarySelectValue"
-            :key="secondarySelectValue"
-            :selected="VoiceSelect"
-            >{{ secondarySelectValue }}
-          </option>
-        </select>
-      </div>
+    
+      <Polly
+        v-bind:Polly="result"
+        v-on:ratingUpdated="changeDisplayedRating"
+        v-on:voiceUpdated="changeVoiceId"
+        v-on:sendresult="sendresult"
+        v-on:changessml="updatessml"
+        v-on:playmessage="play"
+        :error="error"
+        v-on:annotationupdate="annotationchange($event)" class="rl"
+      ></Polly>
     </div>
-
-    <div class="start-page">
-      <div
-        contenteditable="true"
-        class="editor butmob"
-        :ref="'vueeditor' + Polly.id + '-' + Polly.db"
-        v-html="content()"
-      ></div>
-      <div class="output-wrapper" v-if="this.showSSML">
-        <div class="output">{{ result.SSML }}</div>
-      </div>
-
-      <div class="row butmob">
-        <div class="col-sm d-flex justify-content-between">
-          <button class="buttons green" @click="sendSsml" id="myButton">
-            PLAY
-          </button>
-        </div>
-      </div>
-
-      <div class="input-group butmob">
-        <div class="input-group-prepend">
-          <span class="input-group-text">
-            <i class="fa fa-commenting-o"></i>
-          </span>
-        </div>
-        <textarea
-          v-model="annotationValue"
-          rows="3"
-          class="form-control"
-          aria-label="annotation"
-          @change="annotationchange"
-        ></textarea>
-      </div>
-      <div>
-        <div class="d-flex flex-column d-flex justify-content-start">
-          <h4 class="d-flex align-items-start">
-            channels
-            <a
-              tabindex="0"
-              role="button"
-              data-toggle="popover"
-              data-trigger="focus"
-              title="DDBC Channels"
-              data-content="Select a Channel from the list below to associate the saved message with a DDBC Channel"
-              > <font-awesome-icon icon="info-circle" aria-hidden="true" class="mr" /></a>
-          </h4>
-          <selectchannel
-            :selectedUserRating="Polly.TagName"
-            :error="error"
-          ></selectchannel>
-        </div>
-        <div class="d-flex flex-column justify-content-end">
-          <button class="buttons green bottomdiv" id="saveButton" @click="save">
-            SAVE
-          </button>
-        </div>
-      </div>
-    </div>
--->
   </div>
-
-
 </template>
 
 <script>
 //import db from "@/db.js";
+import Polly from "@/components/Polly.vue";
+
 export default {
   props: ["Mid"],
   data() {
     return {
-    result: "",
-    selectValues: [
-        "Chinese Mandarin",
-        "Danish",
-        "Dutch",
-        "Australian English",
-        "British English",
-        "Indian English",
-        "US English",
-        "Welsh English",
-        "French",
-        "Canadian French",
-        "German",
-        "Indian English",
-        "Icelandic",
-        "Italian",
-        "Japanese",
-        "Korean",
-        "Norwegian",
-        "Polish",
-        "Portuguese",
-        "Brazilian Portuguese",
-        "Romanian",
-        "Russian",
-        "Castilian Spanish",
-        "Mexican Spanish",
-        "US Spanish",
-        "Swedish",
-        "Welsh",
-      ],
-      DisplayValues: [
-        "Chinese Mandarin",
-        "Danish",
-        "Dutch",
-        "English, Australian",
-        "English, British",
-        "English, Indian",
-        "English, US",
-        "English, Welsh",
-        "French",
-        "French, Canadian",
-        "German",
-        "Hindi",
-        "Icelandic",
-        "Italian",
-        "Japanese",
-        "Korean",
-        "Norwegian",
-        "Polish",
-        "Portuguese",
-        "Portuguese, Brazilian",
-        "Romanian",
-        "Russian",
-        "Spanish, Castilian",
-        "Spanish, Mexican",
-        "Spanish, US",
-        "Swedish",
-        "Welsh",
-      ],
-
-      secondarySelectValues: [],
-      LanguageName: "",
-      annotationValue: "",
-      //VoiceSelect: this.$store.state.admin.results.find(x => x.MID == this.Mid).VoiceId,
-      VoiceSelect: this.$store.state.admin.results.find(x => x.MID == this.Mid).VoiceId,
-      delayvalue: 0,
-      showSSML: false,
-      htmlSSML: "",
-    }
+      result: "",
+      error: false,
+    };
   },
   created() {
-    this.result = this.$store.state.admin.results.find(x => x.MID == this.Mid)
+    this.result = this.$store.state.admin.results.find(
+      (x) => x.MID == this.Mid
+    );
+  },
+  components: {
+    Polly,
+  },
+  computed: {
+    presentchannelname() {
+      if (this.result.TagName) {
+        var temp = this.result.TagName.replace("-", " ");
+        return temp.replace(/\w\S*/g, function(txt) {
+          return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+        });
+      } else {
+        return "";
+      }
+    },
+    removeTagcommas() {
+      return this.result.tags.replace(/^,|,$/g, "");
+    },
+    viewTransaction() {
+      return this.transactionShow;
+    },
+    blockchaininfo() {
+      return "https://blockchain.info/tx/" + this.result.transaction_hash;
+    },
   },
   methods: {
-    getawsvoices() {
-      if (this.Polly.VoiceId) {
-        let search = this.$store.getters["messages/getaws"].find(
-          (item) => item.Name === this.Polly.VoiceId
-        );
-        if (search) {
-          this.LanguageName = search.LanguageName;
-        }
+    play(result) {
+      this.$store.dispatch("messages/PLAY", result);
+    },
+    sendresult() {
+      if (this.result.TagName) {
+        let params = {
+          Tags: this.result.TagName,
+          Db: this.result.db,
+          Id: this.result.id,
+          Ssml: this.result.SSML ? this.result.SSML : this.result.displayData,
+          VoiceId: this.result.VoiceId,
+          Mid: this.result.MID,
+          Annotation: this.result.annotation,
+          Channelchange: this.channelchange,
+        };
+
+        this.$store.dispatch("messages/SAVE", params);
+
+        this.$emit("selected", null);
       } else {
-        this.LanguageName = "British English";
-        this.VoiceSelect = "Amy";
+        this.error = true;
+      }
+    },
+    changeDisplayedRating(val) {
+      this.result.TagName = val;
+      this.error = false;
+    },
+    changeVoiceId(val) {
+      this.result.VoiceId = val;
+    },
+    updatessml(val) {
+      this.result.SSML = val;
+    },
+    annotationchange(val) {
+      this.result.annotation = val;
+    },
+    handleClick() {
+      if (this.result.VoiceId == null) {
+        this.result.VoiceId = "Amy";
       }
 
-      // new way using Es6 arrow functions!
-      var finished = this.$store.getters["messages/getaws"]
-        .filter((item) => {
-          return item.LanguageName === this.LanguageName;
-        })
-        .map((awsvoice) => awsvoice.Name);
-
-      return finished;
+      this.$emit("selected", this.resultdata.transaction_hash);
     },
-    handleChange: function() {
-      var key = event.target.value;
-      this.secondarySelectValues = [];
-
-      this.secondarySelectValues = this.$store.getters["messages/getaws"]
-        .filter((item) => {
-          return item.LanguageName === key;
-        })
-        .map((awsvoice) => awsvoice.Name);
-
-      this.VoiceSelect = this.secondarySelectValues[0];
-      this.$emit("voiceUpdated", this.VoiceSelect);
+    callSwap(chan) {
+      this.$store.commit("messages/clearsearch", chan);
+      this.$store.dispatch("messages/callurl");
     },
-    changeVoice() {
-      this.$emit("voiceUpdated", this.VoiceSelect);
-    }
-  }
-}
+    transactionpanel() {
+      if (this.transactionShow) {
+        this.transactionShow = false;
+      } else {
+        this.transactionShow = true;
+      }
+    },
+  },
+};
 </script>
 
-<style  scoped>
+<style scoped>
 .faicon {
-    font-size: 3em; color: #5cb85c;
+  font-size: 3em;
+  color: #343a40;
+}
+.rl {
+  margin-top:.5rem;
 }
 </style>
