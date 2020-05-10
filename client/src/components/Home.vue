@@ -25,11 +25,11 @@ export default {
 
         if (bottomOfWindow) {
          this.$store.commit('messages/increment')
-         if(this.$store.state.messages.searchSpa) {
+         if(this.$store.state.messages.searchSpa == 0) {
           this.$store.dispatch('messages/callurl')  
          }
          else {
-           this.$store.dispatch('messages/chanSearch', this.$store.state.messages.filter.ChanId)
+           this.$store.dispatch('messages/chanSearch', this.$store.state.messages.searchSpa)
          }
         }
       };

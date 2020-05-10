@@ -11,19 +11,12 @@ export const messages = {
             search: "",
             searchstr: "",
             tags: "",
-            offset: 0,
-            chanId: 0
+            offset: 0
         },
         results: [],
-        // need to check if below property is redudant!
-        progressCount: 0,
         aws: [],
-        //chanSelectValues: ["1", "2", "3", "4", "5", "6", "7", "8"],
-        chanSelectValues: [],
-        //chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
-        chanDisplayValues: [],
         channels: [],
-        searchSpa: true,
+        searchSpa: 0,
         language: lang.countries.map(a => a.Language),
         displayName: lang.countries.map(a => a.DisplayName),
         countryCode: lang.countries.map(a => a.CountryCode)
@@ -32,13 +25,10 @@ export const messages = {
         getaws: state => {
             return state.aws
         },
-        // getLangCodes: state => {
-        //     return [... new Set(state.aws.map(data => data.LanguageCode))]
-        // }
     },
     mutations: {
         setResults(state, json) {
-            state.searchSpa = true
+            state.searchSpa = 0
             json.forEach(obj => {
                 obj.expanded = false;
                 obj.displayData = obj.utf8_data;
@@ -46,8 +36,7 @@ export const messages = {
                     formatUTF8(obj);
                 }
                 obj.tags = decodeTagString(obj.tags);
-            });
-            state.progressCount = parseInt(state.filter.offset) + json.length;
+            });            
             state.results = [...state.results, ...json];
         },
         setChanResults(state, json) {
@@ -61,8 +50,7 @@ export const messages = {
                     },
                     //allowedIframeHostnames: ['www.youtube.com']
                 });
-            });
-            state.progressCount = parseInt(state.filter.offset) + json.length;
+            });            
             state.results = [...state.results, ...json];
         },
         GETVOICES: (state, payload) => {
@@ -83,15 +71,15 @@ export const messages = {
         updatetags(state, tagval) {
             state.filter.tags = tagval
         },
-        // if payload string not Empty searchSpa & state.filter.chanId set
+        // if payload string empty then a search performed else channels listed and search filters reset
         clearsearch(state, payload) {
             state.filter.offset = 0
             state.results = []
             if (payload) {
+                state.filter.search = ""
                 state.filter.searchstr = ""
-                state.filter.tags = ""
-                state.searchSpa = false,
-                state.filter.chanId = payload
+                state.filter.tags = ""                
+                state.searchSpa = payload
             }
         },
         increment(state) {
@@ -136,7 +124,13 @@ export const messages = {
                     // need to check redundancy of reject()
                     reject()
                 })
-        }, 
+        },
+        chanSearch: async  (context, payload)  =>  {
+            var url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + context.state.searchSpa + `&offset=` + context.state.filter.offset
+            var data = await axios.get(url)
+            console.log("data.data", data.data)
+            context.commit('setChanResults', data.data)
+        },
         PLAY: async (context, payload) => {
             const url = `${window.location.protocol}//${window.location.host}/api/play`
 
@@ -168,12 +162,6 @@ export const messages = {
             var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
-        },
-        chanSearch: async  (context, payload)  =>  {
-            var url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + context.state.filter.chanId + `&offset=` + context.state.filter.offset
-            var data = await axios.get(url)
-            console.log("data.data", data.data)
-            context.commit('setChanResults', data.data)
         }
     }
 }
