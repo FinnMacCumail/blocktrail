@@ -11,7 +11,8 @@ export const messages = {
             search: "",
             searchstr: "",
             tags: "",
-            offset: 0
+            offset: 0,
+            chanId: 0
         },
         results: [],
         // need to check if below property is redudant!
@@ -21,7 +22,8 @@ export const messages = {
         chanSelectValues: [],
         //chanDisplayValues: ["Love", "Adverts", "Tales", "Hello World", "Memorials", "Poetry", "Shout Out", "Faith"],
         chanDisplayValues: [],
-        searchSpa: "",
+        channels: [],
+        searchSpa: true,
         language: lang.countries.map(a => a.Language),
         displayName: lang.countries.map(a => a.DisplayName),
         countryCode: lang.countries.map(a => a.CountryCode)
@@ -36,7 +38,7 @@ export const messages = {
     },
     mutations: {
         setResults(state, json) {
-            state.searchSpa = ""
+            state.searchSpa = true
             json.forEach(obj => {
                 obj.expanded = false;
                 obj.displayData = obj.utf8_data;
@@ -49,6 +51,7 @@ export const messages = {
             state.results = [...state.results, ...json];
         },
         setChanResults(state, json) {
+            console.log("json ", json)
             json.forEach(obj => {
                 obj.expanded = false
                 obj.displayData = sanitize(obj.SSML, {
@@ -65,8 +68,13 @@ export const messages = {
         GETVOICES: (state, payload) => {
             state.aws = payload
         },
-        Getchannels: (state, payload) => {
-            state.chanDisplayValues = payload
+        getchannels: (state, payload) => {
+            state.channels = payload.map((a) => ({
+                TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                    return c.toUpperCase();
+                }),
+                TagGroupID: a.TagGroupID,
+            }));
         },
         updatesearch(state, searchval) {
             state.filter.searchstr = searchval
@@ -75,15 +83,15 @@ export const messages = {
         updatetags(state, tagval) {
             state.filter.tags = tagval
         },
-        // if payload string not Empty searchSpa set with chan string
+        // if payload string not Empty searchSpa & state.filter.chanId set
         clearsearch(state, payload) {
             state.filter.offset = 0
             state.results = []
-            state.searchSpa = ""
             if (payload) {
                 state.filter.searchstr = ""
                 state.filter.tags = ""
-                state.searchSpa = payload
+                state.searchSpa = false,
+                state.filter.chanId = payload
             }
         },
         increment(state) {
@@ -107,10 +115,8 @@ export const messages = {
     },
 
     actions: {
-        callurl(context) {
-            let url = ``
-            if (context.state.searchSpa === "") {
-                url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(context.state.filter)}`;
+        callurl(context) {            
+              var url = `${window.location.protocol}//${window.location.host}/api/datatables/search?${Qs.stringify(context.state.filter)}`;
                 return new Promise((resolve) => {
                     // fetch(url, { method: 'get', headers: getAuthHeaders() })
                     fetch(url, {
@@ -130,34 +136,7 @@ export const messages = {
                     // need to check redundancy of reject()
                     reject()
                 })
-            }
-            else {
-                var pos = context.state.searchSpa
-                var arrpos = context.state.chanDisplayValues.indexOf(pos)
-                //var arrpos = context.state.chanDisplayValues.indexOf(payload)
-                var taggroupid = arrpos + 1
-                url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + taggroupid + `&offset=` + context.state.filter.offset
-                return new Promise((resolve) => {
-                    // fetch(url, { method: 'get', headers: getAuthHeaders() })
-                    fetch(url, {
-                        method: "get",
-                        headers: new Headers({
-                            "Content-Type": "application/json",
-                            Accept: "application/json"
-                        })
-                    })
-                        //
-                        .then(res => res.json())
-                        .then(response => {
-                            context.commit('setChanResults', response);
-                        });
-                    resolve()
-                }).catch(reject => {
-                    reject()
-                    // need to check redundancy of reject()
-                })
-            }
-        },
+        }, 
         PLAY: async (context, payload) => {
             const url = `${window.location.protocol}//${window.location.host}/api/play`
 
@@ -188,10 +167,13 @@ export const messages = {
         Getchannels: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
             var data = await axios.get(url)
-            let result = data.data.map(a => a.TagName.replace('-', ' ').replace(/\b\w/g, function (c) {
-                return c.toUpperCase();
-            }));
-            context.commit('Getchannels', result)
+            context.commit('getchannels', data.data)
+        },
+        chanSearch: async  (context, payload)  =>  {
+            var url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + context.state.filter.chanId + `&offset=` + context.state.filter.offset
+            var data = await axios.get(url)
+            console.log("data.data", data.data)
+            context.commit('setChanResults', data.data)
         }
     }
 }

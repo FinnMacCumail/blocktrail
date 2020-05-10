@@ -10,7 +10,7 @@
         :value="selectValue"
         :key="index"
         :selected="selectValue === chanid"
-        >{{ displayValues[index] }}</option
+        >{{ getdisplayvalues[index] }}</option
       >
     </select>
     <div v-if="this.error" class="triangle-border top">
@@ -20,19 +20,18 @@
 </template>
 
 <script>
-// This is the Child of Users
 
 export default {
   name: "selectChannel",
   data() {
     return {      
       displayValues: this.$store.state.messages.chanDisplayValues,
-      selectValue: "",
+      selectValue: 1,
     };
   },
   props: {
     selectedUserRating: {
-      type: String,
+      type: Number,
       required: false,
     },
     error: {
@@ -47,16 +46,15 @@ export default {
       return this.selectValue;
     },
     getSelectValues() {
-      return this.displayValues.map((a) =>
-        a.replace(" ", "-").replace(/\b\w/g, function(c) {
-          return c.toLowerCase();
-        })
-      );
+      return this.$store.state.messages.channels.map(a => a.TagGroupID)
     },
+    getdisplayvalues() {
+      return this.$store.state.messages.channels.map(a => a.TagName)      
+    }
   },
   methods: {
     onChange(value) {
-      this.$parent.$emit("ratingUpdated", value);
+      this.$parent.$emit("ratingUpdated", parseInt(value));
     },
   },
 };

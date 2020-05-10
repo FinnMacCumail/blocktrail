@@ -80,7 +80,7 @@
               > <font-awesome-icon icon="info-circle" aria-hidden="true" class="mr" /></a>
           </h4>
           <selectchannel
-            :selectedUserRating="Polly.TagName"
+            :selectedUserRating="Polly.ChanId"
             :error="error"
           ></selectchannel>
         </div>

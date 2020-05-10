@@ -8,11 +8,6 @@
             </p>
             <span v-if="result.MID" >
             <font-awesome-icon icon="volume-up" v-on:click="play(result)" class="fa-lg vol" />
-          <!-- <i
-            class="fa fa-volume-up fa-lg vol" 
-            aria-hidden="true"
-            v-on:click="play(result)" 
-          ></i> -->
         </span>
         </div>
       </div>
@@ -22,8 +17,8 @@
         <font-awesome-icon icon="info-circle" aria-hidden="true" />
         </a>       
         </span>
-        <span v-if="result.TagName" class="ml-auto ddbclink">
-           <span @click="callSwap(presentchannelname)" class="sh"> {{ presentchannelname }}</span> 
+        <span v-if="result.ChanId" class="ml-auto ddbclink">         
+          <span @click="callSwap" class="sh"> {{ presentchannelname }}</span> 
            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels">
            <font-awesome-icon icon="info-circle" aria-hidden="true" />
            </a></span>
@@ -92,13 +87,7 @@ export default {
       return this.isSelected === this.resultdata.transaction_hash;
     },
     presentchannelname() {
-      if(this.result.TagName) {
-        var temp = this.result.TagName.replace("-", " ")
-        return temp.replace(/\w\S*/g, function(txt){return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()})
-      }
-      else {
-        return ""
-      }
+      return this.result.ChanId ? this.$store.state.messages.channels.find(a => a.TagGroupID === this.result.ChanId).TagName : ""
     },
     removeTagcommas() {
       return this.result.tags.replace(/^,|,$/g,'')
@@ -137,7 +126,7 @@ export default {
       }
     },
     changeDisplayedRating(val) {
-      this.result.TagName = val
+      this.result.ChanId = val
       this.error = false
     },
     changeVoiceId(val) {
@@ -156,9 +145,9 @@ export default {
 
      this.$emit("selected", this.resultdata.transaction_hash);
     },
-    callSwap(chan) {
-      this.$store.commit('messages/clearsearch',chan)
-      this.$store.dispatch('messages/callurl')
+    callSwap() {
+      this.$store.commit('messages/clearsearch',this.result.ChanId)
+      this.$store.dispatch('messages/chanSearch')
     },
     transactionpanel() {
       if(this.transactionShow) {

@@ -29,7 +29,7 @@ export default {
           this.$store.dispatch('messages/callurl')  
          }
          else {
-           this.$store.dispatch('messages/callurl')
+           this.$store.dispatch('messages/chanSearch', this.$store.state.messages.filter.ChanId)
          }
         }
       };
