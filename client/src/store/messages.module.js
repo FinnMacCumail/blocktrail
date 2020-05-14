@@ -1,4 +1,3 @@
-//Vue.use(Vuex)
 import axios from 'axios'
 const Qs = require("qs");
 const sanitize = require('sanitize-html')
@@ -30,11 +29,7 @@ export const messages = {
         setResults(state, json) {
             state.searchSpa = 0
             json.forEach(obj => {
-                obj.expanded = false;
                 obj.displayData = obj.utf8_data;
-                if (obj.format) {
-                    formatUTF8(obj);
-                }
                 obj.tags = decodeTagString(obj.tags);
             });            
             state.results = [...state.results, ...json];
@@ -134,9 +129,15 @@ export const messages = {
         PLAY: async (context, payload) => {
             const url = `${window.location.protocol}//${window.location.host}/api/play`
 
+            const ssml = payload.SSML ? payload.SSML : "<speak>" + payload.displayData + "</speak>"
+            let stripval = ssml.split('').filter(function (x) {
+                	var n = x.charCodeAt(0);            
+                	return 31 < n;
+                }).join('');
+
             const body = {
                 voicedId: payload.VoiceId.replace(/[\u0300-\u036f]/g, ""),
-                data: payload.SSML ? payload.SSML : "<speak>" + payload.displayData + "</speak>"
+                data: stripval
             };
 
             let { data } = await axios.post(url, JSON.stringify(body), {
@@ -147,11 +148,15 @@ export const messages = {
             })
             context.commit('PLAY', data)
         },
-        SAVE: async ({ state, dispatch }, payload) => {
-            const tagurl = `${window.location.protocol}//${window.location.host}/api/savetags`
+        update: async ({ state, dispatch }, payload) => {
+            const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
             await axios.post(tagurl, payload)
             //call to savetags is made but no mutation of state?
             // need to investigate how saved state is reflected in UI?
+        },
+        insert: async (context, payload) => {
+            const tagurl = `${window.location.protocol}//${window.location.host}/api/inserttts`
+            await axios.post(tagurl, payload)
         },
         GETVOICES: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
@@ -174,18 +179,6 @@ function encodeHexString(string) {
     return encoded;
 }
 
-function formatUTF8(result) {
-    if (result.displayData.length < 20) return;
-    if (result.format) {
-        let formatted = "";
-        for (let i = 0; i < result.displayData.length; i += 20) {
-            formatted += `${result.displayData.slice(i, i + 20)}\n`;
-        }
-        result.displayData = formatted;
-    }
-}
-
-
 function decodeTagString(string) {
     return string
         .split(",") // replace ','
@@ -193,26 +186,3 @@ function decodeTagString(string) {
         .replace(/^, /, "") // remove leading ', '
         .replace(/, $/, ""); // remove trailing ', '
 }
-
-
-// function encodeTagsString(tags) {
-//   return `,${tags
-//       .split(",")
-//       .map(x => x.trim())
-//       .filter(x => x != "")
-//       .join(",")},`;
-// }
-
-// function hex_to_ascii(str1) {
-//   const hex = str1.toString();
-//   let str = "";
-//   for (let n = 0; n < hex.length; n += 2) {
-//     str += String.fromCharCode(parseInt(hex.substr(n, 2), 16));
-//   }
-//   return str;
-// }
-
-
-// function commaFormatNumber(x) {
-//   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-// }
