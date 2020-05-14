@@ -34,16 +34,6 @@
     </div>
 
     <div class="start-page">
-      <div
-        contenteditable="true"
-        class="editor butmob"
-        :ref="'vueeditor' + Polly.id + '-' + Polly.db"
-        v-html="content()"
-      ></div>
-      <div class="output-wrapper" v-if="this.showSSML">
-        <div class="output">{{ this.Polly.SSML }}</div>
-      </div>
-
       <div class="row butmob">
         <div class="col-sm d-flex justify-content-between">
           <button class="buttons green" @click="sendSsml" id="myButton">
@@ -77,7 +67,12 @@
               data-trigger="focus"
               title="DDBC Channels"
               data-content="Select a Channel from the list below to associate the saved message with a DDBC Channel"
-              > <font-awesome-icon icon="info-circle" aria-hidden="true" class="mr" /></a>
+            >
+              <font-awesome-icon
+                icon="info-circle"
+                aria-hidden="true"
+                class="mr"
+            /></a>
           </h4>
           <selectchannel
             :selectedUserRating="Polly.ChanId"
@@ -101,7 +96,6 @@ import $ from "jquery";
 
 export default {
   name: "Polly",
-  //props: ["result"],
   props: {
     Polly: Object,
     error: {
@@ -109,14 +103,14 @@ export default {
     },
   },
   data() {
-    return {     
+    return {
+      // array that holds list of possible aws values for each country
       secondarySelectValues: [],
-      LanguageName: "",
       annotationValue: "",
+      // v-model that holds voice selection
       VoiceSelect: this.Polly.VoiceId,
-      showSSML: false,
-      htmlSSML: "",
-      countryCode: ""
+      // v-model that holds country selection
+      countryCode: "",
     };
   },
   components: {
@@ -124,11 +118,11 @@ export default {
   },
   computed: {
     getcountryCode() {
-      return this.$store.state.messages.countryCode
+      return this.$store.state.messages.countryCode;
     },
     getdisplay() {
-      return this.$store.state.messages.displayName
-    }
+      return this.$store.state.messages.displayName;
+    },
   },
   methods: {
     getawsvoices() {
@@ -171,27 +165,51 @@ export default {
       this.$emit("voiceUpdated", this.VoiceSelect);
     },
     sendSsml() {
-      //this.$emit('playmessage',this.Polly)
       this.$store.dispatch("messages/PLAY", this.Polly);
     },
     save() {
-      this.geteditcontent();
-      this.$emit("changessml", this.parseSsml(this.htmlSSML));
-      this.$emit("sendresult");
-    },
-    content() {
-      //  the content editor is loaded with v-html data from this.htmlSSML
-      var html = "";
-      html += this.htmlSSML;
-      return this.$sanitize(html);
-      //return html
-    },
-    geteditcontent() {
-      let db = this.Polly.db;
-      let id = this.Polly.id;
-      let edref = "vueeditor" + id + "-" + db;
-      this.htmlSSML = "<speak>" + this.$refs[edref].innerHTML + "</speak>";
-      //return this.$refs[edref].innerHTML
+      const ssml = this.Polly.SSML
+        ? this.Polly.SSML
+        : "<speak>" + this.Polly.displayData + "</speak>";
+      let stripval = ssml
+        .split("")
+        .filter(function(x) {
+          var n = x.charCodeAt(0);
+          return 31 < n;
+        })
+        .join("");
+
+      if (this.Polly.ChanId) {
+        if (this.Polly.MID == null) {
+          let params = {
+            ChanId: this.Polly.ChanId,
+            Db: this.Polly.db,
+            Id: this.Polly.id,
+            Ssml: stripval,
+            VoiceId: this.Polly.VoiceId,
+            Annotation: this.Polly.annotation,
+          };
+
+          this.$store.dispatch("messages/insert", params);
+          
+        } else {
+          let params = {
+            ChanId: this.Polly.ChanId,
+            Db: this.Polly.db,
+            Id: this.Polly.id,
+            Ssml: stripval,
+            VoiceId: this.Polly.VoiceId,
+            Mid: this.Polly.MID,
+            Annotation: this.Polly.annotation,
+          };
+
+          this.$store.dispatch("messages/update", params);
+        }
+
+        this.$parent.$emit("selected", null);
+      } else {
+        this.error = true;
+      }
     },
     annotationchange() {
       this.$emit("annotationupdate", this.annotationValue);
@@ -199,12 +217,6 @@ export default {
   },
   created() {
     this.annotationValue = this.Polly.annotation;
-
-    if (this.Polly.SSML) {
-      this.htmlSSML = "<speak>" + this.Polly.SSML + "</speak>";
-    } else {
-      this.htmlSSML = "<speak><p>" + this.Polly.displayData + "</p></speak>";
-    }
   },
   mounted() {
     $(function() {
