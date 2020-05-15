@@ -35,7 +35,6 @@ export const messages = {
             state.results = [...state.results, ...json];
         },
         setChanResults(state, json) {
-            console.log("json ", json)
             json.forEach(obj => {
                 obj.expanded = false
                 obj.displayData = sanitize(obj.SSML, {
@@ -120,20 +119,16 @@ export const messages = {
                     reject()
                 })
         },
-        chanSearch: async  (context, payload)  =>  {
+        chanSearch: async  (context)  =>  {
             var url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + context.state.searchSpa + `&offset=` + context.state.filter.offset
             var data = await axios.get(url)
-            console.log("data.data", data.data)
             context.commit('setChanResults', data.data)
         },
         PLAY: async (context, payload) => {
             const url = `${window.location.protocol}//${window.location.host}/api/play`
 
             const ssml = payload.SSML ? payload.SSML : "<speak>" + payload.displayData + "</speak>"
-            let stripval = ssml.split('').filter(function (x) {
-                	var n = x.charCodeAt(0);            
-                	return 31 < n;
-                }).join('');
+            let stripval = ssml.split('').filter(x => 31 < x.charCodeAt(0)).join('');
 
             const body = {
                 voicedId: payload.VoiceId.replace(/[\u0300-\u036f]/g, ""),
@@ -148,7 +143,7 @@ export const messages = {
             })
             context.commit('PLAY', data)
         },
-        update: async ({ state, dispatch }, payload) => {
+        update: async (payload) => {
             const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
             await axios.post(tagurl, payload)
             //call to savetags is made but no mutation of state?
