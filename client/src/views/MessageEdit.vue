@@ -5,23 +5,21 @@
       ><font-awesome-icon icon="window-close" aria-hidden="true" class="faicon float-right"
     /></router-link>
     
+    <p>{{ result.utf8_data }}</p> 
     
-      <Polly
-        v-bind:Polly="result"
-        v-on:ratingUpdated="changeDisplayedRating"
-        v-on:voiceUpdated="changeVoiceId"
-        v-on:sendresult="sendresult"
-        v-on:changessml="updatessml"
-        v-on:playmessage="play"
-        :error="error"
-        v-on:annotationupdate="annotationchange($event)" class="rl"
-      ></Polly>
+     <Polly
+            v-bind:Polly="result"
+            v-on:ratingUpdated="changeDisplayedRating"
+            v-on:voiceUpdated="changeVoiceId"
+            v-on:playmessage="play"
+            :error="error"
+            v-on:annotationupdate="annotationchange($event)"
+          ></Polly>
     </div>
   </div>
 </template>
 
 <script>
-//import db from "@/db.js";
 import Polly from "@/components/Polly.vue";
 
 export default {
@@ -39,27 +37,6 @@ export default {
   },
   components: {
     Polly,
-  },
-  computed: {
-    presentchannelname() {
-      if (this.result.TagName) {
-        var temp = this.result.TagName.replace("-", " ");
-        return temp.replace(/\w\S*/g, function(txt) {
-          return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
-        });
-      } else {
-        return "";
-      }
-    },
-    removeTagcommas() {
-      return this.result.tags.replace(/^,|,$/g, "");
-    },
-    viewTransaction() {
-      return this.transactionShow;
-    },
-    blockchaininfo() {
-      return "https://blockchain.info/tx/" + this.result.transaction_hash;
-    },
   },
   methods: {
     play(result) {
@@ -86,14 +63,13 @@ export default {
       }
     },
     changeDisplayedRating(val) {
-      this.result.TagName = val;
+       this.result.ChanId = val;
+       // emit event from select channel change emit 'ratingUpdated' to BoardAdmin parent
+       this.$emit("changechannel", val)
       this.error = false;
     },
     changeVoiceId(val) {
       this.result.VoiceId = val;
-    },
-    updatessml(val) {
-      this.result.SSML = val;
     },
     annotationchange(val) {
       this.result.annotation = val;
@@ -104,18 +80,7 @@ export default {
       }
 
       this.$emit("selected", this.resultdata.transaction_hash);
-    },
-    callSwap(chan) {
-      this.$store.commit("messages/clearsearch", chan);
-      this.$store.dispatch("messages/callurl");
-    },
-    transactionpanel() {
-      if (this.transactionShow) {
-        this.transactionShow = false;
-      } else {
-        this.transactionShow = true;
-      }
-    },
+    }
   },
 };
 </script>

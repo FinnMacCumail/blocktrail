@@ -143,7 +143,7 @@ export const messages = {
             })
             context.commit('PLAY', data)
         },
-        update: async (payload) => {
+        update: async (context, payload) => {
             const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
             await axios.post(tagurl, payload)
             //call to savetags is made but no mutation of state?

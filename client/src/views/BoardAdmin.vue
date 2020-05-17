@@ -37,7 +37,7 @@
                 <td>
                   <button
                     class="buttons red pull-right"
-                    @click="sendSsml(vals.MID)"
+                    @click="sendSsml(vals)"
                   >
                     PLAY
                   </button>
@@ -67,15 +67,13 @@
 
       <div v-if="showModal" class="modal-route">
       <div class="modal-content">
-        <router-view></router-view>
+        <router-view @selected="handleSelected($event)" @changechannel="changechannel"></router-view>
       </div>
     </div>
-
   </div>
 </template>
 
 <script>
-import UserService from "../services/user.service";
 import Navigation from "@/views/Navigation";
 
 import "vue-select/dist/vue-select.css";
@@ -85,7 +83,7 @@ export default {
   watch: {
     $route: {
       immediate: true,
-      handler: function(newVal, oldVal) {
+      handler: function(newVal) {
         this.showModal = newVal.meta && newVal.meta.showModal;
       }
     }
@@ -94,11 +92,13 @@ export default {
     return {
       selected: { TagGroupID: "1", TagName: "Love" },
       showModal: false,
-      currentuser: this.$store.state.auth.user
+      currentuser: this.$store.state.auth.user,
+      // need to track channel change
+      changechan: 0
     };
   },
   mounted() {    
-    this.$store.dispatch("admin/getchannels");    
+    this.$store.dispatch("messages/Getchannels");    
   },
   beforeMount() {
     if (this.currentuser === null) {
@@ -119,25 +119,29 @@ export default {
       return this.selected;
     },
     channels() {
-      return this.$store.state.admin.channels;
+      return this.$store.state.messages.channels;
     }
   },
   methods: {
     setSelected(value) {
       this.$store.dispatch("admin/getmessages", value.TagGroupID);
     },
-    sendSsml(val) {
-      this.$store.dispatch("admin/playmessage", val);
+    sendSsml(result) {
+      this.$store.dispatch("messages/PLAY", result);
     },
+    handleSelected(transaction_hash) { 
+      // handle the save event emitted, get the new set of mesasges and refresh by calling path route
+      this.$store.dispatch("admin/getmessages", this.changechan);
+      this.$router.push("/admin")   
+    },
+    changechannel(val) {
+      // handle the changechannel event from Polly ratingUpdated emit  and set data changechan property
+      this.changechan = val
+    }
   },
   created() {
     try {    
     this.$store.dispatch('messages/GETVOICES')    
-    } catch (err) {
-      this.error = err
-    }
-    try {    
-    this.$store.dispatch('messages/Getchannels')    
     } catch (err) {
       this.error = err
     }
