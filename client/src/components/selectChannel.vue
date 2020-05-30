@@ -44,11 +44,12 @@ export default {
     chanid() {
       return this.selectValue;
     },
-    getSelectValues() {
-      return this.$store.state.messages.channels.map(a => a.TagGroupID)
+    // check route get values from messages or admin store
+    getSelectValues() {      
+       return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) : this.$store.state.admin.channels.map(a => a.TagGroupID)
     },
     getdisplayvalues() {
-      return this.$store.state.messages.channels.map(a => a.TagName)      
+      return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : this.$store.state.admin.channels.map(a => a.TagName)
     }
   },
   methods: {
