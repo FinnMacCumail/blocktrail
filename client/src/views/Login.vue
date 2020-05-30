@@ -1,4 +1,5 @@
 <template>
+<div class="container">
   <div class="col-md-12">
   <Navigation></Navigation>
     <div class="card card-container">
@@ -49,6 +50,7 @@
         </div>
       </form>
     </div>
+  </div>
   </div>
 </template>
 
