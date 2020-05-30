@@ -1,19 +1,19 @@
 <template>
   <div class="container">
-    <Navigation></Navigation>
+    <Navigation></Navigation>    
     <div class="alert alert-dark profile-card">
       <div class="row gridbor">
         <div class="col-sm-8">
           <h2 style="font-size: 2rem;" class="rowtop text-left">
-            {{ title.TagName }}
+            {{ settitle() }}
           </h2>
         </div>
         <div class="col-sm-4">
           <v-select
             label="TagName"
-            v-model="selected"
+            @input="setActiveChannel"
             :options="channels"
-            @input="setSelected"
+            :value="$store.state.admin.activeChannel"
           ></v-select>
         </div>
       </div>
@@ -54,9 +54,7 @@
                   </router-link>
                 </td>
                 <td>
-                  <a href="#"
-                    ><font-awesome-icon icon="trash-alt" aria-hidden="true"
-                  /></a>
+                  <deletemodal :mid="vals.MID"></deletemodal>
                 </td>
               </tr>
             </tbody>
@@ -75,7 +73,7 @@
 
 <script>
 import Navigation from "@/views/Navigation";
-
+import deletemodal from "@/components/Modal"
 import "vue-select/dist/vue-select.css";
 
 export default {
@@ -90,15 +88,11 @@ export default {
   },
   data() {
     return {
-      selected: { TagGroupID: "1", TagName: "Love" },
       showModal: false,
       currentuser: this.$store.state.auth.user,
       // need to track channel change
       changechan: 0
     };
-  },
-  mounted() {    
-    this.$store.dispatch("messages/Getchannels");    
   },
   beforeMount() {
     if (this.currentuser === null) {
@@ -107,24 +101,24 @@ export default {
       this.$router.push("/profile");
     }
     this.$store.dispatch("admin/getmessages", "1");
+     
   },
   components: {
     Navigation: Navigation,
+    deletemodal : deletemodal
   },
   computed: {
     results() {
       return this.$store.state.admin.results;
     },
-    title() {
-      return this.selected;
-    },
     channels() {
-      return this.$store.state.messages.channels;
+      return this.$store.state.admin.channels;
     }
   },
   methods: {
-    setSelected(value) {
-      this.$store.dispatch("admin/getmessages", value.TagGroupID);
+    setActiveChannel(val) {
+      this.$store.commit('admin/setActiveChannel', val)
+      this.$store.dispatch("admin/getmessages", val.TagGroupID);
     },
     sendSsml(result) {
       this.$store.dispatch("messages/PLAY", result);
@@ -137,14 +131,20 @@ export default {
     changechannel(val) {
       // handle the changechannel event from Polly ratingUpdated emit  and set data changechan property
       this.changechan = val
+    },
+    settitle() {
+      return  this.$store.state.admin.title
     }
+   
   },
   created() {
     try {    
     this.$store.dispatch('messages/GETVOICES')    
+    this.$store.dispatch("admin/Getchannels");
     } catch (err) {
       this.error = err
     }
+     
   }
 };
 </script>
