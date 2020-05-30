@@ -1,4 +1,4 @@
-import Axios from "axios";
+import axios from "axios";
 import authHeader from '../services/auth-header';
 
 
@@ -6,19 +6,46 @@ export const admin = {
     namespaced: true,
     state: {
         results: [],
-        channels: []
+        channels: [],
+        activeChannel: null,
+        title: ''
     },
     actions: {
         // get tts messages on boardadmin load
         getmessages: async (context, mid) => {
             const url = 'https://localhost:8989/api/getmessagetts/' + mid
-            let data = await Axios.get(url, { headers: authHeader() })
+            let data = await axios.get(url, { headers: authHeader() })
             context.commit('getmessages', data.data)
+        },
+        deletetts: async (context, mid) => {
+            const url = 'https://localhost:8989/delpolly/' + mid
+            let data = await axios.get(url, { headers: authHeader() })
+        },
+        Getchannels: async (context) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
+            var data = await axios.get(url)
+            context.commit('getchannels', data.data)
         }
     },
     mutations: {
         getmessages: (state, payload) => {
             state.results = payload
+        },
+        getchannels: (state, payload) => {
+            state.channels = payload.map((a) => ({
+                TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                    return c.toUpperCase();
+                }),
+                TagGroupID: a.TagGroupID,
+            }));
+            state.activeChannel = state.channels.reduce(function(res, obj) {
+                return (obj.id < res.id) ? obj : res;
+            });
+            state.title = state.activeChannel.TagName
+        },
+        setActiveChannel(state, channel) {
+            state.activeChannel = channel
+            state.title = state.activeChannel.TagName
         }
     }
 };
