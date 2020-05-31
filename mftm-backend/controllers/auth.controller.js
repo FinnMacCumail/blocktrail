@@ -3,7 +3,7 @@ const fs = require('fs')
 var path = require('path');
 var pathToJson = path.resolve(__dirname, '../config.json');
 // Load config
-var config = fs.readFile(pathToJson , 'utf8', function (err, data) {
+var config = fs.readFile(pathToJson, 'utf8', function (err, data) {
   if (err) throw err;
   config = JSON.parse(data);
 });
@@ -11,13 +11,14 @@ var config = fs.readFile(pathToJson , 'utf8', function (err, data) {
 const User = db.user;
 const Role = db.role;
 
+const tagGroup  = db.tagGroup;
+
 const Op = db.Sequelize.Op;
 
 var jwt = require("jsonwebtoken");
 var bcrypt = require("bcryptjs");
 
 exports.signup = (req, res) => {
-  console.log("auth controller callback: " + req.body)
   // Save User to Database
   User.create({
     username: req.body.username,
@@ -94,3 +95,30 @@ exports.signin = (req, res) => {
       res.status(500).send({ message: err.message });
     });
 };
+
+// exports.getchannels = (req, res) => {
+//   // Find all users
+//   tagGroup.findAll().then(tags => {
+//     //console.log("All users:", JSON.stringify(tags, null, 4));
+//     console.log("All users:", tags);
+//     res.send("tags: ");
+//   });
+// };
+exports.getchannels = (req, res) => {
+  tagGroup.findAll().then(tags => {
+        // Send all Channels to Client
+        res.send(tags);
+      }).catch(err => {
+        res.status(500).send("Error -> " + err);
+      })
+};
+
+// // FETCH all Channels
+// exports.findAll = (req, res) => {
+//   tagGroup.findAll().then(tags => {
+//     // Send all Channels to Client
+//     res.send(tags);
+//   }).catch(err => {
+//     res.status(500).send("Error -> " + err);
+//   })
+// };
