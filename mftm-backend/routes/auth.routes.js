@@ -22,4 +22,7 @@ module.exports = function(app) {
   );
 
   app.post("/api/auth/signin", bodyParser.json(), controller.signin);
+
+// get list of channels for home ddl - possible DRY of app.get('/api/channels'... in user.routes.js
+  app.get("/api/test/channels", bodyParser.json(), controller.getchannels);
 };
