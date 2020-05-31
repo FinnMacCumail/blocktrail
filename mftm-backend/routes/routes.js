@@ -5,6 +5,9 @@ const mysql = require('mysql')
 const utils = require('../src/utils')
 const fs = require('fs')
 const path = require("path")
+
+const { authJwt } = require("../middleware");
+
 // LOAD config.js
 const config = JSON.parse(fs.readFileSync(path.resolve(__dirname,'../config.json'), 'utf8'))
 
@@ -22,6 +25,14 @@ const Polly = new AWS.Polly({
 	signatureVersion: 'v4',
 	region: 'us-east-1'
 })
+
+router.use(function(req, res, next) {
+    res.header(
+      "Access-Control-Allow-Headers",
+      "x-access-token, Origin, Content-Type, Accept"
+    );
+    next();
+  });
 
 // ------------------------ mftm code ------------------------------------------
 
@@ -407,16 +418,31 @@ router.get('/delpolly/:tmid', function (req, res) {
 
 	var query = utils.delpolly()
 	let results = utils.asyQuery(query, [parseInt(req.params.tmid)], dbPool)
+	res.send()
+})
 
-	results.then((rows) => {
-		let ch = rows[0][0]['@tagid := TTS_TAG.TAGID'];
-		var servResp = {};
-		servResp.success = true;
-		servResp.redirect = true;
-		servResp.redirectURL = "/datatables/showddbc.htm?channel=" + ch
-		res.send(servResp);
+
+
+// df - repeat of above code for new vue ui with jwt validation
+// delete above once tested
+router.get('/api/getmessages/:taggroupid', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), function (req, res) {
+
+	dbPool.getConnection((err, connection) => {
+		var query = utils.getTagSsml(connection, req.params.taggroupid)
+		connection.query(query, (error, results) => {
+			if (error) {
+				throw error
+				res.sendStaus(504)
+				connection.release()
+			} else {
+				connection.release()
+				console.log("messages" + results)
+				res.send(results)
+			}
+		})
 	})
 })
+
 
 
 module.exports = router
