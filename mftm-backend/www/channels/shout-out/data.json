@@ -1155,22 +1155,6 @@
 {
 
 
-"SSML": "<speak>the test</speak>",
-
-
-"VoiceId": "Emma",
-
-
-"MID": 507,
-
-
-"SORTID": 76
-
-},
-
-{
-
-
 "SSML": "<speak><p>HT敠*?#̼'!4V</p></speak>",
 
 
@@ -1395,22 +1379,6 @@
 {
 
 
-"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
-
-
-"VoiceId": "Russell",
-
-
-"MID": 9,
-
-
-"SORTID": 91
-
-},
-
-{
-
-
 "SSML": "<speak>                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
 
 
@@ -1421,6 +1389,54 @@
 
 
 "SORTID": 92
+
+},
+
+{
+
+
+"SSML": "<speak>the test</speak>",
+
+
+"VoiceId": "Zeina",
+
+
+"MID": 507,
+
+
+"SORTID": 94
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>testing</p></speak>",
+
+
+"VoiceId": "Zeina",
+
+
+"MID": 193,
+
+
+"SORTID": 95
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
+
+
+"VoiceId": "Joey",
+
+
+"MID": 9,
+
+
+"SORTID": 96
 
 }
 ]

@@ -3,23 +3,7 @@
 {
 
 
-"SSML": "<speak>                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
-
-
-"VoiceId": "Matthew",
-
-
-"MID": 16,
-
-
-"SORTID": 1
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>VICTOR SEBOROWSKI MARRIED TRACEY SOLOMON IN MILLFORD MI</p></speak>",
+"SSML": "<speak>                    <p>VICTOR SEBOROWSKI MARRIED TRACEY SOLOMON IN MILLFORD MI</p></speak>",
 
 
 "VoiceId": "Joey",
@@ -1894,7 +1878,7 @@
 "SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
 
 
-"VoiceId": "Russell",
+"VoiceId": "Joey",
 
 
 "MID": 9,
