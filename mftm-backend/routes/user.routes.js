@@ -1,5 +1,6 @@
 const { authJwt } = require("../middleware");
 const controller = require("../controllers/user.controller");
+const admincontroller = require("../controllers/admin.controller");
 
 module.exports = function(app) {
   app.use(function(req, res, next) {
@@ -26,7 +27,23 @@ module.exports = function(app) {
 
   app.get(
     "/api/test/admin",
-    [authJwt.verifyToken, authJwt.isAdmin],
+    [authJwt.verifyToken, authJwt.isModeratorOrAdmin],
     controller.adminBoard
   );
+
+   // Create a new Customer
+   app.post('/api/addchannel',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.create);
+
+   // Retrieve a single Customer by Id
+   app.get('/api/channel/:channelId',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.findById);
+ 
+   // Update a Customer with Id
+   app.put('/api/channel/:channelId',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.update);
+
+   // Delete a Customer with Id
+   app.delete('/api/channel/:channelId',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.delete);
+
+  // Get tts messages for admin
+   app.get('/api/getmessagetts/:chanid', admincontroller.getMessageTts);
+
 };
