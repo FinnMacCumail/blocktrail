@@ -6,6 +6,11 @@ module.exports = (sequelize, Sequelize) => {
           },
           TagName: {
             type: Sequelize.STRING
+          },
+          Active: {
+            type: Sequelize.BOOLEAN,
+            allowNull: false,
+            defaultValue: false
           }
     },{
       tableName: 'TagGroup',
