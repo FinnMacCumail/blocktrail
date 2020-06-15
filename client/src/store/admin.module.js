@@ -25,6 +25,12 @@ export const admin = {
             var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
+        },
+        updateActiveChannel: async (context, update) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/updateactivechannel`
+            const { TagGroupID, Active } = update
+            axios.post(url, { TagGroupID: TagGroupID, Active:Active }, { headers: authHeader() })
+            context.commit('updateActive', update)
         }
     },
     mutations: {
@@ -37,6 +43,7 @@ export const admin = {
                     return c.toUpperCase();
                 }),
                 TagGroupID: a.TagGroupID,
+                Active: a.Active
             }));
             state.activeChannel = state.channels.reduce(function(res, obj) {
                 return (obj.id < res.id) ? obj : res;
@@ -46,6 +53,9 @@ export const admin = {
         setActiveChannel(state, channel) {
             state.activeChannel = channel
             state.title = state.activeChannel.TagName
+        },
+        updateActive(state, payload) {
+            state.channels = [...state.channels.map(item => item.TagGroupID !== payload.TagGroupID ? item : {...item, ...payload})]
         }
     }
 };
