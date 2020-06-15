@@ -1,6 +1,7 @@
 const { authJwt } = require("../middleware");
 const controller = require("../controllers/user.controller");
 const admincontroller = require("../controllers/admin.controller");
+const bodyParser = require('body-parser')
 
 module.exports = function(app) {
   app.use(function(req, res, next) {
@@ -45,5 +46,7 @@ module.exports = function(app) {
 
   // Get tts messages for admin
    app.get('/api/getmessagetts/:chanid', admincontroller.getMessageTts);
+
+   app.post('/api/updateactivechannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateActiveChannel);
 
 };
