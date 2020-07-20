@@ -43,8 +43,6 @@ exports.findById = (req, res) => {
  
 // Update a Channel
 exports.update = (req, res) => {
-  var channel = req.body;
-  const id = req.params.channelId;
   tagGroup.update( { TagName: req.body.name }, 
             { where: {id: req.params.channelId} }
            ).then(() => {
