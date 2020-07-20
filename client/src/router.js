@@ -24,10 +24,6 @@ export const router = new Router({
       component: Login
     },
     {
-      path: '/register',
-      component: Register
-    },
-    {
       path: '/profile',
       name: 'profile',
       // lazy-loaded
@@ -60,12 +56,17 @@ export const router = new Router({
       name: 'user',
       // lazy-loaded
       component: () => import('./views/BoardUser.vue')
+    },
+    {
+      // redirect to homepage all other routes
+      path: '*',
+      redirect: '/'
     }
   ]
 });
 
 router.beforeEach((to, from, next) => {
-  const publicPages = ['/login', '/register', '/home', '/'];
+  const publicPages = ['/login', '/home', '/'];
   const authRequired = !publicPages.includes(to.path);
   const loggedIn = localStorage.getItem('user');
 

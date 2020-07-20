@@ -25,14 +25,15 @@ export const auth = {
             AuthService.logout();
             commit('logout');
         },
-        register({ commit }, user) {
+        register(context, user) {
             return AuthService.register(user).then(
                 response => {
-                    commit('registerSuccess');
-                    return Promise.resolve(response.data);
+                    context.commit('registerSuccess');
+                    context.dispatch("admin/getusers", null, {root: true} )
+                    return Promise.resolve(response.data)
                 },
                 error => {
-                    commit('registerFailure');
+                    context.commit('registerFailure');
                     return Promise.reject(error);
                 }
             );
