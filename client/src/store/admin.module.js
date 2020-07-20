@@ -8,7 +8,8 @@ export const admin = {
         results: [],
         channels: [],
         activeChannel: null,
-        title: ''
+        title: '',
+        users: []
     },
     actions: {
         // get tts messages on boardadmin load
@@ -29,8 +30,32 @@ export const admin = {
         updateActiveChannel: async (context, update) => {
             var url = `${window.location.protocol}//${window.location.host}/api/updateactivechannel`
             const { TagGroupID, Active } = update
-            axios.post(url, { TagGroupID: TagGroupID, Active:Active }, { headers: authHeader() })
+            axios.post(url, { TagGroupID: TagGroupID, Active: Active }, { headers: authHeader() })
             context.commit('updateActive', update)
+        },
+        getusers: async (context) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/getusers`
+            let data = await axios.get(url, { headers: authHeader() })
+            //console.log("getusers: " + JSON.parse(data))
+            context.commit('getusers', data)
+        },
+        deleteuser: async (context, id) => {
+            const url = `${window.location.protocol}//${window.location.host}/api/deleteuser/` + id
+            let data = await axios.get(url, { headers: authHeader() })
+            context.dispatch("getusers")
+        },
+        edituser: async (context, update) => {
+            const { email, id, username, roles } = update
+            //console.log("user: " + email, roles)
+            var url = `${window.location.protocol}//${window.location.host}/api/updateuser`
+            await axios.post(url, { id: id, email: email, username: username, roles: roles }, { headers: authHeader() }).then(
+                response => { 
+                    return Promise.resolve(response)
+                },
+                error => {
+                    //context.commit('registerFailure');
+                    return Promise.reject(error);
+                })
         }
     },
     mutations: {
@@ -45,7 +70,7 @@ export const admin = {
                 TagGroupID: a.TagGroupID,
                 Active: a.Active
             }));
-            state.activeChannel = state.channels.reduce(function(res, obj) {
+            state.activeChannel = state.channels.reduce(function (res, obj) {
                 return (obj.id < res.id) ? obj : res;
             });
             state.title = state.activeChannel.TagName
@@ -55,7 +80,12 @@ export const admin = {
             state.title = state.activeChannel.TagName
         },
         updateActive(state, payload) {
-            state.channels = [...state.channels.map(item => item.TagGroupID !== payload.TagGroupID ? item : {...item, ...payload})]
+            state.channels = [...state.channels.map(item => item.TagGroupID !== payload.TagGroupID ? item : { ...item, ...payload })]
+        },
+        getusers(state, payload) {
+            let userdata = payload.data.map(({ email, id, username, roles }) => ({ email, id, username, roles: roles.map((item) => item.name) }))
+            //console.log(userdata)
+            state.users = userdata
         }
     }
 };
