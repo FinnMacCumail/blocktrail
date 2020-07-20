@@ -20,10 +20,7 @@
         </li>
       </div>
 
-      <div class="navbar-nav ml-auto">
-        <li v-if="showAdminBoard" class="nav-item">
-          <a href="/register"><font-awesome-icon icon="user-plus" />Sign Up</a>
-        </li>
+      <div class="navbar-nav ml-auto">        
         <li v-if="!currentUser" class="nav-item">
           <router-link to="/login" class="nav-link">
             <font-awesome-icon icon="sign-in-alt" />Login
