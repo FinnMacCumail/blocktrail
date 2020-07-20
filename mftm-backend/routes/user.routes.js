@@ -49,4 +49,15 @@ module.exports = function(app) {
 
    app.post('/api/updateactivechannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateActiveChannel);
 
+  // admin edit - get users 
+   app.get('/api/getusers', admincontroller.getAllUsers);
+  
+  // admin - delete user
+  app.get('/api/deleteuser/:id', admincontroller.deleteuser)
+
+  // admin - get user by id
+  app.get('/api/getuser/:id', admincontroller.getUser)
+
+  // admin edit user
+  app.post("/api/updateuser", bodyParser.json(), admincontroller.updateuser);
 };
