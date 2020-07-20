@@ -1,6 +1,10 @@
 <template>
   <div class="container">
     <Navigation></Navigation>    
+
+    <getusers></getusers>
+    <registerModal></registerModal>
+
     <div class="alert alert-dark profile-card">
       <div class="row gridbor">
         <div class="col-sm-8">
@@ -73,7 +77,11 @@
 
 <script>
 import Navigation from "@/views/Navigation";
-import deletemodal from "@/components/Modal"
+import deletemodal from "@/components/DeleteModal"
+
+import getUsers from "@/components/GetUsers"
+import registerModal from "@/components/RegisterModal"
+
 import "vue-select/dist/vue-select.css";
 
 export default {
@@ -101,11 +109,13 @@ export default {
       this.$router.push("/profile");
     }
     this.$store.dispatch("admin/getmessages", "1");
-     
+
   },
   components: {
     Navigation: Navigation,
-    deletemodal : deletemodal
+    deletemodal : deletemodal,
+    getusers: getUsers,
+    registerModal: registerModal
   },
   computed: {
     results() {
