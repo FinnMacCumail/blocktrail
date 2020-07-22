@@ -2,7 +2,7 @@ module.exports = {
   HOST: "localhost",
   USER: "root",
   PASSWORD: "REDACTED_SET_IN_LOCAL_CONFIG",
-  DB: "messages_from_the_mines",
+  DB: "mftm-test",
   dialect: "mysql",
   pool: {
     max: 5,
