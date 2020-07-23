@@ -39,11 +39,26 @@ db.role.belongsToMany(db.user, {
   foreignKey: "roleId",
   otherKey: "userId"
 });
+
 db.user.belongsToMany(db.role, {
   through: "user_roles",
   foreignKey: "userId",
   otherKey: "roleId"
 });
+
+db.user.belongsToMany(db.tagGroup, {
+  as: 'User',
+  through: 'user_channel',
+  foreignKey: 'userId',
+  otherKey: 'channelId'
+});
+
+db.tagGroup.belongsToMany(db.user, {
+  as: 'Channel',
+  through: 'user_channel',
+  foreignKey: 'channelId',
+  otherKey: 'userId'
+})
 
 db.ROLES = ["user", "admin", "moderator"];
 
