@@ -2,7 +2,7 @@ import Vue from 'vue';
 import Router from 'vue-router';
 import Home from '@/components/Home.vue'
 import Login from './views/Login.vue';
-import Register from './views/Register.vue';
+
 import MessageEdit from './views/MessageEdit.vue'
 
 Vue.use(Router);
