@@ -33,6 +33,7 @@ db.sequelize = sequelize;
 db.user = require("../models/user.model.js")(sequelize, Sequelize);
 db.role = require("../models/role.model.js")(sequelize, Sequelize);
 db.tagGroup = require("../models/tagGroup.model")(sequelize, Sequelize);
+db.installation = require("../models/installation.model")(sequelize, Sequelize);
 
 db.role.belongsToMany(db.user, {
   through: "user_roles",
@@ -58,6 +59,14 @@ db.tagGroup.belongsToMany(db.user, {
   through: 'user_channel',
   foreignKey: 'channelId',
   otherKey: 'userId'
+})
+
+db.user.hasMany(db.installation, {as: "installations", foreignKey: "userId", onDelete: 'cascade'})
+db.installation.belongsTo(db.user, {
+  as: "user",
+  foreignKey: "userId",
+  onDelete: 'cascade',
+  foreignKey: { allowNull: false }
 })
 
 db.ROLES = ["user", "admin", "moderator"];
