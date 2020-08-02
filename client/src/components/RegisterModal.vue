@@ -63,11 +63,23 @@
               v-model="user.roles"
               multiple
               :options="ddbcroles"
+              @input="setInstallation"
             ></v-select>
           </div>
-
+      <div class="form-group card inst" v-if="isModbox">
+      <div class="panel panel-default">
+          <div class="panel-body"
+              v-for="(applicant, counter) in user.installation" v-bind:key="counter">
+                <span @click="deleteInstallation(counter)">x</span>
+                <label for="duration">{{counter+1}}. Installation title:</label>
+                <input type="text" v-model="applicant.title" required>
+                
+          </div>
+</div>
+          <button @click="addInstallation">Add another installation</button>
+      </div>
           <div class="form-group">
-            <button class="btn btn-primary btn-block">Sign Up</button>
+            <button class="btn btn-primary btn-block">Add User</button>
           </div>
         </div>
       </form>
@@ -83,7 +95,7 @@
   </div>
   </transition>
   <div class="alert alert-dark profile-card" v-if="!isOpen">
-    <a href="#" @click="isOpen = !isOpen;"><font-awesome-icon icon="user-plus" /> Create User</a>
+    <div class="cu" @click="isOpen = !isOpen;"><font-awesome-icon icon="user-plus" /> Create User</div>
   </div>
   </div>
 </template>
@@ -97,13 +109,14 @@ export default {
   name: "RegisterModal",
   data() {
     return {
-      user: new User("", "", "", ["user"]),
+      user: new User("", "", "", ["user"], [{title:""}]),
       submitted: false,
       successful: false,
       message: "",
       ddbcroles: ["user", "moderator", "admin"],
       currentuser: this.$store.state.auth.user,
-      isOpen: false
+      isOpen: false,
+      isModbox: false
     };
   },
   mounted() {
@@ -123,6 +136,8 @@ export default {
             (data) => {
               this.message = data.message;
               this.successful = true;
+              this.user = new User("", "", "", ["user"], [{title:""}]),
+              this.isModbox = false
             },
             (error) => {
               this.message =
@@ -135,12 +150,26 @@ export default {
         }
       });
     },
+    addInstallation(){
+      this.user.installation.push({title:""})
+    },
+    deleteInstallation(counter){
+      this.user.installation.splice(counter,1);
+    },
     closeUser() {
       this.submitted = false,
       this.successful = false,
       this.isOpen = false,
-      this.user = new User("", "", "", ["user"]),
+      this.user = new User("", "", "", ["user"], [{}]),
       this.message = ""
+    },
+    setInstallation(value) {
+     if(value.some(item => item === "moderator")) {
+       this.isModbox = true
+     }
+     else {
+       this.isModbox = false
+     }
     }
   }
 };
@@ -225,5 +254,32 @@ label {
   display: flex;
   align-items: right;
   justify-content: right;
+}
+
+span{
+  width: 30px;
+  float: right;
+  cursor: pointer;
+}
+span:hover{
+  color: brown;
+}
+
+.cu {
+  cursor: pointer;
+}
+.cu:hover {
+  color: #007bff;
+}
+
+.inst button {
+  font-size: 16px;
+ background: rgb(64, 179, 140);
+  padding: 0.4rem .4rem;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+ color:#fff;
 }
 </style>
