@@ -11,7 +11,9 @@ var config = fs.readFile(pathToJson, 'utf8', function (err, data) {
 const User = db.user;
 const Role = db.role;
 
-const tagGroup  = db.tagGroup;
+const installation = db.installation;
+
+const tagGroup = db.tagGroup;
 
 const Op = db.Sequelize.Op;
 
@@ -20,35 +22,81 @@ var bcrypt = require("bcryptjs");
 
 exports.signup = (req, res) => {
   // Save User to Database
-  User.create({
-    username: req.body.username,
-    email: req.body.email,
-    password: bcrypt.hashSync(req.body.password, 8)
-  })
-    .then(user => {
-      if (req.body.roles) {
-        Role.findAll({
-          where: {
-            name: {
-              [Op.or]: req.body.roles
-            }
-          }
-        }).then(roles => {
-          user.setRoles(roles).then(() => {
-            res.send({ message: "User registered successfully!" });
-          });
-        });
-      } else {
-        // user role = 1
-        user.setRoles([1]).then(() => {
-          res.send({ message: "User registered successfully!" });
-        });
+  // User.create({
+  //   username: req.body.username,
+  //   email: req.body.email,
+  //   password: bcrypt.hashSync(req.body.password, 8)
+  // })
+  //   .then(user => {
+  //     if (req.body.roles) {
+  //       Role.findAll({
+  //         where: {
+  //           name: {
+  //             [Op.or]: req.body.roles
+  //           }
+  //         }
+  //       }).then(roles => {
+  //         user.setRoles(roles).then(() => {
+  //           if (req.body.installation.every(item => item.title === "")) {
+  //             console.log("no")
+  //           }
+  //           else {
+  //             console.log("yes")
+  //             req.body.installation.forEach(item => {
+  //               console.log(item.title)
+  //               user.setInstallations(item.title)
+  //             });
+  //           }            
+  //         });
+  //       }).then(() => {res.send({ message: "User registered successfully!" });});
+  //     } else {
+  //       // user role = 1
+  //       user.setRoles([1]).then(() => {
+  //         res.send({ message: "User registered successfully!" });
+  //       });
+  //     }
+  //   })
+  //   .catch(err => {
+  //     res.status(500).send({ message: err.message });
+  //   });
+
+  addUsers(req, res)
+};
+
+
+async function addUsers(req, res) {
+
+  try {
+    let user1 = await User.create({
+      username: req.body.username,
+      email: req.body.email,
+      password: bcrypt.hashSync(req.body.password, 8)
+    });
+
+    let roles = await Role.findAll({
+      where: {
+        name: {
+          [Op.or]: req.body.roles
+        }
       }
     })
-    .catch(err => {
-      res.status(500).send({ message: err.message });
-    });
-};
+
+    await user1.setRoles(roles)
+
+    if (!req.body.installation.every(item => item.title === "")) {
+      req.body.installation.forEach(async item => {
+        //await user1.setInstallations(item.title)
+        await installation.create({ name: item.title, userId: user1.id })
+      });
+    }
+    res.send({ message: "User registered successfully!" });
+  }
+
+  catch (err) {
+    res.status(500).send({ message: err.message });
+  }
+
+}
 
 exports.signin = (req, res) => {
   User.findOne({
@@ -106,11 +154,11 @@ exports.signin = (req, res) => {
 // };
 exports.getchannels = (req, res) => {
   tagGroup.findAll().then(tags => {
-        // Send all Channels to Client
-        res.send(tags);
-      }).catch(err => {
-        res.status(500).send("Error -> " + err);
-      })
+    // Send all Channels to Client
+    res.send(tags);
+  }).catch(err => {
+    res.status(500).send("Error -> " + err);
+  })
 };
 
 // // FETCH all Channels
