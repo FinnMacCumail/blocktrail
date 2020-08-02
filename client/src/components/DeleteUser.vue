@@ -19,7 +19,7 @@
         </div>
       </div>
     </transition>
-    <a href="#"><font-awesome-icon icon="trash-alt" aria-hidden="true" @click="isOpen = !isOpen;" /></a>
+    <div class="cu"><font-awesome-icon icon="trash-alt" aria-hidden="true" @click="isOpen = !isOpen;" /></div>
   </div>
 </template>
 
@@ -84,4 +84,11 @@ export default {
   z-index: 999;
   transition: opacity 0.2s ease;
 } 
+
+.cu {
+  cursor: pointer;
+}
+.cu:hover {
+  color: #007bff;
+}
 </style>

@@ -67,7 +67,7 @@
   </div>
   </transition>
   <div v-if="!isOpen">
-    <a href="#" @click="getuser(id)"><font-awesome-icon icon="edit" aria-hidden="true"/></a>
+    <div class="cu" @click="getuser(id)"><font-awesome-icon icon="edit" aria-hidden="true"/></div>
   </div>
   </div>
 </template>
@@ -220,4 +220,11 @@ label {
   align-items: right;
   justify-content: right;
 }
+.cu {
+  cursor: pointer;
+}
+.cu:hover {
+  color: #007bff;
+}
+
 </style>
