@@ -10,6 +10,7 @@ const tagGroup = db.tagGroup;
 const user = db.user;
 const Role = db.role;
 const Op = db.Sequelize.Op;
+const installation = db.installation;
 
 exports.getMessageTts = (req, res) => {
   const chid = req.params.chanid;
@@ -42,6 +43,11 @@ exports.getAllUsers = (req, res) => {
         through: {
           attributes: ["name"]
         }
+      },
+      {
+        model: installation,
+        as: "installations",
+        attributes: ['name']
       }
     ]
   }).then(data => {
