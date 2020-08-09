@@ -21,48 +21,8 @@ var jwt = require("jsonwebtoken");
 var bcrypt = require("bcryptjs");
 
 exports.signup = (req, res) => {
-  // Save User to Database
-  // User.create({
-  //   username: req.body.username,
-  //   email: req.body.email,
-  //   password: bcrypt.hashSync(req.body.password, 8)
-  // })
-  //   .then(user => {
-  //     if (req.body.roles) {
-  //       Role.findAll({
-  //         where: {
-  //           name: {
-  //             [Op.or]: req.body.roles
-  //           }
-  //         }
-  //       }).then(roles => {
-  //         user.setRoles(roles).then(() => {
-  //           if (req.body.installation.every(item => item.title === "")) {
-  //             console.log("no")
-  //           }
-  //           else {
-  //             console.log("yes")
-  //             req.body.installation.forEach(item => {
-  //               console.log(item.title)
-  //               user.setInstallations(item.title)
-  //             });
-  //           }            
-  //         });
-  //       }).then(() => {res.send({ message: "User registered successfully!" });});
-  //     } else {
-  //       // user role = 1
-  //       user.setRoles([1]).then(() => {
-  //         res.send({ message: "User registered successfully!" });
-  //       });
-  //     }
-  //   })
-  //   .catch(err => {
-  //     res.status(500).send({ message: err.message });
-  //   });
-
   addUsers(req, res)
 };
-
 
 async function addUsers(req, res) {
 
@@ -83,10 +43,9 @@ async function addUsers(req, res) {
 
     await user1.setRoles(roles)
 
-    if (!req.body.installation.every(item => item.title === "")) {
+    if (!req.body.installation.every(item => item.name === "")) {
       req.body.installation.forEach(async item => {
-        //await user1.setInstallations(item.title)
-        await installation.create({ name: item.title, userId: user1.id })
+        await installation.create({ name: item.name, userId: user1.id })
       });
     }
     res.send({ message: "User registered successfully!" });
