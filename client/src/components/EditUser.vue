@@ -50,6 +50,19 @@
             ></v-select>
           </div>
 
+        <div class="form-group card inst" v-if="isModbox">
+      <div class="panel panel-default">
+          <div class="panel-body"
+              v-for="(applicant, counter) in user.installations" v-bind:key="counter">
+                <span @click="deleteInstallation(counter)">x</span>
+                <label for="duration">{{counter+1}}. Installation name:</label>
+                <input type="text" v-model="applicant.name" required>
+                
+          </div>
+</div>
+          <button @click="addInstallation">Add another installation</button>
+      </div>
+
           <div class="form-group">
             <button class="btn btn-primary btn-block">Save</button>
           </div>
@@ -93,7 +106,8 @@ export default {
       message: "",
       ddbcroles: ["user", "moderator", "admin"],
       currentuser: this.$store.state.auth.user,
-      isOpen: false
+      isOpen: false,
+      isModbox: false
     };
   },
   mounted() {
@@ -101,6 +115,24 @@ export default {
       this.$router.push("/profile");
     } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
       this.$router.push("/profile");
+    }
+  },
+  computed: {
+    foo() {
+      return this.user.roles;
+    }
+  },
+  watch: {
+   foo(value) {
+      if(value.some(item => item === "moderator")) {
+        this.isModbox = true
+        if(!this.user.installations.some(item => item.hasOwnProperty('name'))) {
+          this.user.installations.push({name:""})
+        }
+      }
+      else {
+        this.isModbox = false
+      }
     }
   },
   methods: {
@@ -130,6 +162,23 @@ export default {
       this.isOpen = false,
       this.message = ""
     },
+    addInstallation(){
+      this.user.installations.push({name:""})
+    },
+    deleteInstallation(counter){
+      this.user.installations.splice(counter,1);
+    },
+    setInstallation(value) {
+     if(value.some(item => item === "moderator")) {
+       this.isModbox = true
+     }
+     else {
+       this.isModbox = false
+     }
+    },
+
+
+
     getuser(id) {
         this.isOpen = true
         this.user = this.$store.state.admin.users.find(
@@ -225,6 +274,17 @@ label {
 }
 .cu:hover {
   color: #007bff;
+}
+
+.inst button {
+  font-size: 16px;
+ background: rgb(64, 179, 140);
+  padding: 0.4rem .4rem;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+ color:#fff;
 }
 
 </style>
