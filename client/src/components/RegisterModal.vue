@@ -69,10 +69,10 @@
       <div class="form-group card inst" v-if="isModbox">
       <div class="panel panel-default">
           <div class="panel-body"
-              v-for="(applicant, counter) in user.installation" v-bind:key="counter">
+              v-for="(applicant, counter) in user.installations" v-bind:key="counter">
                 <span @click="deleteInstallation(counter)">x</span>
-                <label for="duration">{{counter+1}}. Installation title:</label>
-                <input type="text" v-model="applicant.title" required>
+                <label for="duration">{{counter+1}}. Installation name:</label>
+                <input type="text" v-model="applicant.name" required>
                 
           </div>
 </div>
@@ -109,7 +109,7 @@ export default {
   name: "RegisterModal",
   data() {
     return {
-      user: new User("", "", "", ["user"], [{title:""}]),
+      user: new User("", "", "", ["user"], [{name:""}]),
       submitted: false,
       successful: false,
       message: "",
@@ -136,7 +136,7 @@ export default {
             (data) => {
               this.message = data.message;
               this.successful = true;
-              this.user = new User("", "", "", ["user"], [{title:""}]),
+              this.user = new User("", "", "", ["user"], [{name:""}]),
               this.isModbox = false
             },
             (error) => {
@@ -151,10 +151,10 @@ export default {
       });
     },
     addInstallation(){
-      this.user.installation.push({title:""})
+      this.user.installations.push({name:""})
     },
     deleteInstallation(counter){
-      this.user.installation.splice(counter,1);
+      this.user.installations.splice(counter,1);
     },
     closeUser() {
       this.submitted = false,
