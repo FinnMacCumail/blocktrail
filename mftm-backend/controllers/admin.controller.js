@@ -36,6 +36,7 @@ exports.updateActiveChannel = (req, res) => {
 exports.getAllUsers = (req, res) => {
   user.findAll({
     attributes: ['id', 'username', 'email'],
+    order: ['id'],
     include: [
       {
         model: role,
@@ -46,7 +47,6 @@ exports.getAllUsers = (req, res) => {
       },
       {
         model: installation,
-        as: "installations",
         attributes: ['name']
       }
     ]
@@ -88,38 +88,65 @@ exports.deleteuser = (req, res) => {
 }
 
 exports.updateuser = (req, res) => {
-  user.update({
-    username: req.body.username,
-    email: req.body.email
-  }, { where: { id: req.body.id } })
-  .then(() => {
-  user.findOne({
-    where: { id: req.body.id },
-    attributes: ['id', 'username', 'email'],
-    include: [
-      {
-        model: role,
-        attributes: ["name"],
-        through: {
-          attributes: ["name"]
+  userUpdate(req, res);
+}
+
+async function userUpdate(req, res) {
+  try {
+
+    await user.update({
+      username: req.body.username,
+      email: req.body.email
+    }, { where: { id: req.body.id } })
+
+    let user1 = await user.findOne({
+      where: { id: req.body.id },
+      include: [
+        {
+          model: role,
+          attributes: ["name"],
+          through: {
+            attributes: ["name"]
+          }
+        },
+        {
+          model: installation
         }
-      }
-    ]
-  }).then(user => {
-    Role.findAll({
+      ]
+    })
+
+
+
+    let roles = await Role.findAll({
       where: {
         name: {
           [Op.or]: req.body.roles
         }
       }
-    }).then(roles => {
-      user.setRoles(roles).then(() => {
-        res.send({ message: "User registered successfully!" });
-      });
     })
-  })
-}).catch(err => {
-  res.status(500).send("Error -> " + err);
-});
 
+    await user1.setRoles(roles)
+
+    if (req.body.roles.some(item => item.name = "moderator")) {
+      // if (!req.body.installation.every(item => item.name === "")) {
+      await installation.destroy({
+        where: {
+          // criteria
+          userId: user1.id
+        }
+      });
+      var installArray = [];
+      req.body.installation.forEach(async item => {
+        installArray.push(await installation.create({ name: item.name, userId: user1.id }))
+      });
+
+      user1.setInstallations(installArray);
+
+    }
+
+    res.send({ message: "User updated successfully!" });
+  }
+  catch (err) {
+    res.status(500).send({ message: err.message });
+  }
 }
