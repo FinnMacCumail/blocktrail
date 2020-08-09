@@ -1,10 +1,10 @@
 module.exports = (sequelize, Sequelize) => {
-    const Installation = sequelize.define("Installation", {
+    const installation = sequelize.define("installation", {
       name: {
         type: Sequelize.STRING
       }
     });
   
-    return Installation;
+    return installation;
   };
   
