@@ -61,12 +61,11 @@ db.tagGroup.belongsToMany(db.user, {
   otherKey: 'userId'
 })
 
-db.user.hasMany(db.installation, {as: "installations", foreignKey: "userId", onDelete: 'cascade'})
+db.user.hasMany(db.installation, { onDelete: 'cascade' })
 db.installation.belongsTo(db.user, {
-  as: "user",
-  foreignKey: "userId",
   onDelete: 'cascade',
-  foreignKey: { allowNull: false }
+  onUpdate: 'cascade',
+  foreignKey: { name: "userId", allowNull: false }
 })
 
 db.ROLES = ["user", "admin", "moderator"];
