@@ -28,7 +28,7 @@ class AuthService {
       email: user.email,
       password: user.password,
       roles: user.roles,
-      installation: user.installation
+      installation: user.installations
     });
   }
 }

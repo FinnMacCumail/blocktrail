@@ -36,7 +36,6 @@ export const admin = {
         getusers: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/getusers`
             let data = await axios.get(url, { headers: authHeader() })
-            //console.log("getusers: " + JSON.parse(data))
             context.commit('getusers', data)
         },
         deleteuser: async (context, id) => {
@@ -45,10 +44,9 @@ export const admin = {
             context.dispatch("getusers")
         },
         edituser: async (context, update) => {
-            const { email, id, username, roles } = update
-            //console.log("user: " + email, roles)
+            const { email, id, username, roles, installations } = update
             var url = `${window.location.protocol}//${window.location.host}/api/updateuser`
-            await axios.post(url, { id: id, email: email, username: username, roles: roles }, { headers: authHeader() }).then(
+            await axios.post(url, { id: id, email: email, username: username, roles: roles, installation: installations }, { headers: authHeader() }).then(
                 response => { 
                     return Promise.resolve(response)
                 },
@@ -83,8 +81,7 @@ export const admin = {
             state.channels = [...state.channels.map(item => item.TagGroupID !== payload.TagGroupID ? item : { ...item, ...payload })]
         },
         getusers(state, payload) {
-            let userdata = payload.data.map(({ email, id, username, roles }) => ({ email, id, username, roles: roles.map((item) => item.name) }))
-            //console.log(userdata)
+            let userdata = payload.data.map(({ email, id, username, roles, installations }) => ({ email, id, username, roles: roles.map((item) => item.name), installations }))
             state.users = userdata
         }
     }
