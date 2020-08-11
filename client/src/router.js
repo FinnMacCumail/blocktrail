@@ -4,6 +4,7 @@ import Home from '@/components/Home.vue'
 import Login from './views/Login.vue';
 
 import MessageEdit from './views/MessageEdit.vue'
+import Installations from '@/components/Installations.vue'
 
 Vue.use(Router);
 
@@ -61,6 +62,11 @@ export const router = new Router({
       // redirect to homepage all other routes
       path: '*',
       redirect: '/'
+    },
+    { 
+      path: '/installations/:id', 
+      component: Installations, 
+      name: 'Installations' 
     }
   ]
 });
