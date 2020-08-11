@@ -60,4 +60,8 @@ module.exports = function(app) {
 
   // admin edit user
   app.post("/api/updateuser", bodyParser.json(), admincontroller.updateuser);
+
+  // admin update installation isActive
+  //app.post('/api/updateins', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateins);
+  app.post('/api/updateins', bodyParser.json(), admincontroller.updateins);
 };

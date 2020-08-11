@@ -47,7 +47,7 @@ exports.getAllUsers = (req, res) => {
       },
       {
         model: installation,
-        attributes: ['name']
+        attributes: ["id", "name", "isActive"]
       }
     ]
   }).then(data => {
@@ -91,9 +91,21 @@ exports.updateuser = (req, res) => {
   userUpdate(req, res);
 }
 
+exports.updateins = async (req, res) => {
+  try {
+    await installation.update({
+      isActive: req.body.isActive
+    }, { where: { id: req.body.id } })
+
+    res.send({ message: "Installation updated successfully!" });
+  }
+  catch (err) {
+    res.status(500).send({ message: err.message });
+  }
+}
+
 async function userUpdate(req, res) {
   try {
-
     await user.update({
       username: req.body.username,
       email: req.body.email
