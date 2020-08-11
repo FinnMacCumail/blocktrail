@@ -12,14 +12,23 @@
                 <th scope="col">Delete</th>
               </tr>
             </thead>
-            <tbody id="showres">
+            <tbody class="mod">
               <tr v-for="vals in allusers" v-bind:key="vals.id">
                 <td>{{ vals.username }}</td>              
                 <td>
                 {{ vals.email }}
                 </td>
                 <td>
-                    <span v-for="roles in vals.roles" >{{roles}} </span>
+                <div v-for="roles in vals.roles">
+                    <span v-if="roles==='moderator'" >
+                    <router-link                    
+                    :to="`/installations/${vals.id}`">
+                    {{roles}} </router-link>
+                    </span>
+                    <span v-else>
+                    {{roles}} 
+                    </span>
+                    </div>
                 </td>
                 <td>
                 <!-- <a :href="`/api/getuser/${vals.id}`"><font-awesome-icon icon="edit" aria-hidden="true"/></a> -->
@@ -83,4 +92,28 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+
+a {
+  color:red;
+ text-decoration: underline;
+}
+
+a:link {
+  color: red;
+}
+
+/* visited link */
+a:visited {
+  color: green;
+}
+
+/* mouse over link */
+a:hover {
+  color: #630063;
+}
+
+/* selected link */
+a:active {
+  color: yellow;
+}
 </style>
