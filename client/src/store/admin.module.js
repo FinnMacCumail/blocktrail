@@ -54,6 +54,18 @@ export const admin = {
                     //context.commit('registerFailure');
                     return Promise.reject(error);
                 })
+        },
+        updateins: async (contex, ins) => {
+            const { id, isActive } = ins
+            var url = `${window.location.protocol}//${window.location.host}/api/updateins`;
+            await axios.post(url, { id: id, isActive: isActive }, { headers: authHeader() }).then(
+                response => { 
+                    return Promise.resolve(response)
+                },
+                error => {
+                    //context.commit('registerFailure');
+                    return Promise.reject(error);
+                })
         }
     },
     mutations: {
