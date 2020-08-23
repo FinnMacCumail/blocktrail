@@ -5,12 +5,14 @@
           <table class="table table-hover">
             <thead class="thead-dark">
               <tr>
+                 <th scope="col">{{ this.inst.name }}</th>
                 <th scope="col">Channel Name</th>                               
                 <th scope="col">Active Channel</th>
               </tr>
             </thead>
             <tbody id="showres">
-              <tr v-for="vals in channels" v-bind:key="vals.TagGroupID">
+            <tr v-for="vals in installations()" v-bind:key="vals.TagGroupID">
+              <td></td>
                 <td>{{ vals.TagName }}</td>              
                 <td>
                 <label class="switch">
@@ -24,7 +26,7 @@
                 <span class="slider round"></span>
                 </label>
                 </td>
-              </tr>
+              </tr> 
             </tbody>
           </table>
         </div>
@@ -33,42 +35,38 @@
 </template>
 
 <script>
-
 export default {
   name: "EditChannels",
+  props: {
+    inst: Object
+  },
+
   data() {
     return {
-      currentuser: this.$store.state.auth.user
+      currentuser: this.$store.state.auth.user,
+      activeInstChannels: this.inst.allInstallations
     };
-  },
-  components: {
-    
-  },
-  computed: {
-   channels() {
-      return this.$store.state.admin.channels;
-    }
   },
   methods: {
    onChange(vals) {
-    this.$store.dispatch("admin/updateActiveChannel", { TagGroupID:  vals.TagGroupID, Active: !vals.Active})
-    
-   }
+     this.activeInstChannels[vals.TagGroupID-1].Active = !vals.Active;
+     this.$store.dispatch("admin/updateActiveChannel", { TagGroupID:  vals.TagGroupID, InstId: this.inst.id })    
+   },
+   installations() {
+      return this.activeInstChannels
+    }
   },
   beforeMount() {
     if (this.currentuser === null) {
       this.$router.push("/profile");
     } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
       this.$router.push("/profile");
-    }
-    this.$store.dispatch("admin/Getchannels");
+    }  
   },
-  created() {
-    
-  },
-  mounted() {
-   
-  },
+  beforeUpdate() {
+    // life cycle hook that assigns prop to component data on installation change
+    this.activeInstChannels = this.inst.allInstallations
+  }
 };
 </script>
 
