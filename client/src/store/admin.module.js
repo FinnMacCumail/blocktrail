@@ -27,11 +27,16 @@ export const admin = {
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
         },
+        GetInstChannels: async (context, id) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/getinstchannel/` + id
+            let data = await axios.get(url, { headers: authHeader() })
+            return data.data
+        },
         updateActiveChannel: async (context, update) => {
             var url = `${window.location.protocol}//${window.location.host}/api/updateactivechannel`
-            const { TagGroupID, Active } = update
-            axios.post(url, { TagGroupID: TagGroupID, Active: Active }, { headers: authHeader() })
-            context.commit('updateActive', update)
+            const { TagGroupID, InstId } = update
+            axios.post(url, { TagGroupID: TagGroupID, InstId: InstId }, { headers: authHeader() })
+           // context.commit('updateActive', update)
         },
         getusers: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/getusers`
@@ -46,7 +51,7 @@ export const admin = {
         edituser: async (context, update) => {
             const { email, id, username, roles, installations } = update
             var url = `${window.location.protocol}//${window.location.host}/api/updateuser`
-            await axios.post(url, { id: id, email: email, username: username, roles: roles, installation: installations }, { headers: authHeader() }).then(
+            return await axios.post(url, { id: id, email: email, username: username, roles: roles, installation: installations }, { headers: authHeader() }).then(
                 response => { 
                     return Promise.resolve(response)
                 },
@@ -55,7 +60,7 @@ export const admin = {
                     return Promise.reject(error);
                 })
         },
-        updateins: async (contex, ins) => {
+        updateins: async (context, ins) => {
             const { id, isActive } = ins
             var url = `${window.location.protocol}//${window.location.host}/api/updateins`;
             await axios.post(url, { id: id, isActive: isActive }, { headers: authHeader() }).then(
@@ -66,6 +71,10 @@ export const admin = {
                     //context.commit('registerFailure');
                     return Promise.reject(error);
                 })
+        },
+        deleteInst: async (context, id) => {
+            const url = `${window.location.protocol}//${window.location.host}/api/deleteinst/` + id
+            let data = await axios.get(url, { headers: authHeader() })
         }
     },
     mutations: {
