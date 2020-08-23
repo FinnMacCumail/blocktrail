@@ -20,7 +20,7 @@
                 </td>
                 <td>
                 <div v-for="roles in vals.roles">
-                    <span v-if="roles==='moderator'" >
+                    <span v-if="roles==='moderator' && checkMod(vals.installations)">
                     <router-link                    
                     :to="`/installations/${vals.id}`">
                     {{roles}} </router-link>
@@ -31,7 +31,6 @@
                     </div>
                 </td>
                 <td>
-                <!-- <a :href="`/api/getuser/${vals.id}`"><font-awesome-icon icon="edit" aria-hidden="true"/></a> -->
                 <edituser :id="vals.id"></edituser>
                 </td>
                 <td>
@@ -61,7 +60,6 @@ export default {
     }
   },
   computed: {
-  // console.log("computed" + this.$store.state.admin.users)
     allusers() {
       return this.$store.state.admin.users;
     }
@@ -71,21 +69,14 @@ export default {
     edituser
   },
   methods: {
-   
+    checkMod(ins) {
+      if(Array.isArray(ins) && ins.length){
+        return true;
+      }
+    }
   },
   beforeMount() {
-    // if (this.currentuser === null) {
-    //   this.$router.push("/profile");
-    // } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
-    //   this.$router.push("/profile");
-    // }
     this.$store.dispatch("admin/getusers");
-  },
-  created() {
-    
-  },
-  mounted() {
-   
   }
 };
 </script>
@@ -94,12 +85,12 @@ export default {
 <style scoped>
 
 a {
-  color:red;
+  color: green;
  text-decoration: underline;
 }
 
 a:link {
-  color: red;
+  color: green;
 }
 
 /* visited link */
@@ -114,6 +105,6 @@ a:hover {
 
 /* selected link */
 a:active {
-  color: yellow;
+  color: green;
 }
 </style>
