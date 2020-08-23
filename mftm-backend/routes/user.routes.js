@@ -47,8 +47,10 @@ module.exports = function(app) {
   // Get tts messages for admin
    app.get('/api/getmessagetts/:chanid', admincontroller.getMessageTts);
 
-   app.post('/api/updateactivechannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateActiveChannel);
-
+  // need to test with token
+   //app.post('/api/updateactivechannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateActiveChannel);
+   app.post('/api/updateactivechannel', bodyParser.json(), admincontroller.updateActiveChannel);
+   
   // admin edit - get users 
    app.get('/api/getusers', admincontroller.getAllUsers);
   
@@ -64,4 +66,9 @@ module.exports = function(app) {
   // admin update installation isActive
   //app.post('/api/updateins', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateins);
   app.post('/api/updateins', bodyParser.json(), admincontroller.updateins);
+
+  // admin - get user by id
+  app.get('/api/getinstchannel/:id', admincontroller.getInstChannels)
+
+  app.get('/api/deleteinst/:id', admincontroller.deleteinst)
 };
