@@ -34,6 +34,7 @@ db.user = require("../models/user.model.js")(sequelize, Sequelize);
 db.role = require("../models/role.model.js")(sequelize, Sequelize);
 db.tagGroup = require("../models/tagGroup.model")(sequelize, Sequelize);
 db.installation = require("../models/installation.model")(sequelize, Sequelize);
+db.installationChannels = require("../models/installationChannels.model")(sequelize, Sequelize);
 
 db.role.belongsToMany(db.user, {
   through: "user_roles",
@@ -47,26 +48,16 @@ db.user.belongsToMany(db.role, {
   otherKey: "roleId"
 });
 
-db.user.belongsToMany(db.tagGroup, {
-  as: 'User',
-  through: 'user_channel',
-  foreignKey: 'userId',
-  otherKey: 'channelId'
-});
-
-db.tagGroup.belongsToMany(db.user, {
-  as: 'Channel',
-  through: 'user_channel',
-  foreignKey: 'channelId',
-  otherKey: 'userId'
-})
-
 db.user.hasMany(db.installation, { onDelete: 'cascade' })
 db.installation.belongsTo(db.user, {
   onDelete: 'cascade',
   onUpdate: 'cascade',
   foreignKey: { name: "userId", allowNull: false }
 })
+
+db.installation.belongsToMany(db.tagGroup, { through: db.installationChannels, as: "instChannels", foreignKey: 'installationId', timestamps: false });
+db.tagGroup.belongsToMany(db.installation, { through: db.installationChannels, as: "instChannels", foreignKey: 'tagGroupId', timestamps: false });
+
 
 db.ROLES = ["user", "admin", "moderator"];
 
