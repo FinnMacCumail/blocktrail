@@ -5,14 +5,12 @@
    <div class="row">
       <div class="col">
         <div class="alert alert-dark profile-card">
-      <header>
-            <h3>
-              <strong>{{ getUsername }} </strong> <small class="text-muted"> - Installations</small></h3>
-      </header>
+          <header>
+            <h3><strong>{{ getUsername }} </strong> <small class="text-muted"> - Installations</small></h3>
+          </header>
+        </div>
       </div>
-       </div>
-       </div>
-
+    </div>
 
     <div class="row">
     <div class="col">
@@ -24,10 +22,9 @@
           </tr>
         </thead>
         <tbody id="showres">
-         <tr v-for="ins in getInstallations" v-bind:key="ins.id">
-         
+         <tr v-for="ins in getInstallations" v-bind:key="ins.id">         
             <td align="center">
-              {{ ins.name }}
+             <span @click="changeInstallation(ins)" class="sh"> {{ ins.name }} </span>
             </td>
             <td>
                 <label class="switch">
@@ -46,6 +43,13 @@
       </table>
       </div>
     </div>
+
+    <div class="row" v-if="showChannels">
+      <div class="col">
+         <Editchannels v-if="inst.allInstallations" :inst="inst"></Editchannels>
+      </div>
+    </div>
+
   </div>
 </template>
 
@@ -55,17 +59,18 @@ import EditChannels from "@/components/EditChannels";
 
 export default {
   name: "Installations",
+  data() { 
+    return {
+      showChannels: true,
+      inst: {}
+    };
+  }, 
   computed: {
     getInstallations() {
       return this.$store.state.admin.users        
         .filter(i => i.id == this.$route.params.id)
         .map(user => user.installations)
         .reduce((a,b) => a.concat(b))
-    },
-    isadmin() {
-      return this.$store.state.auth.user.roles.includes("ROLE_ADMIN")
-        ? "Editchannels"
-        : "";
     },
     getUsername() {
       return this.$store.state.admin.users        
@@ -80,9 +85,28 @@ export default {
   },
   methods: {
     onChange(value) {
-     //console.log("ins: " + value)
      this.$store.dispatch("admin/updateins", {id: value.id, isActive: !value.isActive});
     },
+    async changeInstallation(ins) {
+      const { name, id } = ins;
+      var selectedInstallations = await this.$store.dispatch("admin/GetInstChannels", id);
+      var allInstallations = await this.$store.state.admin.channels.map(item => 
+        selectedInstallations.some(x => x.TagGroupID === item.TagGroupID) ? { Active: 1, TagGroupID: item.TagGroupID, TagName: item.TagName } : { Active: 0, TagGroupID: item.TagGroupID, TagName: item.TagName }
+      );
+      this.inst = { name, id, allInstallations };
+    }
+  },
+  created: async function() {   
+    const { name, id } = await this.$store.state.admin.users        
+        .filter(i => i.id == this.$route.params.id)
+        .map(user => user.installations)
+        .reduce((a,b) => a.concat(b))[0]
+
+      var selectedInstallations = await this.$store.dispatch("admin/GetInstChannels", id);
+      var allInstallations = await this.$store.state.admin.channels.map(item => 
+        selectedInstallations.some(x => x.TagGroupID === item.TagGroupID) ? { Active: 1, TagGroupID: item.TagGroupID, TagName: item.TagName } : { Active: 0, TagGroupID: item.TagGroupID, TagName: item.TagName }
+      );
+      this.inst = { name, id, allInstallations };
   },
 };
 </script>
@@ -156,5 +180,33 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 } 
+
+.sh {
+   text-decoration: underline;
+    color: green;
+}
+
+.sh:link {
+  color: green;
+}
+
+/* visited link */
+.sh:visited {
+  color: green;
+}
+
+/* mouse over link */
+.sh:hover {
+  color: #630063;
+}
+
+/* selected link */
+.sh:active {
+   color: green;
+}
+
+.sh:hover {
+  cursor: pointer;
+}
 
 </style>
