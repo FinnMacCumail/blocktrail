@@ -54,7 +54,7 @@
       <div class="panel panel-default">
           <div class="panel-body"
               v-for="(applicant, counter) in user.installations" v-bind:key="counter">
-                <span @click="deleteInstallation(counter)">x</span>
+                <span @click="deleteInstallation(counter, applicant.id)">x</span>
                 <label for="duration">{{counter+1}}. Installation name:</label>
                 <input type="text" v-model="applicant.name" required>
                 
@@ -144,6 +144,7 @@ export default {
           this.$store.dispatch("admin/edituser", this.user).then(
             (response) => {              
               this.isOpen = false
+              this.user = response.data
             },
             (error) => {
               this.message =
@@ -163,10 +164,12 @@ export default {
       this.message = ""
     },
     addInstallation(){
-      this.user.installations.push({name:""})
+      this.user.installations.push({name:"", id:0})
     },
-    deleteInstallation(counter){
-      this.user.installations.splice(counter,1);
+    deleteInstallation(counter,id){
+      this.$store.dispatch("admin/deleteInst", id).then(
+        this.user.installations.splice(counter,1)
+      );
     },
     setInstallation(value) {
      if(value.some(item => item === "moderator")) {
