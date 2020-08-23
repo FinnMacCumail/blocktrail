@@ -11,6 +11,7 @@ const user = db.user;
 const Role = db.role;
 const Op = db.Sequelize.Op;
 const installation = db.installation;
+const installationChannels = db.installationChannels;
 
 exports.getMessageTts = (req, res) => {
   const chid = req.params.chanid;
@@ -20,23 +21,11 @@ exports.getMessageTts = (req, res) => {
   })
 };
 
-// set Active property on channel
-exports.updateActiveChannel = (req, res) => {
-  tagGroup.update({ Active: req.body.Active },
-    { where: { TagGroupID: req.body.TagGroupID } }
-  ).then(() => {
-    //res.status(200).send(tag);
-    res.status(200).send();
-  }).catch(err => {
-    res.status(500).send("Error -> " + err);
-  })
-};
-
 // retrieve all users
 exports.getAllUsers = (req, res) => {
   user.findAll({
     attributes: ['id', 'username', 'email'],
-    order: ['id'],
+    //order: ['id'],
     include: [
       {
         model: role,
@@ -47,7 +36,8 @@ exports.getAllUsers = (req, res) => {
       },
       {
         model: installation,
-        attributes: ["id", "name", "isActive"]
+        attributes: ["id", "name", "isActive"],
+        order: ['id']
       }
     ]
   }).then(data => {
@@ -83,6 +73,16 @@ exports.deleteuser = (req, res) => {
     where: { id: id }
   }).then(userdel => {
     console.log(`Has the Max been deleted? 1 means yes, 0 means no: ${userdel}`);
+    res.send()
+  });
+}
+
+exports.deleteinst = (req,res) => {
+  const id = req.params.id
+  installation.destroy({
+    where: { id: id }
+  }).then(instdel => {
+    console.log(`Has the Max been deleted? 1 means yes, 0 means no: ${instdel}`);
     res.send()
   });
 }
@@ -127,8 +127,6 @@ async function userUpdate(req, res) {
       ]
     })
 
-
-
     let roles = await Role.findAll({
       where: {
         name: {
@@ -138,27 +136,58 @@ async function userUpdate(req, res) {
     })
 
     await user1.setRoles(roles)
-
     if (req.body.roles.some(item => item.name = "moderator")) {
-      // if (!req.body.installation.every(item => item.name === "")) {
-      await installation.destroy({
-        where: {
-          // criteria
-          userId: user1.id
-        }
-      });
-      var installArray = [];
       req.body.installation.forEach(async item => {
-        installArray.push(await installation.create({ name: item.name, userId: user1.id }))
+       // if new installation id = 0 
+       if(item.id === 0)
+       {
+          await installation.create({ name: item.name, userId: user1.id })
+       } 
+       else {
+        var toUpdate = await installation.findOne({
+          where: {id: item.id}
+        });
+        toUpdate.update({ name: item.name });
+       }
       });
-
-      user1.setInstallations(installArray);
-
     }
-
-    res.send({ message: "User updated successfully!" });
+    res.send({email: user1.email, id:user1.id, installations: user1.installations, roles: user1.roles, username: user1.username });
   }
   catch (err) {
     res.status(500).send({ message: err.message });
   }
 }
+
+exports.getInstChannels = async  (req, res) => {
+  var inschans = await installation.findOne({
+    where: { id: req.params.id },
+    include: [{ model: tagGroup, as: "instChannels" }]
+  });
+
+  res.send(inschans.instChannels);
+}
+
+// set Active property on channel
+exports.updateActiveChannel =  async (req, res) => {
+  const association = await installationChannels.findOne({
+      where: {
+        installationId: req.body.InstId, 
+        tagGroupId: req.body.TagGroupID
+      }
+    })
+
+    console.log("association: " + association);
+   if(association === null) {
+    await installationChannels.create({ installationId: req.body.InstId, tagGroupId: req.body.TagGroupID }) 
+   }
+   else {
+    await association.destroy()
+   }
+
+   var inschans = await installation.findOne({
+    where: { id: req.body.InstId },
+    include: [{ model: tagGroup, as: "instChannels" }]
+  });
+
+  res.send(inschans.instChannels);
+};
