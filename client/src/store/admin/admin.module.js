@@ -18,40 +18,32 @@ export const admin = {
             let data = await axios.get(url, { headers: authHeader() })
             context.commit('getmessages', data.data)
         },
+        // delete tts
         deletetts: async (context, mid) => {
             const url = 'https://localhost:8989/delpolly/' + mid
             let data = await axios.get(url, { headers: authHeader() })
         },
+        // get all channels
         Getchannels: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
         },
-        // Get Avtive Channels of the channel using installation id
-        GetInstChannels: async (context, id) => {
-            var url = `${window.location.protocol}//${window.location.host}/api/getinstchannel/` + id
-            let data = await axios.get(url, { headers: authHeader() })
-            return data.data
-        },
-        // Active Installation Channel - On/Off
-        updateActiveChannel: async (context, update) => {
-            var url = `${window.location.protocol}//${window.location.host}/api/updateactivechannel`
-            const { TagGroupID, InstId } = update
-            axios.post(url, { TagGroupID: TagGroupID, InstId: InstId }, { headers: authHeader() })
-           // context.commit('updateActive', update)
-        },
+        
         // Get All users with Roles and any associated installations
         getusers: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/getusers`
             let data = await axios.get(url, { headers: authHeader() })
             context.commit('getusers', data)
         },
+        // delete user
         deleteuser: async (context, id) => {
             const url = `${window.location.protocol}//${window.location.host}/api/deleteuser/` + id
             let data = await axios.get(url, { headers: authHeader() })
             context.dispatch("getusers")
         },
-        // update user 
+        // user create or edit 
+        // installations has own property 'id' check - assigns 0 if undefined
         edituser: async (context, update) => {
             const { email, id, username, roles, installations } = update
 
@@ -71,23 +63,7 @@ export const admin = {
                     return Promise.reject(error);
                 })
         },
-        // IsActive Toggle Installation - On/Off 
-        updateins: async (context, ins) => {
-            const { id, isActive } = ins
-            var url = `${window.location.protocol}//${window.location.host}/api/updateins`;
-            await axios.post(url, { id: id, isActive: isActive }, { headers: authHeader() }).then(
-                response => { 
-                    return Promise.resolve(response)
-                },
-                error => {
-                    //context.commit('registerFailure');
-                    return Promise.reject(error);
-                })
-        },
-        deleteInst: async (context, id) => {
-            const url = `${window.location.protocol}//${window.location.host}/api/deleteinst/` + id
-            let data = await axios.get(url, { headers: authHeader() })
-        }
+        
     },
     mutations: {
         getmessages: (state, payload) => {
@@ -98,8 +74,7 @@ export const admin = {
                 TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
                     return c.toUpperCase();
                 }),
-                TagGroupID: a.TagGroupID,
-                Active: a.Active
+                TagGroupID: a.TagGroupID
             }));
             state.activeChannel = state.channels.reduce(function (res, obj) {
                 return (obj.id < res.id) ? obj : res;
