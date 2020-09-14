@@ -14,16 +14,14 @@
             </thead>
             <tbody class="mod">
               <tr v-for="vals in allusers" v-bind:key="vals.id">
-                <td>{{ vals.username }}</td>              
+               <td>{{vals.username}}</td>
                 <td>
                 {{ vals.email }}
                 </td>
                 <td>
                 <div v-for="roles in vals.roles">
                     <span v-if="roles==='moderator' && checkMod(vals.installations)">
-                    <router-link                    
-                    :to="`/installations/${vals.id}`">
-                    {{roles}} </router-link>
+                    <router-link :to="{ name: 'InstUser', params: { user: `${vals.username}`, id:`${vals.id}` }}">{{roles}}</router-link>
                     </span>
                     <span v-else>
                     {{roles}} 
@@ -74,9 +72,6 @@ export default {
         return true;
       }
     }
-  },
-  beforeMount() {
-    this.$store.dispatch("admin/getusers");
   }
 };
 </script>
