@@ -38,17 +38,12 @@
       </div>
     </div>
 
-    <div class="row">
-      <div class="col">
-         <component :is="isadmin"></component>
-      </div>
-    </div>
+    
   </div>
 </template>
 
 <script>
 import Navigation from "@/views/Navigation";
-import EditChannels from  "@/components/EditChannels";
 
 
 export default {
@@ -56,9 +51,6 @@ export default {
   computed: {
     currentUser() {
       return this.$store.state.auth.user;
-    },
-    isadmin() {
-      return this.$store.state.auth.user.roles.includes("ROLE_ADMIN") ?  'Editchannels'  : ''
     }
   },
   mounted() {
@@ -67,8 +59,7 @@ export default {
     }
   },
   components: {
-    Navigation: Navigation,
-    Editchannels: EditChannels
+    Navigation: Navigation
   }
 };
 </script>
