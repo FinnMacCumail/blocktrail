@@ -167,7 +167,7 @@ export default {
       this.user.installations.push({name:"", id:0})
     },
     deleteInstallation(counter,id){
-      this.$store.dispatch("admin/deleteInst", id).then(
+      this.$store.dispatch("installations/deleteInst", id).then(
         this.user.installations.splice(counter,1)
       );
     },
