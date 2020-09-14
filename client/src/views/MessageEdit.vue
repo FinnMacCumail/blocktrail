@@ -21,7 +21,6 @@
 
 <script>
 import Polly from "@/components/Polly.vue";
-
 export default {
   props: ["Mid"],
   data() {
