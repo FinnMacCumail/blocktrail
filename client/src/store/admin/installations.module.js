@@ -2,5 +2,87 @@ import axios from "axios";
 import authHeader from '../../services/auth-header';
 
 export const installations = {
-    
+    namespaced: true,
+    state: {
+        instName: "",
+        userName: "",
+        instId: 0, 
+        channels: [],
+        allInstallations:[],
+        showChannels: false
+    },
+    actions: {
+        // Active Installation Channel - On/Off
+        updateActiveChannel: async (context, update) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/updateactivechannel`
+            const { TagGroupID, InstId } = update
+            let data = await axios.post(url, { TagGroupID: TagGroupID, InstId: InstId }, { headers: authHeader() })
+            context.commit('updateActiveChannel', data.data)
+        },
+        // Get Avtive Channels for channels associated with installations using installation id
+        GetInstChannels: async (context, id) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/test/user/` + id
+            let data = await axios.get(url, { headers: authHeader() })
+            context.commit("setInstChannels", {data: data.data, channels: context.rootState.admin.channels});
+        },
+        TempGetInstChannels: async (context, id) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/getinstchannel/` + id
+            let data = await axios.get(url, { headers: authHeader() })
+            return data.data
+        },
+        // IsActive Toggle Installation - On/Off 
+        updateins: async (context, ins) => {
+            const { id, isActive } = ins
+            var url = `${window.location.protocol}//${window.location.host}/api/updateins`;
+            await axios.post(url, { id: id, isActive: isActive }, { headers: authHeader() }).then(
+                response => { 
+                    return Promise.resolve(response)
+                },
+                error => {
+                    //context.commit('registerFailure');
+                    return Promise.reject(error);
+                })
+        },
+        // delete installation action dispatched seperately from user save edit
+        deleteInst: async (context, id) => {
+            const url = `${window.location.protocol}//${window.location.host}/api/deleteinst/` + id
+            let data = await axios.get(url, { headers: authHeader() })
+        }
+    },
+    mutations: {
+        setInstChannels: (state, payload) => {
+            state.allInstallations = payload.data.installations.map(item => {
+                return { 
+                    id: item.id, 
+                    name: item.name,
+                    isActive: item.isActive,
+                    instChannels: item.instChannels.map(chanitem => {
+                        return {
+                            TagGroupID: chanitem.TagGroupID,
+                            TagName: chanitem.TagName
+                        }
+                    })
+                };
+            });
+
+            state.instId = payload.data.installations[0].id;
+            state.instName = payload.data.installations[0].name;
+            state.userName = payload.data.username;
+            state.channels = payload.channels;            
+            state.allInstallations[0].instChannels.length == 0 ? state.showChannels = false : state.showChannels = true;
+        },
+        changeInstallation(state, id) {
+            state.instId =  state.allInstallations.find(item => item.id === id).id;
+            state.instName = state.allInstallations.find(item => item.id === id).name;
+        },
+        updateActiveChannel: (state, payload) => {
+            var pos = state.allInstallations.map(item => item.id).indexOf(state.instId);
+            state.allInstallations[pos].instChannels = payload.map(item => {
+                return {
+                    TagGroupID: item.TagGroupID,
+                    TagName: item.TagName
+                }
+            })
+        }
+    }
 };
