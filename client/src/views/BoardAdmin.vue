@@ -1,10 +1,8 @@
 <template>
   <div class="container">
     <Navigation></Navigation>    
-
     <getusers></getusers>
     <registerModal></registerModal>
-
     <div class="alert alert-dark profile-card">
       <div class="row gridbor">
         <div class="col-sm-8">
@@ -66,8 +64,7 @@
         </div>
       </div>
     </div>
-
-      <div v-if="showModal" class="modal-route">
+    <div v-if="showModal" class="modal-route">
       <div class="modal-content">
         <router-view @selected="handleSelected($event)" @changechannel="changechannel"></router-view>
       </div>
@@ -109,7 +106,7 @@ export default {
       this.$router.push("/profile");
     }
     this.$store.dispatch("admin/getmessages", "1");
-
+    this.$store.dispatch("admin/getusers");
   },
   components: {
     Navigation: Navigation,
@@ -145,7 +142,6 @@ export default {
     settitle() {
       return  this.$store.state.admin.title
     }
-   
   },
   created() {
     try {    
@@ -153,8 +149,7 @@ export default {
     this.$store.dispatch("admin/Getchannels");
     } catch (err) {
       this.error = err
-    }
-     
+    }     
   }
 };
 </script>
