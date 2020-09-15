@@ -39,7 +39,7 @@
               </td>
               <td style="display:none;">{{ vals.MID }}</td>
               <td class="contact-list">
-                <router-link
+               <!-- <router-link
                   tag="div"
                   class="item"
                   :to="
@@ -47,7 +47,8 @@
                   "
                 >
                   <font-awesome-icon icon="edit" aria-hidden="true" />
-                </router-link>
+                </router-link> -->
+                <editinstchanmessages :mid="vals.MID"></editinstchanmessages>
               </td>
               <td>
                 <deletemodal :mid="vals.MID"></deletemodal>
@@ -62,10 +63,13 @@
 
 <script>
 import deletemodal from "@/components/DeleteModal";
+import EditInstChanMessages from "@/components/EditInstChanMessages";
+
 export default {
   name: "EditInstChannels",
   components: {
     deletemodal: deletemodal,
+    editinstchanmessages: EditInstChanMessages
   },
   data() {
     return {
