@@ -14,10 +14,7 @@ export const router = new Router({
     {
       path: '/',
       name: 'home',
-      component: Home
-    },
-    {
-      path: '/home',
+      alias: '/home',
       component: Home
     },
     {
