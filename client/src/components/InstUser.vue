@@ -126,6 +126,7 @@ export default {
     console.log("id: " + id);
     await this.$store.dispatch("admin/Getchannels");
     await this.$store.dispatch("installations/GetInstChannels",id);
+    await this.$store.dispatch('messages/GETVOICES');
   },
 };
 </script>
