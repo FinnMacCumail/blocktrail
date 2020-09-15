@@ -46,10 +46,19 @@ export default {
     },
     // check route get values from messages or admin store
     getSelectValues() {      
-       return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) : this.$store.state.admin.channels.map(a => a.TagGroupID)
+       //return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) : this.$store.state.admin.channels.map(a => a.TagGroupID)
+       console.log("route: " + this.$route.name)
+       return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) : 
+       this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({TagGroupID}) => {
+         return TagGroupID
+       });
     },
     getdisplayvalues() {
-      return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : this.$store.state.admin.channels.map(a => a.TagName)
+      //return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : this.$store.state.admin.channels.map(a => a.TagName)
+      return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : 
+      this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({TagName}) => {
+         return TagName
+      });
     }
   },
   methods: {
