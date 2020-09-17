@@ -46,27 +46,33 @@
             ></span>
           </span>
         </div>
+        <transition name="slider" 
+                @enter="enter"
+                @after-enter="afterEnter"
+                @leave="leave"
+              >
         <div v-show="iAmSelected">
           <div class="result-info">
             <div class="mr-auto ddbclink2">
               <font-awesome-icon icon="database" aria-hidden="true" />
-              <span @click="transactionpanel" class="sh">
-                view transaction data</span
-              >
-              <span class="mr"
-                ><a
+              <span @click="transactionShow = !transactionShow" class="sh">
+                view transaction data</span>          
+              <span class="mr"><a
                   tabindex="0"
                   role="button"
                   data-toggle="popover"
                   data-trigger="focus"
                   title="Transaction Data"
-                  data-content="Blockchain info pertaining to message transaction"
-                >
+                  data-content="Blockchain info pertaining to message transaction">
                   <font-awesome-icon
                     icon="info-circle"
-                    aria-hidden="true"
-                  /> </a
-              ></span>
+                    aria-hidden="true"/></a></span>
+            <transition
+                name="expand"
+                @enter="enter"
+                @after-enter="afterEnter"
+                @leave="leave"
+              >
               <div v-if="transactionShow">
                 <div class="alert alert-dark">
                   <p>Block Hash: {{ this.result.block_hash }}</p>
@@ -81,6 +87,7 @@
                   <p>Data Hash: {{ this.result.data_hash }}</p>
                 </div>
               </div>
+            </transition>  
             </div>
           </div>
           <Polly
@@ -92,6 +99,7 @@
             v-on:annotationupdate="annotationchange($event)"
           ></Polly>
         </div>
+        </transition>
       </div>
     </div>
   </div>
@@ -173,12 +181,49 @@ export default {
       this.$store.commit("messages/clearsearch", this.result.ChanId);
       this.$store.dispatch("messages/chanSearch");
     },
-    transactionpanel() {
-      if (this.transactionShow) {
-        this.transactionShow = false;
-      } else {
-        this.transactionShow = true;
-      }
+    enter(element) {
+      const width = getComputedStyle(element).width;
+
+      element.style.width = width;
+      element.style.position = 'absolute';
+      element.style.visibility = 'hidden';
+      element.style.height = 'auto';
+
+      const height = getComputedStyle(element).height;
+
+      element.style.width = null;
+      element.style.position = null;
+      element.style.visibility = null;
+      element.style.height = 0;
+
+      // Force repaint to make sure the
+      // animation is triggered correctly.
+      getComputedStyle(element).height;
+
+      // Trigger the animation.
+      // We use `requestAnimationFrame` because we need
+      // to make sure the browser has finished
+      // painting after setting the `height`
+      // to `0` in the line above.
+      requestAnimationFrame(() => {
+        element.style.height = height;
+      });
+    },
+    afterEnter(element) {
+      element.style.height = 'auto';
+    },
+    leave(element) {
+      const height = getComputedStyle(element).height;
+      
+      element.style.height = height;
+
+      // Force repaint to make sure the
+      // animation is triggered correctly.
+      getComputedStyle(element).height;
+
+      requestAnimationFrame(() => {
+        element.style.height = 0;
+      });
     },
   },
   mounted: function() {
@@ -204,7 +249,6 @@ export default {
 }
 .card-header p {
   max-width: 100%;
-
   /* hide text if it more than N lines  */
   overflow: hidden;
   /* for set '...' in absolute position */
@@ -215,8 +259,6 @@ export default {
   max-height: 3.6em;
   /* fix problem when last visible word doesn't adjoin right side  */
   text-align: justify;
-
-  /* */
   margin-right: -1em;
   padding-right: 1em;
 }
@@ -267,5 +309,26 @@ export default {
   overflow: unset !important;
   line-height: unset !important;
   max-height: unset !important;
+}
+.expand-enter-active,
+.expand-leave-active,
+.slider-enter-active, .slider-leave-active {
+  transition: all 1s ease-in-out;
+  overflow: hidden;
+}
+
+.expand-enter,
+.expand-leave-to,
+.slider-enter,
+.slider-leave-to,
+ {
+  height: 0;
+  opacity: 0;
+}
+* {
+  will-change: height;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 </style>
