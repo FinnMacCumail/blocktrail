@@ -6,7 +6,8 @@ export const installations = {
     state: {
         instName: "",
         userName: "",
-        instId: 0, 
+        instId: 0,
+        isActive: false,
         channels: [],
         allInstallations:[],
         showChannels: false
@@ -67,6 +68,7 @@ export const installations = {
 
             state.instId = payload.data.installations[0].id;
             state.instName = payload.data.installations[0].name;
+            state.isActive = payload.data.installations[0].isActive;
             state.userName = payload.data.username;
             state.channels = payload.channels;            
             state.allInstallations[0].instChannels.length == 0 ? state.showChannels = false : state.showChannels = true;
@@ -74,6 +76,7 @@ export const installations = {
         changeInstallation(state, id) {
             state.instId =  state.allInstallations.find(item => item.id === id).id;
             state.instName = state.allInstallations.find(item => item.id === id).name;
+            state.isActive = state.allInstallations.find(item => item.id === id).isActive;
         },
         updateActiveChannel: (state, payload) => {
             var pos = state.allInstallations.map(item => item.id).indexOf(state.instId);
