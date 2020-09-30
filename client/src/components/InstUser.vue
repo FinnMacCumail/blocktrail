@@ -1,68 +1,74 @@
 <template>
 <div class="container">
-    <Navigation></Navigation>
-    <div>
-        <header>
-            <h3>
-                <strong><a href="/admin">{{ getUsername }}</a></strong>
+    <div class="row">
+        <div class="col-12 mb-2">
+            <Navigation></Navigation>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 mt-2 mb-4">
+            <h3 class="float-right">
+                <strong><a href="/admin">Back to admin</a></strong>
             </h3>
-        </header>
+        </div>
     </div>
 
-    <div class="row">
-        <div class="col">
+    <div class="row mt-2 justify-content-end">
+        <div class="col-2">
             <div class="dropdown">
-                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    Select Installation
-                </button>
-                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                    <div v-for="ins in getInstallations" v-bind:key="ins.id" class="dropdown-item is" :class="{ 'active':checkIsActive(ins.id) }">
-                        <div @click="changeInstallation(ins.id)">{{ ins.name }}</div>
-                    </div>
+                <select>
+                    <option v-for="ins in getInstallations" v-bind:key="ins.id" class="dropdown-item" @click="changeInstallation(ins.id)" :class="{ 'active':checkIsActive(ins.id) }">
+                        {{ ins.name }}
+                    </option>
+                </select>
+                <div class="select-icon">
+                    <svg focusable="false" viewBox="0 0 104 128" width="25" height="35" class="icon">
+                        <path d="m2e1 95a9 9 0 0 1 -9 9 9 9 0 0 1 -9 -9 9 9 0 0 1 9 -9 9 9 0 0 1 9 9zm0-3e1a9 9 0 0 1 -9 9 9 9 0 0 1 -9 -9 9 9 0 0 1 9 -9 9 9 0 0 1 9 9zm0-3e1a9 9 0 0 1 -9 9 9 9 0 0 1 -9 -9 9 9 0 0 1 9 -9 9 9 0 0 1 9 9zm14 55h68v1e1h-68zm0-3e1h68v1e1h-68zm0-3e1h68v1e1h-68z"></path>
+                    </svg>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <div class="row" style="margin-top:5rem;">
-        <div class="col">
-            {{ getInstName }}
         </div>
-        <div class="col">
+
+        <div class="col-2 offset-lg-2">
             Is Active
             <label class="switch">
                 <input type="checkbox" :name="getInstId" :value="getInstIsActive" :checked="getInstIsActive" @change="onChange({ id: getInstId, isActive: getInstIsActive })" />
                 <span class="slider round"></span>
             </label>
         </div>
-        <div class="col">
+        <div class="col-3">
             Edit Installations
             <label class="switch">
                 <input type="checkbox" name="sc" :checked="showInstallations" :value="showInstallations" @change="showInstallations = !showInstallations" />
                 <span class="slider square"></span>
             </label>
         </div>
-        <div class="col" v-if="showChannels">
+        <div class="col-3" v-if="showChannels">
             Edit Installation Channels
             <label class="switch">
                 <input type="checkbox" name="ic" :checked="showInstChannels" :value="showInstChannels" @change="showInstChannels = !showInstChannels" />
                 <span class="slider square"></span>
             </label>
         </div>
-        <div v-else class="col" >No Channels</div>
+        <div v-else class="col-3">No Active Channels</div>
     </div>
-    <transition name="slider" @enter="enter" @after-enter="afterEnter" @leave="leave">
-        <div class="row" v-show="showInstallations">
-            <div class="col">
+    <div class="row">
+        <transition name="slider" @enter="enter" @after-enter="afterEnter" @leave="leave">
+            <div v-show="showInstallations">
                 <EditInstallations></EditInstallations>
             </div>
-        </div>
-    </transition>
-    <div v-if="showChannels">
-        <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
-            <EditInstChannels v-show="showInstChannels"></EditInstChannels>
         </transition>
     </div>
+
+    <div class="row">
+        <div v-if="showChannels" class="mt-5">
+            <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
+                <EditInstChannels v-show="showInstChannels"></EditInstChannels>
+            </transition>
+        </div>
+    </div>
+</div>
 </div>
 </template>
 
@@ -81,12 +87,11 @@ export default {
         return {
             currentuser: this.$store.state.auth.user,
             showInstallations: false,
-            showInstChannels: false,
+            showInstChannels: true,
         };
     },
     computed: {
         getInstallations() {
-            //return this.userInst.installations;
             return this.$store.state.installations.allInstallations.map((item) => {
                 return {
                     id: item.id,
@@ -95,14 +100,8 @@ export default {
                 }
             });
         },
-        getUsername() {
-            return this.$store.state.installations.userName;
-        },
         showChannels() {
             return this.$store.state.installations.showChannels;
-        },
-        getInstName() {
-            return this.$store.state.installations.instName;
         },
         getInstIsActive() {
             return this.$store.state.installations.isActive;
@@ -126,20 +125,27 @@ export default {
             });
         },
         changeInstallation(id) {
-            this.showInstallations = false;
-            this.showInstChannels = false;
             this.$store.commit("installations/changeInstallation", id);
-            const {
-                TagName,
-                TagGroupID,
-            } = this.$store.state.installations.allInstallations.find(
-                (item) => item.id === id
-            ).instChannels[0];
+            // check if any any channels are associated with installation
+            if (this.$store.state.installations.showChannels) {
+                const {
+                    TagName,
+                    TagGroupID
+                } = this.$store.state.installations.allInstallations.find(
+                    (item) => item.id === id
+                ).instChannels[0];
 
-            this.$store.commit("admin/setActiveChannel", {
-                TagName,
-                TagGroupID,
-            });
+                this.showInstallations = false;
+                this.showInstChannels = true;
+
+                this.$store.commit("admin/setActiveChannel", {
+                    TagName,
+                    TagGroupID,
+                });
+            } else {
+                this.showInstChannels = false;
+            }
+
         },
         checkIsActive(id) {
             return this.$store.state.installations.instId === id ? true : false;
@@ -190,7 +196,6 @@ export default {
         },
     },
     beforeMount: async function () {
-        //const name = this.$route.params.user;
         const id = this.$route.params.id;
         await this.$store.dispatch("admin/Getchannels");
         await this.$store.dispatch("installations/GetInstChannels", id);
@@ -293,35 +298,70 @@ input:checked+.slider:before {
     backface-visibility: hidden;
     perspective: 1000px;
 }
-</style>
-<style lang="scss" scoped>
-.contact-list {
-    .item {
-        &:not(:last-child) {
-            margin-bottom: 8px;
-        }
 
-        padding: 16px;
-        border-radius: 4px;
-        border: solid 1px #efefef;
-    }
+.dd {
+    width: 100%;
+    z-index: 999;
 }
 
-.modal-route {
+select {
     width: 100%;
-    height: 100%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    background: rgba($color: #000000, $alpha: 0.5);
+    height: 50px;
+    font-size: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0;
+    /* background-color: #2196f3; */
+    border: none;
+    border-bottom: 2px solid #2196f3;
+    color: #2196f3;
+    appearance: none;
+    padding: 10px;
+    padding-right: 38px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #fff;
+    /*transition: color 0.3s ease, background-color 0.3s ease, border-bottom-color 0.3s ease; */
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
 
-    .modal-content {
-        width: 50%;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: white;
-    }
+/* For IE <= 11 */
+select::-ms-expand {
+    display: none;
+}
+
+.select-icon {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 30px;
+    height: 36px;
+    pointer-events: none;
+    /* border: 2px solid #962d22;  */
+    padding-left: 5px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.select-icon svg.icon {
+    transition: fill 0.3s ease;
+    fill: #2196f3;
+}
+
+select:hover,
+select:focus {
+    color: #2196f3;
+    background-color: white;
+    border-bottom-color: #DCDCDC;
+}
+
+select:hover~.select-icon,
+select:focus~.select-icon {
+    background-color: white;
+    border-color: #2196f3;
+}
+
+select:hover~.select-icon svg.icon,
+select:focus~.select-icon svg.icon {
+    fill: #2196f3;
 }
 </style>
