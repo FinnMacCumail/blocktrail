@@ -10,6 +10,7 @@ export const installations = {
         isActive: false,
         channels: [],
         allInstallations:[],
+        // keep track of channels associated with installations
         showChannels: false
     },
     actions: {
@@ -77,6 +78,7 @@ export const installations = {
             state.instId =  state.allInstallations.find(item => item.id === id).id;
             state.instName = state.allInstallations.find(item => item.id === id).name;
             state.isActive = state.allInstallations.find(item => item.id === id).isActive;
+            state.allInstallations.find(item => item.id === id).instChannels.length == 0 ? state.showChannels = false : state.showChannels = true;
         },
         updateActiveChannel: (state, payload) => {
             var pos = state.allInstallations.map(item => item.id).indexOf(state.instId);
