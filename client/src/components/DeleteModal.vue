@@ -1,88 +1,90 @@
 <template>
-  <div>
-    <transition name="modal-content">      
-    <div v-if="isOpen">
-        <div class="overlay" @click.self="isOpen = false;">
+<div>
+    <transition name="modal-content">
+        <div v-if="isOpen">
+            <div class="overlay" @click.self="isOpen = false;">
 
-            <!-- <button type="button" class="btn btn-warning">Cancel</button> || 
+                <!-- <button type="button" class="btn btn-warning">Cancel</button> || 
             <button type="button" class="btn btn-danger">Delete</button> -->
-            <div class="modal-content">
-              <div class="modal-body">
-              <button type="button" class="bootbox-close-button close" aria-hidden="true" style="margin-top: -10px;" @click.self="isOpen = false;">×</button>
-              <div class="bootbox-body">Do you want to delete this message? </div>
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <button type="button" class="bootbox-close-button close" aria-hidden="true" style="margin-top: -10px;" @click.self="isOpen = false;">×</button>
+                        <div class="bootbox-body">Do you want to delete this message? </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" @click.self="isOpen = false;">Cancel</button>
+                        <button type="button" class="btn btn-primary" @click="deletemesage(mid)">OK</button>
+                    </div>
+                </div>
             </div>
-            <div class="modal-footer">
-            <button type="button" class="btn btn-light" @click.self="isOpen = false;">Cancel</button>
-            <button type="button" class="btn btn-primary" @click="deletemesage(mid)">OK</button>
-            </div>
-          </div>
         </div>
-      </div>
     </transition>
-    <a href="#"><font-awesome-icon icon="trash-alt" aria-hidden="true" @click="isOpen = !isOpen;" /></a>
-  </div>
+    <a href="#">
+        <font-awesome-icon icon="trash-alt" aria-hidden="true" @click="isOpen = !isOpen;" /></a>
+</div>
 </template>
 
 <script>
 export default {
-  name: "deletemodal",
-  data: function() {
-    return {
-      isOpen: false
-    };
-  },
-  props: {
-    mid: {
-      type: Number,
-      required: false,
+    name: "deletemodal",
+    data: function () {
+        return {
+            isOpen: false
+        };
+    },
+    props: {
+        mid: {
+            type: Number,
+            required: false,
+        }
+    },
+    methods: {
+        deletemesage(val) {
+            this.$store.dispatch("admin/deletetts", val);
+            this.isOpen = false
+            //this.$router.push("/admin") 
+        }
     }
-  },
-  methods: {
-    deletemesage(val) {
-      this.$store.dispatch("admin/deletetts", val);
-      this.isOpen = false
-      //this.$router.push("/admin") 
-    }
-  }
 };
 </script>
 
 <style scoped>
 .modal-content {
-  width: 500px;
-  margin: 0px auto;
-  padding: 20px;
-  background-color: #fff;
-  border-radius: 2px;
-  box-shadow: 0 2px 8px 3px;
-  transition: all 0.2s ease-in;
-  font-family: Helvetica, Arial, sans-serif;
+    width: 500px;
+    margin: 0px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px 3px;
+    transition: all 0.2s ease-in;
+    font-family: Helvetica, Arial, sans-serif;
 }
+
 .fadeIn-enter {
-  opacity: 0;
+    opacity: 0;
 }
 
 .fadeIn-leave-active {
-  opacity: 0;
-  transition: all 0.2s step-end;
+    opacity: 0;
+    transition: all 0.2s step-end;
 }
 
 .fadeIn-enter .modal-content,
 .fadeIn-leave-active.modal-content {
-  transform: scale(1.1);
+    transform: scale(1.1);
 }
 
- .overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  background: #00000094;
-  z-index: 999;
-  transition: opacity 0.2s ease;
-} 
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background: #00000094;
+    z-index: 999;
+    transition: opacity 0.2s ease;
+}
 </style>

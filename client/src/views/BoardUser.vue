@@ -1,10 +1,10 @@
 <template>
-  <div class="container">
+<div class="container">
     <Navigation></Navigation>
     <header class="jumbotron">
-      <h3>{{content}}</h3>
+        <h3>{{content}}</h3>
     </header>
-  </div>
+</div>
 </template>
 
 <script>
@@ -12,27 +12,27 @@ import UserService from '../services/user.service';
 import Navigation from '@/views/Navigation';
 
 export default {
-  name: 'User',
-  data() {
-    return {
-      content: ''
-    };
-  },
-  mounted() {
-    UserService.getUserBoard().then(
-      response => {
-        this.content = response.data;
-      },
-      error => {
-        this.content =
-          (error.response && error.response.data) ||
-          error.message ||
-          error.toString();
-      }
-    );
-  },
-  components: {
-    'Navigation': Navigation
-  }
+    name: 'User',
+    data() {
+        return {
+            content: ''
+        };
+    },
+    mounted() {
+        UserService.getUserBoard().then(
+            response => {
+                this.content = response.data;
+            },
+            error => {
+                this.content =
+                    (error.response && error.response.data) ||
+                    error.message ||
+                    error.toString();
+            }
+        );
+    },
+    components: {
+        'Navigation': Navigation
+    }
 };
 </script>

@@ -9,8 +9,8 @@
         <v-select label="TagName" @input="setActiveChannel" :options="channels" :value="$store.state.admin.activeChannel"></v-select>
     </div>
 
-     <div class="col-sm-12">
-       <table class="table table-hover">
+    <div class="col-sm-12">
+        <table class="table table-hover">
             <thead class="thead-dark">
                 <tr>
                     <th scope="col">SSML</th>
@@ -38,8 +38,8 @@
                     </td>
                 </tr>
             </tbody>
-        </table> 
-        
+        </table>
+
     </div>
 </div>
 </template>

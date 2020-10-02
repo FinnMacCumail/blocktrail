@@ -1,77 +1,68 @@
 <template>
-  <div>
-    <select
-      class="form-control chansel"
-      @change="onChange($event.target.value)"
-      v-model="selectValue"
-    >
-      <option
-        v-for="(selectValue, index) in getSelectValues"
-        :value="selectValue"
-        :key="index"
-        :selected="selectValue === chanid"
-        >{{ getdisplayvalues[index] }}</option
-      >
+<div>
+    <select class="form-control chansel" @change="onChange($event.target.value)" v-model="selectValue">
+        <option v-for="(selectValue, index) in getSelectValues" :value="selectValue" :key="index" :selected="selectValue === chanid">{{ getdisplayvalues[index] }}</option>
     </select>
     <div v-if="this.error" class="triangle-border top">
-      Please select a channel.
+        Please select a channel.
     </div>
-  </div>
+</div>
 </template>
 
 <script>
-
 export default {
-  name: "selectChannel",
-  data() {
-    return {      
-      selectValue: 1,
-    };
-  },
-  props: {
-    selectedUserRating: {
-      type: Number,
-      required: false,
+    name: "selectChannel",
+    data() {
+        return {
+            selectValue: 1,
+        };
     },
-    error: {
-      type: Boolean,
+    props: {
+        selectedUserRating: {
+            type: Number,
+            required: false,
+        },
+        error: {
+            type: Boolean,
+        },
     },
-  },
-  mounted() {
-    this.selectValue = this.selectedUserRating;
-  },
-  computed: {
-    chanid() {
-      return this.selectValue;
+    mounted() {
+        this.selectValue = this.selectedUserRating;
     },
-    // check route get values from messages or admin store
-    getSelectValues() {      
-       //return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) : this.$store.state.admin.channels.map(a => a.TagGroupID)
-       console.log("route: " + this.$route.name)
-       return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) : 
-       this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({TagGroupID}) => {
-         return TagGroupID
-       });
+    computed: {
+        chanid() {
+            return this.selectValue;
+        },
+        // check route get values from messages or admin store
+        getSelectValues() {
+            return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) :
+                this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({
+                    TagGroupID
+                }) => {
+                    return TagGroupID
+                });
+        },
+        getdisplayvalues() {
+            //return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : this.$store.state.admin.channels.map(a => a.TagName)
+            return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) :
+                this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({
+                    TagName
+                }) => {
+                    return TagName
+                });
+        }
     },
-    getdisplayvalues() {
-      //return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : this.$store.state.admin.channels.map(a => a.TagName)
-      return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : 
-      this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({TagName}) => {
-         return TagName
-      });
-    }
-  },
-  methods: {
-    onChange(value) {
-      this.$parent.$emit("ratingUpdated", parseInt(value));
+    methods: {
+        onChange(value) {
+            this.$parent.$emit("ratingUpdated", parseInt(value));
+        },
     },
-  },
 };
 </script>
 
 <style>
 .chansel {
-  text-align: left;
+    text-align: left;
 }
 
 /* ============================================================================================================================
@@ -82,46 +73,50 @@ export default {
 ------------------------------------------------------------------------------------------------------------------------------- */
 
 .triangle-border {
-  position: relative;
-  padding: 15px;
-  margin: 1em 0 3em;
-  border: 5px solid red;
-  color: #333;
-  background: #fff;
-  /* css3 */
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  border-radius: 10px;
+    position: relative;
+    padding: 15px;
+    margin: 1em 0 3em;
+    border: 5px solid red;
+    color: #333;
+    background: #fff;
+    /* css3 */
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
 }
 
 /* THE TRIANGLE
 ------------------------------------------------------------------------------------------------------------------------------- */
 
 .triangle-border:before {
-  content: "";
-  position: absolute;
-  bottom: -20px; /* value = - border-top-width - border-bottom-width */
-  left: 40px; /* controls horizontal position */
-  border-width: 20px 20px 0;
-  border-style: solid;
-  border-color: red transparent;
-  /* reduce the damage in FF3.0 */
-  display: block;
-  width: 0;
+    content: "";
+    position: absolute;
+    bottom: -20px;
+    /* value = - border-top-width - border-bottom-width */
+    left: 40px;
+    /* controls horizontal position */
+    border-width: 20px 20px 0;
+    border-style: solid;
+    border-color: red transparent;
+    /* reduce the damage in FF3.0 */
+    display: block;
+    width: 0;
 }
 
 /* creates the smaller  triangle */
 .triangle-border:after {
-  content: "";
-  position: absolute;
-  bottom: -13px; /* value = - border-top-width - border-bottom-width */
-  left: 47px; /* value = (:before left) + (:before border-left) - (:after border-left) */
-  border-width: 13px 13px 0;
-  border-style: solid;
-  border-color: #fff transparent;
-  /* reduce the damage in FF3.0 */
-  display: block;
-  width: 0;
+    content: "";
+    position: absolute;
+    bottom: -13px;
+    /* value = - border-top-width - border-bottom-width */
+    left: 47px;
+    /* value = (:before left) + (:before border-left) - (:after border-left) */
+    border-width: 13px 13px 0;
+    border-style: solid;
+    border-color: #fff transparent;
+    /* reduce the damage in FF3.0 */
+    display: block;
+    width: 0;
 }
 
 /* Variant : top
@@ -129,19 +124,23 @@ export default {
 
 /* creates the larger triangle */
 .triangle-border.top:before {
-  top: -20px; /* value = - border-top-width - border-bottom-width */
-  bottom: auto;
-  left: auto;
-  right: 40px; /* controls horizontal position */
-  border-width: 0 20px 20px;
+    top: -20px;
+    /* value = - border-top-width - border-bottom-width */
+    bottom: auto;
+    left: auto;
+    right: 40px;
+    /* controls horizontal position */
+    border-width: 0 20px 20px;
 }
 
 /* creates the smaller  triangle */
 .triangle-border.top:after {
-  top: -13px; /* value = - border-top-width - border-bottom-width */
-  bottom: auto;
-  left: auto;
-  right: 47px; /* value = (:before right) + (:before border-right) - (:after border-right) */
-  border-width: 0 13px 13px;
+    top: -13px;
+    /* value = - border-top-width - border-bottom-width */
+    bottom: auto;
+    left: auto;
+    right: 47px;
+    /* value = (:before right) + (:before border-right) - (:after border-right) */
+    border-width: 0 13px 13px;
 }
 </style>

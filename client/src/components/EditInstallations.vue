@@ -1,7 +1,7 @@
 <template>
 <div>
     <div class="row alert alert-info ei" role="alert">
-        <div class="alert " role="alert"  v-for="vals in getInstallations(getInstId)" v-bind:key="vals.TagGroupID">
+        <div class="alert " role="alert" v-for="vals in getInstallations(getInstId)" v-bind:key="vals.TagGroupID">
             {{ vals.TagName }}
             <label class="switch">
                 <input type="checkbox" :name="vals.TagGroupID" :value="vals.Active" :checked="vals.Active" @change="onChange(vals)" />
@@ -34,13 +34,11 @@ export default {
                 (item) =>
                 selectedInstallations.instChannels.some(
                     (x) => x.TagGroupID === item.TagGroupID
-                ) ?
-                {
+                ) ? {
                     Active: 1,
                     TagGroupID: item.TagGroupID,
                     TagName: item.TagName
-                } :
-                {
+                } : {
                     Active: 0,
                     TagGroupID: item.TagGroupID,
                     TagName: item.TagName
@@ -126,6 +124,6 @@ input:checked+.slider:before {
 }
 
 .ei {
-  margin-top:1rem;
+    margin-top: 1rem;
 }
 </style>
