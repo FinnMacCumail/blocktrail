@@ -158,14 +158,34 @@ async function userUpdate(req, res) {
   }
 }
 
-exports.getInstChannels = async  (req, res) => {
-  var inschans = await installation.findOne({
-    where: { id: req.params.id },
-    include: [{ model: tagGroup, as: "instChannels" }]
+// retrieve userby Id
+exports.getInstChannels = async (req, res) => {
+
+  const id = req.params.id;
+  const attributes = ["id", "username"];
+  const instAttributes = ["id","name", "isActive"];
+  const chanAttributes = ["TagGroupID", "TagName"]
+
+
+  let user1 = await user.findOne({
+    where: { id: id },
+    attributes: attributes, 
+    include: [
+      {
+        model: installation,
+        attributes: instAttributes,
+        include:[{
+          model: tagGroup,
+          as: "instChannels",
+          attributes: chanAttributes
+        }]
+      }
+    ]
   });
 
-  res.send(inschans.instChannels);
-}
+  res.send(user1);
+};
+
 
 // set Active property on channel
 exports.updateActiveChannel =  async (req, res) => {
@@ -184,9 +204,14 @@ exports.updateActiveChannel =  async (req, res) => {
     await association.destroy()
    }
 
+   const chanAttributes = ["TagGroupID", "TagName"]
    var inschans = await installation.findOne({
     where: { id: req.body.InstId },
-    include: [{ model: tagGroup, as: "instChannels" }]
+    include: [{ 
+      model: tagGroup, 
+      as: "instChannels",
+      attributes: chanAttributes
+    }]
   });
 
   res.send(inschans.instChannels);
