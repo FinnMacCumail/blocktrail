@@ -1,5 +1,6 @@
-const _ = require('underscore')
-const fs = require('fs')
+const _ = require('underscore');
+const fs = require('fs');
+const db = require("../models");
 
 // write to text file
 async function writeToFile(chanId) {
@@ -20,7 +21,7 @@ async function writeToFile(chanId) {
 		{
 			where: {
 				TagGroupID: chanId
-}
+			}
 		}
 	);
 
@@ -30,7 +31,7 @@ async function writeToFile(chanId) {
 			VoiceId: item.VoiceId,
 			MID: item.MID,
 			SORTID: item.TagGroups.map(si => si.ttsTag.SORTID)[0]
-}
+		}
 	});
 
 	var jsonContent = JSON.stringify(nm, null, "\n");
@@ -47,22 +48,27 @@ const writePromise = (text, tags) => {
 };
 
 // list channels in client vue
-// app.get('/api/listchannels'
-
-async function getAsyncChan(args, startRow, pool) {
-
-	let sql = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, ' +
+// using sequelize raw query
+async function getSeqChannels(tagGroupId, startRow) {
+	
+	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, ' +
 	'CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, m.`MID`, t.`SSML`, ts.TAGID as ChanId, t.`VoiceId` ' +
 	'FROM allmessages a ' +
 	'left join `mftm-Mess` m on m.`ID` = a.`id` && m.TBID = a.`db` ' +
 	'left join `TTS` t on t.`MID` = m.`MID` ' +
 	'left join TTS_TAG ts ' +
 	'on ts.TTSID = t.TTSID ' +	
-	'where ts.TAGID = ?' + 
-	`order by ts.SORTID LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
+	'where ts.TAGID = (:tagGroupId)' + 
+	` order by ts.SORTID LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`;
 
-	let retval = await dbquery(sql, args, pool)
-	return retval
+	const retdata = await db.sequelize.query(query, {
+		replacements: {tagGroupId: tagGroupId},
+		type: db.sequelize.QueryTypes.SELECT, logging: (sql, queryObject) => {
+			sendToElasticAndLogToConsole(sql, queryObject)
+		}
+	});
+
+	return retdata;
 }
 
 // admin edit tts
@@ -83,10 +89,16 @@ async function getAdminTts(args, pool) {
 	return retval
 }
 
+function sendToElasticAndLogToConsole(sql, queryObject) {
+	// save the `sql` query in Elasticsearch
+	console.log(sql);
+	console.log('-------------------------------------------');
+	console.log(queryObject);
+	// use the queryObject if needed (e.g. for debugging)
+}
+
 module.exports = {	
-	dbquery,
-	asyQuery,
-	someFunc,
-	getAsyncChan,
-	getAdminTts
+	getSeqChannels,
+	getAdminTts,
+	writeToFile
 }
