@@ -79,11 +79,15 @@ export const admin = {
             state.activeChannel = state.channels.reduce(function (res, obj) {
                 return (obj.id < res.id) ? obj : res;
             });
-            state.title = state.activeChannel.TagName
+            state.title = state.activeChannel.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                return c.toUpperCase();
+            })
         },
         setActiveChannel(state, channel) {
             state.activeChannel = channel
-            state.title = state.activeChannel.TagName
+            state.title = state.activeChannel.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                return c.toUpperCase();
+            })
         },
         updateActive(state, payload) {
             state.channels = [...state.channels.map(item => item.TagGroupID !== payload.TagGroupID ? item : { ...item, ...payload })]
