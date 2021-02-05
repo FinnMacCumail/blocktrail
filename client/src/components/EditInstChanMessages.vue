@@ -7,7 +7,7 @@
                     <span @click="handleClick()" class="faicon">
                         <font-awesome-icon icon="window-close" aria-hidden="true" size="3x" class="float-right" /></span>
                     <p>{{ result.utf8_data }}</p>
-                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" v-on:annotationupdate="annotationchange($event)"></Polly>
+                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=true v-on:annotationupdate="annotationchange($event)"></Polly>
                 </div>
             </div>
         </div>
