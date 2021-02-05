@@ -3,23 +3,23 @@
 {
 
 
-"SSML": "<speak>\n                    <p>http://cryptograffiti.info\n</p></speak>",
+"SSML": "<speak>                    <p>BTCChina Pool <break time=\"1s\"></break>2014-02-25 Love 英 by TATA</p></speak>",
 
 
-"VoiceId": "Geraint",
+"VoiceId": "Emma",
 
 
-"MID": 267,
+"MID": 6,
 
 
-"SORTID": 1
+"SORTID": 47
 
 },
 
 {
 
 
-"SSML": "<speak>\n                    <p>I need more bitcoins</p></speak>",
+"SSML": "<speak>                    <p>I need more bitcoins</p></speak>",
 
 
 "VoiceId": "Kimberly",
@@ -28,14 +28,14 @@
 "MID": 58,
 
 
-"SORTID": 2
+"SORTID": 45
 
 },
 
 {
 
 
-"SSML": "<speak>\n                    <p>--Paybitcoin.info---</p></speak>",
+"SSML": "<speak>                    <p>--Paybitcoin.info---</p></speak>",
 
 
 "VoiceId": "Raveena",
@@ -44,7 +44,7 @@
 "MID": 59,
 
 
-"SORTID": 3
+"SORTID": 46
 
 },
 
@@ -115,16 +115,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>I'm starting a new bus service called Godot, for the obvious pun potential.</p></speak>",
+"SSML": "<speak>\n                    <p>BlockTrail - Advanced Bitcoin Functionality Made Easy\n\n==Secure Payments==\nCreate secure multi-signature transactions without giving up access to your Bitcoins\n- Unlimited addresses using one master key\n- Automatic backups &amp; loss prevention\n\n==Bitcoin Data==\nRefined data on transactions, addresses, and economy analytics delivered to any platform\n- Real-time address &amp; transaction data\n- Economy and network analytics\n\n==Developer Friendly==\nOur SDK makes integrating Bitcoin functionality into your applications easy and painless.\n- Easy to use without prior bitcoin knowledge\n- Native SDK's in PHP, Python and Node.JS\n\nhttps://www.blocktrail.com/</p></speak>",
 
 
-"VoiceId": "Matthew",
+"VoiceId": "Amy",
 
 
-"MID": 373,
+"MID": 68,
 
 
-"SORTID": 8
+"SORTID": 27
 
 },
 
@@ -275,6 +275,22 @@
 {
 
 
+"SSML": "<speak>\n                    <p> Dar Aliens,\n\nHey.\n\nSincerely,\nEMBII &amp; Atom Sea MBII</p></speak>",
+
+
+"VoiceId": "Joanna",
+
+
+"MID": 242,
+
+
+"SORTID": 33
+
+},
+
+{
+
+
 "SSML": "<speak>\n                    <p>http://righto.com/bc</p></speak>",
 
 
@@ -291,16 +307,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>BTCChina Pool <break time=\"1s\"></break>2014-02-25 Love 英 by TATA</p></speak>",
+"SSML": "<speak>\n                    <p>http://cryptograffiti.info\n</p></speak>",
 
 
-"VoiceId": "Emma",
+"VoiceId": "Geraint",
 
 
-"MID": 6,
+"MID": 267,
 
 
-"SORTID": 19
+"SORTID": 1
 
 },
 
@@ -403,6 +419,22 @@
 {
 
 
+"SSML": "<speak>\n                    <p>David Bowie Born: David Robert Jones, 8 January 1947, Died  10 January 2016. Image Credits:\"David Bowie 1975\" by RCA Records - eBay front back. Licensed under Public Domain via Commons - https://commons.wikimedia.org/wiki/File:David_Bowie_1975.jpg</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 343,
+
+
+"SORTID": 28
+
+},
+
+{
+
+
 "SSML": "<speak>\n                    <p>SPAM SPAM SPAM SPAM</p></speak>",
 
 
@@ -419,32 +451,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>BlockTrail - Advanced Bitcoin Functionality Made Easy\n\n==Secure Payments==\nCreate secure multi-signature transactions without giving up access to your Bitcoins\n- Unlimited addresses using one master key\n- Automatic backups &amp; loss prevention\n\n==Bitcoin Data==\nRefined data on transactions, addresses, and economy analytics delivered to any platform\n- Real-time address &amp; transaction data\n- Economy and network analytics\n\n==Developer Friendly==\nOur SDK makes integrating Bitcoin functionality into your applications easy and painless.\n- Easy to use without prior bitcoin knowledge\n- Native SDK's in PHP, Python and Node.JS\n\nhttps://www.blocktrail.com/</p></speak>",
+"SSML": "<speak>\n                    <p>I'm starting a new bus service called Godot, for the obvious pun potential.</p></speak>",
 
 
-"VoiceId": "Amy",
+"VoiceId": "Matthew",
 
 
-"MID": 68,
+"MID": 373,
 
 
-"SORTID": 27
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>David Bowie Born: David Robert Jones, 8 January 1947, Died  10 January 2016. Image Credits:\"David Bowie 1975\" by RCA Records - eBay front back. Licensed under Public Domain via Commons - https://commons.wikimedia.org/wiki/File:David_Bowie_1975.jpg</p></speak>",
-
-
-"VoiceId": "Emma",
-
-
-"MID": 343,
-
-
-"SORTID": 28
+"SORTID": 8
 
 },
 
@@ -493,22 +509,6 @@
 
 
 "SORTID": 32
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p> Dar Aliens,\n\nHey.\n\nSincerely,\nEMBII &amp; Atom Sea MBII</p></speak>",
-
-
-"VoiceId": "Joanna",
-
-
-"MID": 242,
-
-
-"SORTID": 33
 
 },
 
@@ -685,22 +685,6 @@
 
 
 "SORTID": 44
-
-},
-
-{
-
-
-"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
-
-
-"VoiceId": "Salli",
-
-
-"MID": 9,
-
-
-"SORTID": 45
 
 }
 ]

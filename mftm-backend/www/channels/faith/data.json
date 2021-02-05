@@ -99,7 +99,7 @@
 {
 
 
-"SSML": "<speak>\n                    <p><prosody rate=\"slow\">Benedictus Deus. Benedictum Nomen Sanctum eius.</prosody></p></speak>",
+"SSML": "<speak>                    <p><prosody rate=\"slow\">Benedictus Deus. Benedictum Nomen Sanctum eius.</prosody></p></speak>",
 
 
 "VoiceId": "Giorgio",
@@ -509,22 +509,6 @@
 
 
 "SORTID": 33
-
-},
-
-{
-
-
-"SSML": "<speak>Eligius</speak>",
-
-
-"VoiceId": "Amy",
-
-
-"MID": 639,
-
-
-"SORTID": 34
 
 }
 ]

@@ -3,16 +3,48 @@
 {
 
 
-"SSML": "<speak>                    <p>VICTOR SEBOROWSKI MARRIED TRACEY SOLOMON IN MILLFORD MI</p></speak>",
+"SSML": "<speak>                    <p>[BTCChina.com] <amazon:breath duration=\"medium\" volume=\"medium\"></amazon:breath>Quentin Young Benzle,<amazon:breath duration=\"short\" volume=\"loud\"></amazon:breath> We Love You!</p></speak>",
 
 
-"VoiceId": "Joey",
+"VoiceId": "Kendra",
 
 
-"MID": 20,
+"MID": 2,
 
 
-"SORTID": 2
+"SORTID": 120
+
+},
+
+{
+
+
+"SSML": "\n                    <p>Buddy is the<emphasis level=\"strong\"> best </emphasis>dog in the world</p>",
+
+
+"VoiceId": "Geraint",
+
+
+"MID": 5,
+
+
+"SORTID": 13
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>Eye'm the strongest!</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 18,
+
+
+"SORTID": 119
 
 },
 
@@ -45,22 +77,6 @@
 
 
 "SORTID": 5
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>[BTCChina.com] <amazon:breath duration=\"medium\" volume=\"medium\"></amazon:breath>Quentin Young Benzle,<amazon:breath duration=\"short\" volume=\"loud\"></amazon:breath> We Love You!</p></speak>",
-
-
-"VoiceId": "Kendra",
-
-
-"MID": 2,
-
-
-"SORTID": 6
 
 },
 
@@ -131,80 +147,80 @@
 {
 
 
-"SSML": "<speak>\n                    <p>alete Dini ama a Mailu Espalla.\n</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] Happy 4th anniversary Emily! Love you always - Chris</p></speak>",
 
 
-"VoiceId": "Giorgio",
+"VoiceId": "Salli",
 
 
-"MID": 155,
+"MID": 123,
 
 
-"SORTID": 11
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>RAJ ♥ JESS-POOCHIES4LYFE!\nI promise to love you \nuntil the last beat of my heart.\nYou are my everything.</p></speak>",
-
-
-"VoiceId": "Matthew",
-
-
-"MID": 178,
-
-
-"SORTID": 12
+"SORTID": 40
 
 },
 
 {
 
 
-"SSML": "\n                    <p>Buddy is the<emphasis level=\"strong\"> best </emphasis>dog in the world</p>",
-
-
-"VoiceId": "Geraint",
-
-
-"MID": 5,
-
-
-"SORTID": 13
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>I love you more than Narcissus loved himself.</p></speak>",
-
-
-"VoiceId": "Kendra",
-
-
-"MID": 254,
-
-
-"SORTID": 14
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>HaoBTC/♥Qiong&amp;Asbjørn ♥2015.8.22♥the fir</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] Hi Andrea!! ♥</p></speak>",
 
 
 "VoiceId": "Emma",
 
 
-"MID": 139,
+"MID": 124,
 
 
-"SORTID": 15
+"SORTID": 62
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>[BTCChina.com] 谷紫玉、爸妈祝你永远幸福快乐！LOVE YOU</p></speak>",
+
+
+"VoiceId": "Zhiyu",
+
+
+"MID": 125,
+
+
+"SORTID": 90
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>[BTCChina.com] To Ja, Jessalyn and Jamie-Leigh. I love you all forever</p></speak>",
+
+
+"VoiceId": "Geraint",
+
+
+"MID": 126,
+
+
+"SORTID": 79
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>[BTCChina.com] Tyler Odean ♥ Laura Holmes</p></speak>",
+
+
+"VoiceId": "Ivy",
+
+
+"MID": 127,
+
+
+"SORTID": 27
 
 },
 
@@ -227,32 +243,32 @@
 {
 
 
-"SSML": "<speak>\n                    <p>Jonathan Bertrand ♥ Catherine Batista-Prevost\n\nSince November 19 2016</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] 荣清永远爱陈欢！2015.6.15</p></speak>",
 
 
-"VoiceId": "Joanna",
+"VoiceId": "Zhiyu",
 
 
-"MID": 169,
+"MID": 129,
 
 
-"SORTID": 17
+"SORTID": 53
 
 },
 
 {
 
 
-"SSML": "<speak>\n                    <p>\\000000000000000063:Thinking of you ♥\n\n#Loraine #Elizabeth #Torp \n#Bobby #WhiteLNK|00000000000000000000000066*9777d574716081a3fc25ea66590cb9d8b171b4c180cad3dc1a16997263207b6c\nLoraine#############Elizabeth###########Torp################Bobby###############White###############</p></speak>",
+"SSML": "<speak>\n                    <p>[BTCChina.com] 钟秋岭LOVE向佳一万年</p></speak>",
 
 
-"VoiceId": "Emma",
+"VoiceId": "Zhiyu",
 
 
-"MID": 174,
+"MID": 130,
 
 
-"SORTID": 18
+"SORTID": 58
 
 },
 
@@ -323,16 +339,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>Viljami Räisä and Heidi Suokas got engaged the first day of March 2016 ♥\n</p></speak>",
+"SSML": "<speak>\n                    <p>/BTCC/ 比特币区块链，见证爱情永不变~任婧王明星</p></speak>",
 
 
-"VoiceId": "Raveena",
+"VoiceId": "Zhiyu",
 
 
-"MID": 149,
+"MID": 135,
 
 
-"SORTID": 23
+"SORTID": 34
 
 },
 
@@ -387,16 +403,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>[BTCChina.com] Tyler Odean ♥ Laura Holmes</p></speak>",
+"SSML": "<speak>\n                    <p>HaoBTC/♥Qiong&amp;Asbjørn ♥2015.8.22♥the fir</p></speak>",
 
 
-"VoiceId": "Ivy",
+"VoiceId": "Emma",
 
 
-"MID": 127,
+"MID": 139,
 
 
-"SORTID": 27
+"SORTID": 15
 
 },
 
@@ -499,16 +515,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>/BTCC/ 比特币区块链，见证爱情永不变~任婧王明星</p></speak>",
+"SSML": "<speak>\n                    <p>Viljami Räisä and Heidi Suokas got engaged the first day of March 2016 ♥\n</p></speak>",
 
 
-"VoiceId": "Zhiyu",
+"VoiceId": "Raveena",
 
 
-"MID": 135,
+"MID": 149,
 
 
-"SORTID": 34
+"SORTID": 23
 
 },
 
@@ -547,16 +563,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>Ronald Bynoe Loves Judith Bynoe with all his heart!!! May 23rd, 2008 (:</p></speak>",
+"SSML": "<speak>\n                    <p>HF ♥ Jen A.        </p></speak>",
 
 
-"VoiceId": "Emma",
+"VoiceId": "Raveena",
 
 
-"MID": 294,
+"MID": 152,
 
 
-"SORTID": 37
+"SORTID": 89
 
 },
 
@@ -595,16 +611,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>[BTCChina.com] Happy 4th anniversary Emily! Love you always - Chris</p></speak>",
+"SSML": "<speak>\n                    <p>alete Dini ama a Mailu Espalla.\n</p></speak>",
 
 
-"VoiceId": "Salli",
+"VoiceId": "Giorgio",
 
 
-"MID": 123,
+"MID": 155,
 
 
-"SORTID": 40
+"SORTID": 11
 
 },
 
@@ -787,32 +803,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>Dominika Kowacz i Adam Bukowski: Zakochani i wiadomi, e Nasza mio to ncemy razem i przez wiat! Sakrament maestwa zawarty w dniu 10.12.2016 roku o godzinie 14:00 w kociele NMP z Lourdes przy ul. Misjonarskiej 37 w Krakowie. </p></speak>",
+"SSML": "<speak>\n                    <p>Jonathan Bertrand ♥ Catherine Batista-Prevost\n\nSince November 19 2016</p></speak>",
 
 
-"VoiceId": "Emma",
+"VoiceId": "Joanna",
 
 
-"MID": 282,
+"MID": 169,
 
 
-"SORTID": 52
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>[BTCChina.com] 荣清永远爱陈欢！2015.6.15</p></speak>",
-
-
-"VoiceId": "Zhiyu",
-
-
-"MID": 129,
-
-
-"SORTID": 53
+"SORTID": 17
 
 },
 
@@ -883,16 +883,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>[BTCChina.com] 钟秋岭LOVE向佳一万年</p></speak>",
+"SSML": "<speak>\n                    <p>\\000000000000000063:Thinking of you ♥\n\n#Loraine #Elizabeth #Torp \n#Bobby #WhiteLNK|00000000000000000000000066*9777d574716081a3fc25ea66590cb9d8b171b4c180cad3dc1a16997263207b6c\nLoraine#############Elizabeth###########Torp################Bobby###############White###############</p></speak>",
 
 
-"VoiceId": "Zhiyu",
+"VoiceId": "Emma",
 
 
-"MID": 130,
+"MID": 174,
 
 
-"SORTID": 58
+"SORTID": 18
 
 },
 
@@ -947,16 +947,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>[BTCChina.com] Hi Andrea!! ♥</p></speak>",
+"SSML": "<speak>\n                    <p>RAJ ♥ JESS-POOCHIES4LYFE!\nI promise to love you \nuntil the last beat of my heart.\nYou are my everything.</p></speak>",
 
 
-"VoiceId": "Emma",
+"VoiceId": "Matthew",
 
 
-"MID": 124,
+"MID": 178,
 
 
-"SORTID": 62
+"SORTID": 12
 
 },
 
@@ -1043,16 +1043,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>Te amo mi reina!</p></speak>",
+"SSML": "<speak>\n                    <p>Dani ♥ Kathi</p></speak>",
 
 
-"VoiceId": "Penélope",
+"VoiceId": "Emma",
 
 
-"MID": 283,
+"MID": 186,
 
 
-"SORTID": 68
+"SORTID": 87
 
 },
 
@@ -1219,16 +1219,16 @@
 {
 
 
-"SSML": "<speak>\n                    <p>[BTCChina.com] To Ja, Jessalyn and Jamie-Leigh. I love you all forever</p></speak>",
+"SSML": "<speak>\n                    <p>I love you more than Narcissus loved himself.</p></speak>",
 
 
-"VoiceId": "Geraint",
+"VoiceId": "Kendra",
 
 
-"MID": 126,
+"MID": 254,
 
 
-"SORTID": 79
+"SORTID": 14
 
 },
 
@@ -1347,16 +1347,32 @@
 {
 
 
-"SSML": "<speak>\n                    <p>Dani ♥ Kathi</p></speak>",
+"SSML": "<speak>\n                    <p>Dominika Kowacz i Adam Bukowski: Zakochani i wiadomi, e Nasza mio to ncemy razem i przez wiat! Sakrament maestwa zawarty w dniu 10.12.2016 roku o godzinie 14:00 w kociele NMP z Lourdes przy ul. Misjonarskiej 37 w Krakowie. </p></speak>",
 
 
 "VoiceId": "Emma",
 
 
-"MID": 186,
+"MID": 282,
 
 
-"SORTID": 87
+"SORTID": 52
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>Te amo mi reina!</p></speak>",
+
+
+"VoiceId": "Penélope",
+
+
+"MID": 283,
+
+
+"SORTID": 68
 
 },
 
@@ -1379,32 +1395,32 @@
 {
 
 
-"SSML": "<speak>\n                    <p>HF ♥ Jen A.        </p></speak>",
+"SSML": "<speak>\n                    <p>Ronald Bynoe Loves Judith Bynoe with all his heart!!! May 23rd, 2008 (:</p></speak>",
 
 
-"VoiceId": "Raveena",
+"VoiceId": "Emma",
 
 
-"MID": 152,
+"MID": 294,
 
 
-"SORTID": 89
+"SORTID": 37
 
 },
 
 {
 
 
-"SSML": "<speak>\n                    <p>[BTCChina.com] 谷紫玉、爸妈祝你永远幸福快乐！LOVE YOU</p></speak>",
+"SSML": "<speak>                    <p>   I LIKE TURTLES   </p></speak>",
 
 
-"VoiceId": "Zhiyu",
+"VoiceId": "Marlene",
 
 
-"MID": 125,
+"MID": 314,
 
 
-"SORTID": 90
+"SORTID": 118
 
 },
 
@@ -1501,6 +1517,22 @@
 
 
 "SORTID": 96
+
+},
+
+{
+
+
+"SSML": "<speak><p>A successful man is one who makes more money than his wife can spend.A successful woman is one who can find such a man. -- Lana Turner</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 423,
+
+
+"SORTID": 114
 
 },
 
@@ -1779,22 +1811,6 @@
 {
 
 
-"SSML": "<speak><p>A successful man is one who makes more money than his wife can spend.A successful woman is one who can find such a man. -- Lana Turner</p></speak>",
-
-
-"VoiceId": "Emma",
-
-
-"MID": 423,
-
-
-"SORTID": 114
-
-},
-
-{
-
-
 "SSML": "<speak><p>Baby, don't hurt me</p></speak>",
 
 
@@ -1843,48 +1859,16 @@
 {
 
 
-"SSML": "<speak>                    <p>   I LIKE TURTLES   </p></speak>",
+"SSML": "<speak>Yukkuri Shiteitte ne</speak>",
 
 
-"VoiceId": "Marlene",
+"VoiceId": "Ewa",
 
 
-"MID": 314,
+"MID": 656,
 
 
-"SORTID": 118
-
-},
-
-{
-
-
-"SSML": "<speak>                    <p>Eye'm the strongest!</p></speak>",
-
-
-"VoiceId": "Amy",
-
-
-"MID": 18,
-
-
-"SORTID": 119
-
-},
-
-{
-
-
-"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
-
-
-"VoiceId": "Joey",
-
-
-"MID": 9,
-
-
-"SORTID": 120
+"SORTID": 121
 
 }
 ]

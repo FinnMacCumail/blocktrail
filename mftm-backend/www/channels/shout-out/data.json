@@ -3,6 +3,70 @@
 {
 
 
+"SSML": "<speak>\n                    <p>btcchina.com | Never wrestle with a pig. You get dirty &amp; the pig likes it</p></speak>",
+
+
+"VoiceId": "Zhiyu",
+
+
+"MID": 8,
+
+
+"SORTID": 18
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
+
+
+"VoiceId": "Joey",
+
+
+"MID": 9,
+
+
+"SORTID": 97
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
+
+
+"VoiceId": "Matthew",
+
+
+"MID": 16,
+
+
+"SORTID": 92
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>VICTOR SEBOROWSKI MARRIED TRACEY SOLOMON IN MILLFORD MI</p></speak>",
+
+
+"VoiceId": "Joey",
+
+
+"MID": 20,
+
+
+"SORTID": 96
+
+},
+
+{
+
+
 "SSML": "<speak>                    <p>Supply and demanddictates that a fivedollar bitcoin is ok -- coinabul_jay</p></speak>",
 
 
@@ -12,7 +76,7 @@
 "MID": 37,
 
 
-"SORTID": 3
+"SORTID": 98
 
 },
 
@@ -45,6 +109,38 @@
 
 
 "SORTID": 5
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>Vitilemna is a popular medicine manufactured in Czech Republic specially for treatment of vitiligo and psoriasis. It strengthens immune system, improves overall condition and helps fight colds and flus. All ingredients of Vitilemna are natural and packed in light-protective cans. Vitilemna meets all European quality standards.\n\nIngredients: Lemna minor extract, amaranth, sorbitol, propolisis extract, avicel.\n\nUsage: In case of vitiligo and psoriasis consume 30 minutes before meal with half glass of water:\n\n    adults — 1 pill 3-4 times per day;\n    kids under 12 years — 1 pill 2 times per day.\n\nTo increase immune support consume 30 minutes before meal with half glass of water:\n\n    adults — 1-2 pills per day;\n    kids under 12 years — 1 pill per day.\n\nIt is recommended to stop therapy for 1 month every 6 months.\n\nContradiction: Not suitable for kids under 6 years and when allergic to honey.\n\nSide effects: Not known\n\nOne piece of this item will last for 1 month. Minimal recommencount for bitcoin \nhttp://stopvitiligo.ru/\nhttp://littlewonderplus.com/index.php?page=payment</p></speak>",
+
+
+"VoiceId": "Geraint",
+
+
+"MID": 79,
+
+
+"SORTID": 32
+
+},
+
+{
+
+
+"SSML": "<speak>                    <p>testing</p></speak>",
+
+
+"VoiceId": "Zeina",
+
+
+"MID": 193,
+
+
+"SORTID": 95
 
 },
 
@@ -243,22 +339,6 @@
 {
 
 
-"SSML": "<speak>\n                    <p>btcchina.com | Never wrestle with a pig. You get dirty &amp; the pig likes it</p></speak>",
-
-
-"VoiceId": "Zhiyu",
-
-
-"MID": 8,
-
-
-"SORTID": 18
-
-},
-
-{
-
-
 "SSML": "<speak>\n                    <p>Thanks for supporting CryptoGraffiti!!!\n</p></speak>",
 
 
@@ -445,22 +525,6 @@
 
 
 "SORTID": 31
-
-},
-
-{
-
-
-"SSML": "<speak>\n                    <p>Vitilemna is a popular medicine manufactured in Czech Republic specially for treatment of vitiligo and psoriasis. It strengthens immune system, improves overall condition and helps fight colds and flus. All ingredients of Vitilemna are natural and packed in light-protective cans. Vitilemna meets all European quality standards.\n\nIngredients: Lemna minor extract, amaranth, sorbitol, propolisis extract, avicel.\n\nUsage: In case of vitiligo and psoriasis consume 30 minutes before meal with half glass of water:\n\n    adults — 1 pill 3-4 times per day;\n    kids under 12 years — 1 pill 2 times per day.\n\nTo increase immune support consume 30 minutes before meal with half glass of water:\n\n    adults — 1-2 pills per day;\n    kids under 12 years — 1 pill per day.\n\nIt is recommended to stop therapy for 1 month every 6 months.\n\nContradiction: Not suitable for kids under 6 years and when allergic to honey.\n\nSide effects: Not known\n\nOne piece of this item will last for 1 month. Minimal recommencount for bitcoin \nhttp://stopvitiligo.ru/\nhttp://littlewonderplus.com/index.php?page=payment</p></speak>",
-
-
-"VoiceId": "Geraint",
-
-
-"MID": 79,
-
-
-"SORTID": 32
 
 },
 
@@ -1155,6 +1219,22 @@
 {
 
 
+"SSML": "<speak>the test</speak>",
+
+
+"VoiceId": "Zeina",
+
+
+"MID": 507,
+
+
+"SORTID": 94
+
+},
+
+{
+
+
 "SSML": "<speak><p>HT敠*?#̼'!4V</p></speak>",
 
 
@@ -1379,64 +1459,48 @@
 {
 
 
-"SSML": "<speak>                    <p>You are the smartest and most beautiful woman I have ever met! I hope I get to grow old and grumpy with you! Happy Valentines Kmart!</p></speak>",
+"SSML": "<speak>Yukkuri Shiteitte ne</speak>",
 
 
-"VoiceId": "Matthew",
+"VoiceId": "Mads",
 
 
-"MID": 16,
+"MID": 656,
 
 
-"SORTID": 92
+"SORTID": 102
 
 },
 
 {
 
 
-"SSML": "<speak>the test</speak>",
+"SSML": "<speak>I love my neighbor as myself for the love of Thee.</speak>",
+
+
+"VoiceId": "Liv",
+
+
+"MID": 657,
+
+
+"SORTID": 100
+
+},
+
+{
+
+
+"SSML": "<speak>I confess to Almighty God, to blessed Mary ever Virgin, ...</speak>",
 
 
 "VoiceId": "Zeina",
 
 
-"MID": 507,
+"MID": 658,
 
 
-"SORTID": 94
-
-},
-
-{
-
-
-"SSML": "<speak>                    <p>testing</p></speak>",
-
-
-"VoiceId": "Zeina",
-
-
-"MID": 193,
-
-
-"SORTID": 95
-
-},
-
-{
-
-
-"SSML": "<speak>                    <p>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.</p></speak>",
-
-
-"VoiceId": "Joey",
-
-
-"MID": 9,
-
-
-"SORTID": 96
+"SORTID": 101
 
 }
 ]
