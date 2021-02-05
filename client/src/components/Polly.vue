@@ -62,6 +62,7 @@ export default {
         error: {
             type: Boolean,
         },
+        admin: Boolean
     },
     data() {
         return {
@@ -166,8 +167,13 @@ export default {
 
                     this.$store.dispatch("messages/update", params);
                 }
-
-                this.$parent.$emit("selected", null);
+                if(this.admin) {
+                    this.$parent.$emit("selected", this.Polly.ChanId);
+                }
+                else {
+                    this.$parent.$emit("selected", null);
+                }
+                
             } else {
                 this.error = true;
             }
