@@ -97,6 +97,15 @@ function sendToElasticAndLogToConsole(sql, queryObject) {
 	// use the queryObject if needed (e.g. for debugging)
 }
 
+const dbquery = (sql, args, pool) => {
+    return new Promise((resolve, reject) => {
+        pool.query(sql, args, (err, rows, fields) => {
+            if (err) reject(err);
+            else resolve(rows);
+        })
+    })
+}
+
 module.exports = {	
 	getSeqChannels,
 	getAdminTts,
