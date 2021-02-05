@@ -14,13 +14,13 @@ export const admin = {
     actions: {
         // get tts messages on boardadmin load
         getmessages: async (context, mid) => {
-            const url = 'https://localhost:8989/api/getmessagetts/' + mid
+            const url = `${window.location.protocol}//${window.location.host}/api/getmessagetts/` + mid
             let data = await axios.get(url, { headers: authHeader() })
             context.commit('getmessages', data.data)
         },
         // delete tts
         deletetts: async (context, mid) => {
-            const url = 'https://localhost:8989/delpolly/' + mid
+            const url = `${window.location.protocol}//${window.location.host}/delpolly/` + mid
             let data = await axios.get(url, { headers: authHeader() })
         },
         // get all channels

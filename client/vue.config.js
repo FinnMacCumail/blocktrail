@@ -5,7 +5,7 @@ module.exports = {
     devServer: {
         proxy: {
             '/api' : {
-                target: 'https://localhost:8989'
+                target: 'https://localhost:3000'
             }
         }
     }    
