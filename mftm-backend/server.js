@@ -56,15 +56,17 @@ app.use(express.static('www/'))
 // static server for the www/ folder
 app.use(express.static('www/spa/'))
 
-// d.f - copy of /api/review - old route handler 
-// the search api used by both datatables search and vue client
-app.get('/api/datatables/search', (req, res) => {
-	let params = req.query
-	dbPool.getConnection((err, connection) => {
+// the search api used by front end vue client
+// sequelize with raw msql query
+app.get('/api/datatables/search', async (req, res) => {
+	let params = req.query;
 		let pageNumber = params.offset
 		let pageSize = 25;
 		//offset = (page - 1) * itemsPerPage
 		var endRow = 0;
+
+	var SqlString = db.sequelize.escape;
+
 		let startRow = ((pageNumber - 1) * pageSize) + 1
 		if (params.offset != 0) {
 			endRow = pageNumber * pageSize
@@ -89,7 +91,7 @@ app.get('/api/datatables/search', (req, res) => {
 			query += `WHERE `
 
 			if (params.search) {
-				query += `\`data\` LIKE ${connection.escape('%' + params.search + '%')} AND `
+			query += `\`data\` LIKE ${db.sequelize.escape('%' + params.search + '%')} AND `
 			}
 
 			if (params.tags) {
@@ -97,28 +99,20 @@ app.get('/api/datatables/search', (req, res) => {
 			}
 
 			query = query.replace(/AND $/, '')
-
 		}
 
 		query += `order by block_height `
 
 		query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
 
-		query += ';'
-
-		connection.query(query, [startRow, endRow], (error, results) => {
-			if (error) {
-				throw error
-				res.sendStaus(504)
-				connection.release()
-			} else {
-				connection.release()
-				res.send(results)
+	const retdata = await db.sequelize.query(query, {
+		type: db.sequelize.QueryTypes.SELECT, logging: (sql, queryObject) => {
+			sendToElasticAndLogToConsole(sql, queryObject)
 			}
-		})
-	})
+	});
 
-})
+	res.send(retdata);
+});
 
 app.use(routes)
 // routes
