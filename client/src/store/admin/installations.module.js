@@ -44,6 +44,20 @@ export const installations = {
         deleteInst: async (context, id) => {
             const url = `${window.location.protocol}//${window.location.host}/api/deleteinst/` + id
             let data = await axios.get(url, { headers: authHeader() })
+        },
+        // Update/insert messages associated with installation
+        update: async (context, payload) => {
+            const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
+            await axios.post(tagurl, payload)
+        },
+        insert: async (context, payload) => {
+            const tagurl = `${window.location.protocol}//${window.location.host}/api/inserttts`
+            await axios.post(tagurl, payload)
+        },
+        addNewChannel: async (context, newChName) => {
+            const tagurl = `${window.location.protocol}//${window.location.host}/api/addnewchannel`;
+            let data = await axios.post(tagurl, { newChName: newChName });
+            context.commit('listAllNewChannels', data.data);
         }
     },
     mutations: {
