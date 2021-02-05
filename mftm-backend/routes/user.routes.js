@@ -55,10 +55,10 @@ module.exports = function(app) {
    app.get('/api/getusers', admincontroller.getAllUsers);
   
   // admin - delete user
-  app.get('/api/deleteuser/:id', admincontroller.deleteuser)
+  app.get('/api/deleteuser/:id', admincontroller.deleteuser);
 
   // admin - get user by id
-  app.get('/api/getuser/:id', admincontroller.getUser)
+  app.get('/api/getuser/:id', admincontroller.getUser);
 
   // admin edit user
   app.post("/api/updateuser", bodyParser.json(), admincontroller.updateuser);
@@ -68,7 +68,9 @@ module.exports = function(app) {
   app.post('/api/updateins', bodyParser.json(), admincontroller.updateins);
 
   // admin - get user by id
-  app.get('/api/getinstchannel/:id', admincontroller.getInstChannels)
+  app.get('/api/getinstchannel/:id', admincontroller.getInstChannels);
 
-  app.get('/api/deleteinst/:id', admincontroller.deleteinst)
+  app.get('/api/deleteinst/:id', admincontroller.deleteinst);
+
+  app.post('/api/addnewchannel', bodyParser.json(), admincontroller.addNewChannel);
 };
