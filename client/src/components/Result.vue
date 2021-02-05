@@ -53,7 +53,7 @@
                             </transition>
                         </div>
                     </div>
-                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" v-on:annotationupdate="annotationchange($event)"></Polly>
+                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly>
                 </div>
             </transition>
         </div>
