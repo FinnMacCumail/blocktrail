@@ -414,6 +414,7 @@ router.post('/edittags', (req, res) => {
 });
 
 // showddbc.htm delete tts message
+// vue admin
 router.get('/delpolly/:tmid', function (req, res) {
 
 	var query = utils.delpolly()
