@@ -6,12 +6,12 @@
         </h2>
     </div>
     <div class="col-sm-4">
-        <v-select label="TagName" @input="setActiveChannel" :options="channels" :value="$store.state.admin.activeChannel"></v-select>
+        <v-select label="TagName" @input="setActiveChannel" :options="channels" :value="$store.state.admin.title"></v-select>
     </div>
 
     <div class="col-sm-12">
         <table class="table table-hover">
-            <thead class="thead-dark">
+            <thead class="thead-light">
                 <tr>
                     <th scope="col">SSML</th>
                     <th scope="col">VoiceID</th>
@@ -31,7 +31,7 @@
                     </td>
                     <td style="display:none;">{{ vals.MID }}</td>
                     <td class="contact-list">
-                        <editinstchanmessages :mid="vals.MID"></editinstchanmessages>
+                        <editinstchanmessages :mid="vals.MID" @selected="handleSelected($event)"></editinstchanmessages>
                     </td>
                     <td>
                         <deletemodal :mid="vals.MID"></deletemodal>
@@ -68,7 +68,16 @@ export default {
             return this.$store.state.admin.results;
         },
         channels() {
-            return this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(item => item);
+            return this.$store.state.installations.allInstallations.find(item =>
+                    item.id === this.$store.state.installations.instId)
+                .instChannels.map((item) => {
+                    return {
+                        TagGroupID: item.TagGroupID,
+                        TagName: item.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                            return c.toUpperCase();
+                        })
+                    };
+                });
         }
     },
     methods: {
@@ -80,10 +89,19 @@ export default {
         sendSsml(result) {
             this.$store.dispatch("messages/PLAY", result);
         },
-        handleSelected(transaction_hash) {
-            // handle the save event emitted, get the new set of mesasges and refresh by calling path route
-            this.$store.dispatch("admin/getmessages", this.changechan);
-            this.$router.push("/admin");
+        handleSelected(chanid) {     
+
+
+            console.log("chanid: " + chanid);
+
+            this.$store.dispatch("admin/getmessages", chanid);
+            this.$router.push("/admin/installations/" + chanid);
+
+            // if (this.$route.params.id !== chanid) {
+            //     this.$store.dispatch("admin/getmessages", chanid);
+            //     console.log(this.$route)
+            //     this.$router.push("/admin/installations/" + chanid);
+            // }
         },
         changechannel(val) {
             // handle the changechannel event from Polly ratingUpdated emit  and set data changechan property
@@ -110,7 +128,7 @@ export default {
             TagName,
             TagGroupID
         });
-    },
+    }
 };
 </script>
 
