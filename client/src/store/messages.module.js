@@ -145,9 +145,7 @@ export const messages = {
         },
         update: async (context, payload) => {
             const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
-            await axios.post(tagurl, payload)
-            //call to savetags is made but no mutation of state?
-            // need to investigate how saved state is reflected in UI?
+            await axios.post(tagurl, payload)            
         },
         insert: async (context, payload) => {
             const tagurl = `${window.location.protocol}//${window.location.host}/api/inserttts`

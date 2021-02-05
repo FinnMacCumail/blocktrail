@@ -48,7 +48,9 @@ export default {
                 this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({
                     TagName
                 }) => {
-                    return TagName
+                    return TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                        return c.toUpperCase();
+                    })
                 });
         }
     },
