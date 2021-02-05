@@ -77,7 +77,7 @@ exports.deleteuser = (req, res) => {
   });
 }
 
-exports.deleteinst = (req,res) => {
+exports.deleteinst = (req, res) => {
   const id = req.params.id
   installation.destroy({
     where: { id: id }
@@ -138,20 +138,19 @@ async function userUpdate(req, res) {
     await user1.setRoles(roles)
     if (req.body.roles.some(item => item.name = "moderator")) {
       req.body.installation.forEach(async item => {
-       // if new installation id = 0 
-       if(item.id === 0)
-       {
+        // if new installation id = 0 
+        if (item.id === 0) {
           await installation.create({ name: item.name, userId: user1.id })
-       } 
-       else {
-        var toUpdate = await installation.findOne({
-          where: {id: item.id}
-        });
-        toUpdate.update({ name: item.name });
-       }
+        }
+        else {
+          var toUpdate = await installation.findOne({
+            where: { id: item.id }
+          });
+          toUpdate.update({ name: item.name });
+        }
       });
     }
-    res.send({email: user1.email, id:user1.id, installations: user1.installations, roles: user1.roles, username: user1.username });
+    res.send({ email: user1.email, id: user1.id, installations: user1.installations, roles: user1.roles, username: user1.username });
   }
   catch (err) {
     res.status(500).send({ message: err.message });
@@ -163,18 +162,18 @@ exports.getInstChannels = async (req, res) => {
 
   const id = req.params.id;
   const attributes = ["id", "username"];
-  const instAttributes = ["id","name", "isActive"];
+  const instAttributes = ["id", "name", "isActive"];
   const chanAttributes = ["TagGroupID", "TagName"]
 
 
   let user1 = await user.findOne({
     where: { id: id },
-    attributes: attributes, 
+    attributes: attributes,
     include: [
       {
         model: installation,
         attributes: instAttributes,
-        include:[{
+        include: [{
           model: tagGroup,
           as: "instChannels",
           attributes: chanAttributes
@@ -188,27 +187,26 @@ exports.getInstChannels = async (req, res) => {
 
 
 // set Active property on channel
-exports.updateActiveChannel =  async (req, res) => {
+exports.updateActiveChannel = async (req, res) => {
   const association = await installationChannels.findOne({
-      where: {
-        installationId: req.body.InstId, 
-        tagGroupId: req.body.TagGroupID
-      }
-    })
+    where: {
+      installationId: req.body.InstId,
+      tagGroupId: req.body.TagGroupID
+    }
+  })
 
-    console.log("association: " + association);
-   if(association === null) {
-    await installationChannels.create({ installationId: req.body.InstId, tagGroupId: req.body.TagGroupID }) 
-   }
-   else {
+  if (association === null) {
+    await installationChannels.create({ installationId: req.body.InstId, tagGroupId: req.body.TagGroupID })
+  }
+  else {
     await association.destroy()
-   }
+  }
 
-   const chanAttributes = ["TagGroupID", "TagName"]
-   var inschans = await installation.findOne({
+  const chanAttributes = ["TagGroupID", "TagName"]
+  var inschans = await installation.findOne({
     where: { id: req.body.InstId },
-    include: [{ 
-      model: tagGroup, 
+    include: [{
+      model: tagGroup,
       as: "instChannels",
       attributes: chanAttributes
     }]
@@ -216,3 +214,16 @@ exports.updateActiveChannel =  async (req, res) => {
 
   res.send(inschans.instChannels);
 };
+
+exports.addNewChannel = async (req, res) => {
+
+  const tgResult = await tagGroup.create({
+    TagName: req.body.newChName.replace(" ", "-").replace(/\b\w/g, function (c) {
+      return c.toLowerCase();
+    })
+  });
+
+  const allChannels = await tagGroup.findAll();
+
+  res.send(allChannels);
+}
