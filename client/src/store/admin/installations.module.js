@@ -23,14 +23,9 @@ export const installations = {
         },
         // Get Avtive Channels for channels associated with installations using installation id
         GetInstChannels: async (context, id) => {
-            var url = `${window.location.protocol}//${window.location.host}/api/test/user/` + id
-            let data = await axios.get(url, { headers: authHeader() })
-            context.commit("setInstChannels", {data: data.data, channels: context.rootState.admin.channels});
-        },
-        TempGetInstChannels: async (context, id) => {
             var url = `${window.location.protocol}//${window.location.host}/api/getinstchannel/` + id
             let data = await axios.get(url, { headers: authHeader() })
-            return data.data
+            context.commit("setInstChannels", { data: data.data, channels: context.rootState.admin.channels });
         },
         // IsActive Toggle Installation - On/Off 
         updateins: async (context, ins) => {
