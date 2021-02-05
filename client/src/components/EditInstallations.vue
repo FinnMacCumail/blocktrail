@@ -8,7 +8,21 @@
                 <span class="slider round"></span>
             </label>
         </div>
+
     </div>
+    <form class="form-inline" @submit.prevent="saveNewChannel">
+        <div class="form-group">
+            <label class="control-label">Create New Channel:</label>
+            <div class="ml-2">
+                <input type="text" class="form-control" placeholder="channel name" v-model="newChannel">               
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-12 mb-3">
+                <button type="submit" class="btn btn-primary">add channel</button>
+            </div>
+        </div>
+    </form>
 </div>
 </template>
 
@@ -23,6 +37,11 @@ export default {
         getInstId() {
             return this.$store.state.installations.instId;
         },
+    },
+    data() {
+        return {
+            newChannel: ''
+        }
     },
     methods: {
         getInstallations(id) {
@@ -53,6 +72,9 @@ export default {
                 InstId: this.$store.state.installations.instId,
             });
         },
+        saveNewChannel() {
+            this.$store.dispatch("installations/addNewChannel", this.newChannel);
+        }
     },
 };
 </script>
