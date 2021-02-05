@@ -9,7 +9,7 @@ export const installations = {
         instId: 0,
         isActive: false,
         channels: [],
-        allInstallations:[],
+        allInstallations: [],
         // keep track of channels associated with installations
         showChannels: false
     },
@@ -32,7 +32,7 @@ export const installations = {
             const { id, isActive } = ins
             var url = `${window.location.protocol}//${window.location.host}/api/updateins`;
             await axios.post(url, { id: id, isActive: isActive }, { headers: authHeader() }).then(
-                response => { 
+                response => {
                     return Promise.resolve(response)
                 },
                 error => {
@@ -63,8 +63,8 @@ export const installations = {
     mutations: {
         setInstChannels: (state, payload) => {
             state.allInstallations = payload.data.installations.map(item => {
-                return { 
-                    id: item.id, 
+                return {
+                    id: item.id,
                     name: item.name,
                     isActive: item.isActive,
                     instChannels: item.instChannels.map(chanitem => {
@@ -80,11 +80,11 @@ export const installations = {
             state.instName = payload.data.installations[0].name;
             state.isActive = payload.data.installations[0].isActive;
             state.userName = payload.data.username;
-            state.channels = payload.channels;            
+            state.channels = payload.channels;
             state.allInstallations[0].instChannels.length == 0 ? state.showChannels = false : state.showChannels = true;
         },
         changeInstallation(state, id) {
-            state.instId =  state.allInstallations.find(item => item.id === id).id;
+            state.instId = state.allInstallations.find(item => item.id === id).id;
             state.instName = state.allInstallations.find(item => item.id === id).name;
             state.isActive = state.allInstallations.find(item => item.id === id).isActive;
             state.allInstallations.find(item => item.id === id).instChannels.length == 0 ? state.showChannels = false : state.showChannels = true;
@@ -95,6 +95,16 @@ export const installations = {
                 return {
                     TagGroupID: item.TagGroupID,
                     TagName: item.TagName
+                }
+            })
+        },
+        listAllNewChannels: (state, payload) => {
+            state.channels = payload.map(item => {
+                return {
+                    TagGroupID: item.TagGroupID,
+                    TagName: item.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                        return c.toUpperCase();
+                    })
                 }
             })
         }
