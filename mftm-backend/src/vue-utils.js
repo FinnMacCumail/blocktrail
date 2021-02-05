@@ -1,42 +1,40 @@
 const _ = require('underscore')
 const fs = require('fs')
 
-// save tts message - vue client
-// app.use('/api/savetags',
-async function someFunc(sql, args, pool) {
+// write to text file
+async function writeToFile(chanId) {
+	const tts = await db.textToSpeech.findAll({
+		attributes: ['SSML', 'VoiceId', 'MID'],
+		required: false,
+		include: [{
+			model: db.tagGroup,
+			where: { TagGroupID: chanId },
+			through: {
+				model: db.ttsTag,
+				attributes: ['SORTID']
+			}
+		}]
+	});
 
-	// use stored proc to update mysql db
-	let getval = await asyQuery (sql, args, pool)
-
-	let query = "select TTS.SSML, TTS.VoiceId, TTS.MID, TTS_TAG.SORTID FROM TTS " +
-			"left join TTS_TAG " +
-			"on TTS_TAG.TTSID = TTS.TTSID " +
-			"left join TagGroup " +
-			"on TagGroup.TagGroupID = TTS_TAG.TAGID " +
-			"where TagGroup.TagGroupID = ?" + 
-			" order by TTS_TAG.SORTID"
-		";"
-
-	let rows = await dbquery(query, args[0], pool)
-	var jsonContent = JSON.stringify(rows, null, "\n");
-
-	let chnamequery = 'select TagGroup.TagName FROM TagGroup where TagGroup.TagGroupID = ?;' 
-	let gettn = await dbquery(chnamequery, args[0], pool);
-	var retrows = await writePromise(jsonContent, gettn[0].TagName)
+	const tagname = await db.tagGroup.findOne(
+		{
+			where: {
+				TagGroupID: chanId
 }
+		}
+	);
 
-const dbquery = (sql, args, pool) => {
-    return new Promise((resolve, reject) => {
-        pool.query(sql, args, (err, rows, fields) => {
-            if (err) reject(err);
-            else resolve(rows);
-        })
-    })
+	let nm = tts.map(item => {
+		return {
+			SSML: item.SSML,
+			VoiceId: item.VoiceId,
+			MID: item.MID,
+			SORTID: item.TagGroups.map(si => si.ttsTag.SORTID)[0]
 }
+	});
 
-async function asyQuery (sql, args, pool) {
-	let retval = await dbquery(sql, args, pool)
-	return retval
+	var jsonContent = JSON.stringify(nm, null, "\n");
+	var retrows = await writePromise(jsonContent, tagname.TagName);
 }
 
 const writePromise = (text, tags) => {

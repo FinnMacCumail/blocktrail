@@ -22,6 +22,7 @@ const Role = db.role;
 db.sequelize.sync()
 
 const routes = require('./routes/routes')
+const { ttsTag } = require('./models')
 
 // LOAD config.js
 const config = JSON.parse(fs.readFileSync('config.json', 'utf8'))
@@ -183,20 +184,20 @@ app.post(['/play', '/api/play'], (req, res) => {
 });
 
 // list channels in client vue
-app.get('/api/listchannels', function (req, res) {
+app.get('/api/listchannels', async (req, res) => {
+
 	let pageNumber = req.query.offset
 	let pageSize = 25;
 	var endRow = 0;
-	let startRow = ((pageNumber - 1) * pageSize) + 1
-
-	var retprom = utils.getAsyncChan([req.query.taggroupid], startRow, dbPool)
-	retprom.then((results) => {
-		res.send(results)
-	})
+	let startRow = ((pageNumber - 1) * pageSize) + 1;
+	var results = await utils.getSeqChannels(req.query.taggroupid, startRow);
+	res.send(results);	
 })
 
+// insert new tts message and annotation
+// using sequelize - refactor old sql stored procedure call
 app.use('/api/inserttts', bodyParser.json())
-app.post('/api/inserttts', (req, res) => {
+app.post('/api/inserttts', async (req, res) => {
 	
 	let params = {
 		ChanId: req.body.ChanId,
@@ -210,16 +211,55 @@ app.post('/api/inserttts', (req, res) => {
 		Annotation: req.body.Annotation
 	}
 
-	var retprom = utils.someFunc(`CALL insert_new_tts(?,?,?,?,?,?)`, [params.ChanId, params.Id, params.Db, params.Ssml, params.VoiceId, params.Annotation], dbPool)
+	const mtfResults = await db.mftmTables.create({
+		ID: params.Id,
+		TBID: params.Db,
+		textToSpeech: {
+			SSML: params.Ssml,
+			VoiceId: params.VoiceId,
+		},
+	}, {
+		include: {
+			model: db.textToSpeech,
+			as: 'textToSpeech',
+		},
+	});
+
+	let sortOrder = await db.ttsTag.max('SORTID', {
+		where: {
+			TAGID: params.ChanId
+		}
+	});
+
+	const ttsResults = await db.ttsTag.create({
+		TTSID: mtfResults.textToSpeech.TTSID,
+		TAGID: params.ChanId,
+		SORTID: ++sortOrder
+	}, {
+		logging: (sql, queryObject) => {
+			sendToElasticAndLogToConsole(sql, queryObject)
+		}
+	});
+
+	await db.allMessages.update({
+		annotation: params.Annotation
+	}, {
+		where: {
+			id: params.Id,
+			db: params.Db
+		}
+	});
+
+	var retprom = utils.writeToFile(params.ChanId);
+
 	retprom.then(() => {
 		res.send()
-	})
+	});
 })
 
 // save tts message - vue client
 app.use('/api/updatetts', bodyParser.json())
-app.post('/api/updatetts', (req, res) => {
-
+app.post('/api/updatetts', async (req, res) => {
 	let params = {
 		ChanId: req.body.ChanId,
 		Db: req.body.Db,
@@ -233,7 +273,55 @@ app.post('/api/updatetts', (req, res) => {
 		Annotation: req.body.Annotation
 	}
 
-	var retprom = utils.someFunc(`CALL update_tts(?,?,?,?,?,?,?)`, [params.ChanId, params.Mid, params.Ssml, params.VoiceId, params.Id, params.Db, params.Annotation], dbPool)
+	try {
+		const mtfResults = await db.mftmTables.findOne({
+			where: { MID: params.Mid },
+			include: {
+				model: db.textToSpeech,
+				include: {
+					model: db.tagGroup,
+					through: db.ttsTag
+				}
+			}
+		});
+
+		const ttsid = mtfResults.textToSpeech.TagGroups[0].ttsTag.TTSID;
+		let retTts = await mtfResults.textToSpeech.update({
+			SSML: params.Ssml,
+			VoiceId: params.VoiceId
+		});
+
+		if (ttsid !== params.ChanId) {
+			let sortOrder = await db.ttsTag.max('SORTID', {
+				where: {
+					TAGID: params.ChanId
+				}
+			});
+			await db.ttsTag.update({
+				SORTID: ++sortOrder,
+				TAGID: params.ChanId
+			}, {
+				where: { TTSID: ttsid }
+			});
+		}
+
+		await db.allMessages.update({
+			annotation: params.Annotation
+		}, {
+			where: {
+				id: params.Id,
+				db: params.Db
+			}
+		});
+	
+		res.send(mtfResults);
+	}
+	catch (error) {
+		console.log(error.message);
+		res.send(error.message);
+	}
+
+	var retprom = utils.writeToFile(params.ChanId);
 
 	retprom.then(() => {
 		res.send()
