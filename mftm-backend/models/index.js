@@ -36,6 +36,7 @@ db.tagGroup = require("../models/tagGroup.model")(sequelize, Sequelize);
 db.installation = require("../models/installation.model")(sequelize, Sequelize);
 db.installationChannels = require("../models/installationChannels.model")(sequelize, Sequelize);
 
+db.mftmTables = require("../models/mfmTables.model")(sequelize, Sequelize);
 db.textToSpeech = require("../models/textToSpeech.model")(sequelize, Sequelize);
 db.mftmTables.hasOne(db.textToSpeech, { foreignKey: 'MID' });
 
@@ -43,6 +44,8 @@ db.ttsTag = require("../models/ttsTag.model")(sequelize, Sequelize);
 
 db.textToSpeech.belongsToMany(db.tagGroup, { through: db.ttsTag, foreignKey: 'TTSID', timestamps:false });
 db.tagGroup.belongsToMany(db.textToSpeech, { through: db.ttsTag, foreignKey: 'TAGID', timestamps:false });
+
+db.allMessages = require("../models/allMessages.model")(sequelize, Sequelize);
 
 db.role.belongsToMany(db.user, {
   through: "user_roles",
