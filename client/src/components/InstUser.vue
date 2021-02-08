@@ -13,8 +13,8 @@
         </div>
     </div>
 
-    <div class="row mt-2 justify-content-end">
-        <div class="col-2">
+    <div class="row mt-2 switches">
+        <div>
             <div class="dropdown">
                 <select>
                     <option v-for="ins in getInstallations" v-bind:key="ins.id" class="dropdown-item" @click="changeInstallation(ins.id)" :class="{ 'active':checkIsActive(ins.id) }">
@@ -30,28 +30,28 @@
 
         </div>
 
-        <div class="col-2 offset-lg-2">
+        <div>
             Is Active
             <label class="switch">
                 <input type="checkbox" :name="getInstId" :value="getInstIsActive" :checked="getInstIsActive" @change="onChange({ id: getInstId, isActive: getInstIsActive })" />
                 <span class="slider round"></span>
             </label>
         </div>
-        <div class="col-3">
+        <div>
             Edit Installations
             <label class="switch">
                 <input type="checkbox" name="sc" :checked="showInstallations" :value="showInstallations" @change="showInstallations = !showInstallations" />
                 <span class="slider square"></span>
             </label>
         </div>
-        <div class="col-3" v-if="showChannels">
+        <div v-if="showChannels">
             Edit Installation Channels
             <label class="switch">
                 <input type="checkbox" name="ic" :checked="showInstChannels" :value="showInstChannels" @change="showInstChannels = !showInstChannels" />
                 <span class="slider square"></span>
             </label>
         </div>
-        <div v-else class="col-3">No Active Channels</div>
+        <div v-else>No Active Channels</div>
     </div>
     <div class="row">
         <transition name="slider" @enter="enter" @after-enter="afterEnter" @leave="leave">
@@ -363,5 +363,9 @@ select:focus~.select-icon {
 select:hover~.select-icon svg.icon,
 select:focus~.select-icon svg.icon {
     fill: #2196f3;
+}
+
+.switches {
+    justify-content:  space-between;
 }
 </style>
