@@ -90,18 +90,8 @@ export default {
             this.$store.dispatch("messages/PLAY", result);
         },
         handleSelected(chanid) {     
-
-
-            console.log("chanid: " + chanid);
-
             this.$store.dispatch("admin/getmessages", chanid);
             this.$router.push("/admin/installations/" + chanid);
-
-            // if (this.$route.params.id !== chanid) {
-            //     this.$store.dispatch("admin/getmessages", chanid);
-            //     console.log(this.$route)
-            //     this.$router.push("/admin/installations/" + chanid);
-            // }
         },
         changechannel(val) {
             // handle the changechannel event from Polly ratingUpdated emit  and set data changechan property
