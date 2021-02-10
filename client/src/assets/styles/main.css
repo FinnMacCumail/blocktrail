@@ -160,6 +160,10 @@ body {
     border-top-color: rgb(51, 51, 51);
 }
 
+body.bg-ad {
+    background-color: #ffffff !important;
+}
+
 .bcontainer {
     max-width: 800px;
     margin:0 auto;

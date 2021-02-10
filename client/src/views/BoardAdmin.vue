@@ -28,6 +28,8 @@ export default {
       this.$router.push("/profile");
     }
     this.$store.dispatch("admin/getusers");
+
+    document.body.classList.add('bg-ad');
   },
   components: {
     Navigation: Navigation,
@@ -88,4 +90,6 @@ export default {
     background: white;
   }
 }
+
+
 </style>
