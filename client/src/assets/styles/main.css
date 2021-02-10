@@ -155,6 +155,9 @@ body {
     -webkit-font-smoothing: antialiased;
     color: #333;
     border-top: 3px solid #db0058;
+
+    background: #5cb85c;
+    border-top-color: rgb(51, 51, 51);
 }
 
 .bcontainer {

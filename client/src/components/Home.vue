@@ -49,7 +49,6 @@ export default {
         this.scroll();
     },
     beforeMount() {
-        document.body.classList.add('bg-green')
         this.$store.dispatch('messages/callurl')
 
     }
@@ -58,11 +57,6 @@ export default {
 
  
 <style>
-.bg-green {
-    background: #5cb85c;
-    border-top-color: rgb(51, 51, 51);
-}
-
 .card-header {
     padding: 0px;
 }
