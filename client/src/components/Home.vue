@@ -15,24 +15,6 @@ export default {
         Details,
         Results
     },
-    methods: {
-        scroll() {
-            window.onscroll = () => {
-                const bottomOfWindow =
-                    document.documentElement.scrollTop + window.innerHeight ===
-                    document.documentElement.offsetHeight;
-
-                if (bottomOfWindow) {
-                    this.$store.commit('messages/increment')
-                    if (this.$store.state.messages.searchSpa == 0) {
-                        this.$store.dispatch('messages/callurl')
-                    } else {
-                        this.$store.dispatch('messages/chanSearch', this.$store.state.messages.searchSpa)
-                    }
-                }
-            };
-        }
-    },
     created() {
         try {
             this.$store.dispatch('messages/GETVOICES')
@@ -45,17 +27,28 @@ export default {
             this.error = err
         }
     },
-    mounted() {
-        this.scroll();
-    },
     beforeMount() {
         this.$store.dispatch('messages/callurl')
+    },
+    mounted() {
+        window.onscroll = () => {
+            const bottomOfWindow =
+                document.documentElement.scrollTop + window.innerHeight ===
+                document.documentElement.offsetHeight;
 
+            if (bottomOfWindow) {
+                this.$store.commit('messages/increment')
+                if (this.$store.state.messages.searchSpa == 0) {
+                    this.$store.dispatch('messages/callurl')
+                } else {
+                    this.$store.dispatch('messages/chanSearch', this.$store.state.messages.searchSpa)
+                }
+            }
+        };
     }
 };
 </script>
 
- 
 <style>
 .card-header {
     padding: 0px;
