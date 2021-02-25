@@ -61,7 +61,7 @@ var app = new Vue({
 			}
 			
 			console.log(this.filter.offset)
-            const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
+            const url = `${window.location.protocol}//${window.location.host}/api/search.htm?${Qs.stringify(filter)}`
 			
 			this.loading = true;
 
@@ -109,7 +109,7 @@ var app = new Vue({
 					filter.offset++
 					
 					console.log(filter.offset)
-					const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
+					const url = `${window.location.protocol}//${window.location.host}/api/search.htm?${Qs.stringify(filter)}`
 					this.bottomloading = true;
 
                     fetch(url, { method: 'get', headers: getAuthHeaders() })
@@ -281,7 +281,7 @@ function formatUTF8(result) {
 
 // 	//console.log(filter)
 
-// 	const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm?${Qs.stringify(filter)}`
+// 	const url = `${window.location.protocol}//${window.location.host}/api/search.htm?${Qs.stringify(filter)}`
 // 	//fetch(url, { method: 'get', headers: getAuthHeaders() })
 // 	fetch(url)
 // 		.then(res => res.json())
@@ -321,7 +321,7 @@ function decodeTagString(string) {
 
 // function updateRecord(prop, result) {
 
-// 	const url = `${window.location.protocol}//${window.location.host}/api/datatables/search.htm`
+// 	const url = `${window.location.protocol}//${window.location.host}/api/search.htm`
 
 // 	let value = result[prop]
 // 	if (prop == 'tags') {

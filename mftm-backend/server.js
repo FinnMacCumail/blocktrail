@@ -58,7 +58,7 @@ app.use(express.static('www/spa/'))
 
 // the search api used by front end vue client
 // sequelize with raw msql query
-app.get('/api/datatables/search', async (req, res) => {
+app.get('/api/search', async (req, res) => {
 	let params = req.query;
 	let pageNumber = params.offset
 	let pageSize = 25;
