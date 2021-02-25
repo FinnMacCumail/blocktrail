@@ -97,8 +97,8 @@ export const messages = {
     },
 
     actions: {
-        callurl(context) {            
-              var url = `${window.location.protocol}//${window.location.host}/api/datatables/search?${Qs.stringify(context.state.filter)}`;
+        search(context) {            
+              var url = `${window.location.protocol}//${window.location.host}/api/search?${Qs.stringify(context.state.filter)}`;
                 return new Promise((resolve) => {
                     // fetch(url, { method: 'get', headers: getAuthHeaders() })
                     fetch(url, {

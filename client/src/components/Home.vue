@@ -28,7 +28,7 @@ export default {
         }
     },
     beforeMount() {
-        this.$store.dispatch('messages/callurl')
+        this.$store.dispatch('messages/search')
     },
     mounted() {
         window.onscroll = () => {
@@ -39,7 +39,7 @@ export default {
             if (bottomOfWindow) {
                 this.$store.commit('messages/increment')
                 if (this.$store.state.messages.searchSpa == 0) {
-                    this.$store.dispatch('messages/callurl')
+                    this.$store.dispatch('messages/search')
                 } else {
                     this.$store.dispatch('messages/chanSearch', this.$store.state.messages.searchSpa)
                 }

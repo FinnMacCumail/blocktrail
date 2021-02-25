@@ -81,7 +81,7 @@ export default {
         search() {
             this.$store.commit('messages/clearsearch')
 
-            this.$store.dispatch('messages/callurl')
+            this.$store.dispatch('messages/search')
         }
     },
     computed: {
