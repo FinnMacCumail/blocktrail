@@ -3,9 +3,6 @@ import Router from 'vue-router';
 import Home from '@/components/Home.vue'
 import Login from './views/Login.vue';
 
-import MessageEdit from './views/MessageEdit.vue'
-//import Installations from '@/components/Installations.vue'
-
 Vue.use(Router);
 
 export const router = new Router({
@@ -30,33 +27,13 @@ export const router = new Router({
     {
       path: '/admin/installations/:id',
       name: 'InstUser',
-      component: () => import('./components/InstUser.vue'),
-      // children: [
-      //   {
-      //     meta: {
-      //       showModal: true
-      //     },
-      //     path: 'channeledit/:Mid',
-      //     component: MessageEdit,
-      //     props: true
-      //   }
-      // ]
+      component: () => import('./components/InstUser.vue')
     },
     {
       path: '/admin',
       name: 'admin',
       // lazy-loaded
-      component: () => import('./views/BoardAdmin.vue'),
-      children: [
-        {
-          meta: {
-            showModal: true
-          },
-          path: ':Mid',
-          component: MessageEdit,
-          props: true
-        }
-      ]
+      component: () => import('./views/BoardAdmin.vue')
     },
     {
       path: '/mod',
@@ -69,6 +46,12 @@ export const router = new Router({
       name: 'user',
       // lazy-loaded
       component: () => import('./views/BoardUser.vue')
+    },
+    {
+      path: "/:inst",
+      name: "InstallationsPath",
+      props: true,
+      component: () => import('./views/Installations.vue')
     },
     {
       // redirect to homepage all other routes
