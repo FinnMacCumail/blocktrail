@@ -7,7 +7,7 @@
                     <span @click="handleClick()" class="faicon">
                         <font-awesome-icon icon="window-close" aria-hidden="true" size="3x" class="float-right" /></span>
                     <p>{{ result.utf8_data }}</p>
-                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=true v-on:annotationupdate="annotationchange($event)"></Polly>
+                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=true v-on:annotationupdate="annotationchange($event)" @close="closevue()"></Polly>
                 </div>
             </div>
         </div>
@@ -42,26 +42,26 @@ export default {
         play(result) {
             this.$store.dispatch("messages/PLAY", result);
         },
-        sendresult() {
-            if (this.result.TagName) {
-                let params = {
-                    Tags: this.result.TagName,
-                    Db: this.result.db,
-                    Id: this.result.id,
-                    Ssml: this.result.SSML ? this.result.SSML : this.result.displayData,
-                    VoiceId: this.result.VoiceId,
-                    Mid: this.result.MID,
-                    Annotation: this.result.annotation,
-                    Channelchange: this.channelchange,
-                };
+        // sendresult() {
+        //     if (this.result.TagName) {
+        //         let params = {
+        //             Tags: this.result.TagName,
+        //             Db: this.result.db,
+        //             Id: this.result.id,
+        //             Ssml: this.result.SSML ? this.result.SSML : this.result.displayData,
+        //             VoiceId: this.result.VoiceId,
+        //             Mid: this.result.MID,
+        //             Annotation: this.result.annotation,
+        //             Channelchange: this.channelchange,
+        //         };
 
-                this.$store.dispatch("messages/SAVE", params);
+        //         this.$store.dispatch("messages/SAVE", params);
 
-                this.$emit("selected", null);
-            } else {
-                this.error = true;
-            }
-        },
+        //         this.$emit("selected", null);
+        //     } else {
+        //         this.error = true;
+        //     }
+        // },
         changeDisplayedRating(val) {
             this.result.ChanId = val;
             // emit event from select channel change emit 'ratingUpdated' to BoardAdmin parent
@@ -85,6 +85,12 @@ export default {
                 container: 'body'
             });
             this.isOpen = true;
+        },
+        closevue() {
+            this.isOpen = false;
+            this.$scrollTo('#gb', 500, {
+                container: 'body'
+            });
         }
     },
     mounted() {

@@ -169,6 +169,7 @@ export default {
                 }
                 if(this.admin) {
                     this.$parent.$emit("selected", this.Polly.ChanId);
+                    this.$emit("close");
                 }
                 else {
                     this.$parent.$emit("selected", null);
