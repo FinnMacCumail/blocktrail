@@ -7,6 +7,7 @@
 </template>
 
 <script>
+import {admin} from '@/store/admin/admin.module.js'
 import Navigation from "@/views/Navigation";
 import deletemodal from "@/components/DeleteModal";
 
@@ -21,6 +22,9 @@ export default {
       currentuser: this.$store.state.auth.user,
     };
   },
+    beforeCreate() {        
+       this.$store.registerModule('admin', admin);
+    },
   beforeMount() {
     if (this.currentuser === null) {
       this.$router.push("/profile");

@@ -69,12 +69,13 @@
         </div>
     </div>
 </div>
-</div>
 </template>
 
 <script>
+import { installations } from '@/store/admin/installations.module';
+import { admin } from '@/store/admin/admin.module';
+import {messages} from '@/store/messages.module.js';
 import Navigation from "@/views/Navigation";
-//import EditChannels from "@/components/EditChannels";
 import EditInstallations from "@/components/EditInstallations";
 import deletemodal from "@/components/DeleteModal";
 import EditInstChannels from "@/components/EditInstChannels";
@@ -112,10 +113,14 @@ export default {
     },
     components: {
         Navigation: Navigation,
-        //Editchannels: EditChannels,
         EditInstallations: EditInstallations,
         deletemodal: deletemodal,
         EditInstChannels: EditInstChannels,
+    },
+    beforeCreate() {        
+       this.$store.registerModule('installations', installations);
+       this.$store.registerModule('admin', admin);
+       this.$store.registerModule('messages', messages);
     },
     methods: {
         onChange(value) {
@@ -201,6 +206,11 @@ export default {
         await this.$store.dispatch("installations/GetInstChannels", id);
         await this.$store.dispatch("messages/GETVOICES");
     },
+    beforeDestroy() {
+        this.$store.unregisterModule('installations');
+        this.$store.unregisterModule('admin');
+        this.$store.unregisterModule('messages');
+    }
 };
 </script>
 

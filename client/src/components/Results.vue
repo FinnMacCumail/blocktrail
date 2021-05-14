@@ -13,7 +13,7 @@ export default {
         Result
     },
     computed: {
-        results() {
+        results() {           
             return this.$store.state.messages.results
         }
     },
