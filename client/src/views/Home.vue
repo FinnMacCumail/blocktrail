@@ -9,6 +9,7 @@
 import Details from "@/components/Details.vue";
 import Results from "@/components/Results.vue";
 
+
 export default {
     name: "home",
     components: {
@@ -28,6 +29,7 @@ export default {
         }
     },
     beforeMount() {
+        
         this.$store.dispatch('messages/search')
     },
     mounted() {
