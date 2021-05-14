@@ -26,7 +26,7 @@ export default {
       this.error = err;
     }
     try {
-      this.$store.dispatch("messages/Getchannels");
+      this.$store.dispatch("messages/getchannels");
     } catch (err) {
       this.error = err;
     }

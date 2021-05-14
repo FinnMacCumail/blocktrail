@@ -92,8 +92,8 @@ export default {
         presentchannelname() {
             return this.result.ChanId ?
                 this.$store.state.messages.channels.find(
-                    (a) => a.TagGroupID === this.result.ChanId
-                ).TagName :
+                    (a) => a.id === this.result.ChanId
+                ).channelname :
                 "";
         },
         removeTagcommas() {

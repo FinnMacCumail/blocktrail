@@ -52,10 +52,10 @@ export const messages = {
         },
         getchannels: (state, payload) => {
             state.channels = payload.map((a) => ({
-                TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+                channelname: a.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
                     return c.toUpperCase();
                 }),
-                TagGroupID: a.TagGroupID,
+                id: a.id,
             }));
         },
         updatesearch(state, searchval) {
@@ -156,11 +156,12 @@ export const messages = {
             var data = await axios.get(url)
             context.commit('GETVOICES', data.data.Voices)
         },
-        Getchannels: async (context) => {
-            var url = `${window.location.protocol}//${window.location.host}/api/test/channels`
+        // get channels for the associated installation
+        getchannels: async (context) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/getinstchannels`
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
-        }
+        },
     }
 }
 
