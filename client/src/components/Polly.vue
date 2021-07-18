@@ -94,9 +94,9 @@ export default {
     },
     methods: {
         getawsvoices() {
-            if (this.Polly.VoiceId) {
+            if (this.newpolly.awsmessage.voiceid !== null) {                
                 let search = this.$store.getters["messages/getaws"].find(
-                    (item) => item.Name === this.Polly.VoiceId
+                    (item) => item.Name === this.newpolly.awsmessage.voiceid
                 );
                 if (search) {
                     this.countryCode = search.LanguageCode;
@@ -106,26 +106,25 @@ export default {
                 this.VoiceSelect = "Amy";
             }
 
-            // new way using Es6 arrow functions!
-            var finished = this.$store.getters["messages/getaws"]
+            var langname = this.$store.getters["messages/getaws"]
                 .filter((item) => {
                     return item.LanguageCode === this.countryCode;
                 })
                 .map((awsvoice) => awsvoice.Name);
 
-            return finished;
+            return langname;
         },
         handleChange: function () {
             var key = event.target.value;
-            this.secondarySelectValues = [];
+            this.awsSelectValues = [];
 
-            this.secondarySelectValues = this.$store.getters["messages/getaws"]
+            this.awsSelectValues = this.$store.getters["messages/getaws"]
                 .filter((item) => {
                     return item.LanguageCode === key;
                 })
                 .map((awsvoice) => awsvoice.Name);
 
-            this.VoiceSelect = this.secondarySelectValues[0];
+            this.VoiceSelect = this.awsSelectValues[0];
             this.$emit("voiceUpdated", this.VoiceSelect);
         },
 
@@ -133,12 +132,16 @@ export default {
             this.$emit("voiceUpdated", this.VoiceSelect);
         },
         sendSsml() {
-            this.$store.dispatch("messages/PLAY", this.Polly);
+            this.$store.dispatch("messages/play", {
+                voiceid: this.newpolly.awsmessage.voiceid,
+                ssml: this.newpolly.awsmessage.ssml,
+                displaydata: this.newpolly.displayData
+            });
         },
         save() {
-            const ssml = this.Polly.SSML ?
-                this.Polly.SSML :
-                "<speak>" + this.Polly.displayData + "</speak>";
+            const ssml = this.newpolly.SSML ?
+                this.newpolly.SSML :
+                "<speak>" + this.newpolly.displayData + "</speak>";
             let stripval = ssml
                 .split("")
                 .filter(function (x) {
@@ -147,40 +150,32 @@ export default {
                 })
                 .join("");
 
-            if (this.Polly.ChanId) {
-                if (this.Polly.MID == null) {
+            if (this.newpolly.awsmessage.channelid) {   
                     let params = {
-                        ChanId: this.Polly.ChanId,
-                        Db: this.Polly.db,
-                        Id: this.Polly.id,
-                        Ssml: stripval,
-                        VoiceId: this.Polly.VoiceId,
-                        Annotation: this.Polly.annotation,
+                        chanid: this.newpolly.awsmessage.channelid,
+                        dbtable: this.newpolly.dbtable,
+                        awsid: this.newpolly.awsmessage.awsmessageid,
+                        ssml: stripval,
+                        voiceid: this.newpolly.awsmessage.voiceid,
+                        annotation: this.newpolly.annotation,
+                        userid: '2',
+                        rownum: this.newpolly.rownum,
+                        installationid: this.newpolly.installationid
                     };
 
                     this.$store.dispatch("messages/insert", params);
 
-                } else {
-                    let params = {
-                        ChanId: this.Polly.ChanId,
-                        Db: this.Polly.db,
-                        Id: this.Polly.id,
-                        Ssml: stripval,
-                        VoiceId: this.Polly.VoiceId,
-                        Mid: this.Polly.MID,
-                        Annotation: this.Polly.annotation,
-                    };
-
-                    this.$store.dispatch("messages/update", params);
-                }
-                if(this.admin) {
-                    this.$parent.$emit("selected", this.Polly.ChanId);
+                // emit scroll event handled by parent component - should this instead be handled in this components save method?  
+                if (this.admin) {
+                    this.$parent.$emit("selected", this.newpolly.ChanId);
                     this.$emit("close");
-                }
-                else {
+                } else {
                     this.$parent.$emit("selected", null);
                 }
                 
+                // clear annotationValue textarea
+                this.annotationValue = "";
+
             } else {
                 this.error = true;
             }
