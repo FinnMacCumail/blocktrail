@@ -1,5 +1,5 @@
 <template>
-<div>
+<div class="fitem2 fchild">
     <select class="form-control chansel" @change="onChange($event.target.value)" v-model="selectValue">
         <option v-for="(selectValue, index) in getSelectValues" :value="selectValue" :key="index" :selected="selectValue === chanid">{{ getdisplayvalues[index] }}</option>
     </select>
@@ -46,7 +46,7 @@ export default {
                     return TagGroupID
                 });
         },
-        getdisplayvalues() {
+        getdisplayvalues() {            
             // if 'home' set channelname
             // NEED TO REFACTOR ADMIN CONDITION
             return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.channelname) :
@@ -149,5 +149,9 @@ export default {
     right: 47px;
     /* value = (:before right) + (:before border-right) - (:after border-right) */
     border-width: 0 13px 13px;
+}
+
+.fitem2 {
+    flex-grow: 2;
 }
 </style>
