@@ -22,6 +22,9 @@ export default {
             type: Number,
             required: false,
         },
+        transaction_hash: {
+            type: String
+        },
         error: {
             type: Boolean,
         },
