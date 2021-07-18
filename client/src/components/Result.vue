@@ -76,6 +76,7 @@ export default {
             error: false,
             transactionShow: false,
             textDisplay: "",
+            newresult: {}
         };
     },
     components: {
