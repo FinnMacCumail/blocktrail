@@ -19,8 +19,8 @@
                             {{ vals.email }}
                         </td>
                         <td>
-                            <div v-for="roles in vals.roles">
-                                <span v-if="roles==='moderator' && checkMod(vals.installations)">
+                            <div v-for="(roles, index) in vals.roles" :key="index"> 
+                                <span v-if="roles==='installer' && checkMod(vals.installations)">
                                     <router-link :to="{ name: 'InstUser', params: { user: `${vals.username}`, id:`${vals.id}` }}">{{roles}}</router-link>
                                 </span>
                                 <span v-else>
