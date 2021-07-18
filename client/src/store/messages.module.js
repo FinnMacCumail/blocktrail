@@ -113,27 +113,12 @@ export const messages = {
     },
 
     actions: {
-        search(context) {            
-              var url = `${window.location.protocol}//${window.location.host}/api/search?${Qs.stringify(context.state.filter)}`;
-                return new Promise((resolve) => {
-                    // fetch(url, { method: 'get', headers: getAuthHeaders() })
-                    fetch(url, {
-                        method: "get",
-                        headers: new Headers({
-                            "Content-Type": "application/json",
-                            Accept: "application/json"
-                        })
-                    })
-                        //
-                        .then(res => res.json())
-                        .then(response => {
-                            context.commit('setResults', response);
-                        });
-                    resolve()
-                }).catch(reject => {
-                    // need to check redundancy of reject()
-                    reject()
-                })
+        search: async (context) => {
+            //qs.stringify()
+            //Convert the json object into a parameter string in the url
+            var url = `${window.location.protocol}//${window.location.host}/api/messagesearch?${Qs.stringify(context.state.filter)}`;
+            var data = await axios.get(url);
+            context.commit('setResults', data.data);
         },
         chanSearch: async (context, installationid) => {
             // installationid retreived from getter then sent as payload
