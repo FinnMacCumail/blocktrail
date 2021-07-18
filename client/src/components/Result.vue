@@ -2,11 +2,11 @@
 <div class="results">
     <div class="card">
         <div class="card-body">
-                <div class="card-header d-flex justify-content-between">
+            <div class="card-header d-flex justify-content-between">
                 <p @click="handleClick">
                     {{ this.textDisplay }}
-                    </p>
-                </div>
+                </p>                
+            </div>
             <div :class="[iAmSelected ? 'd-flex justify-content-between mb1' : 'd-flex justify-content-end']">
                 <div v-show="iAmSelected" class="mt-1">
                     <font-awesome-icon icon="database" aria-hidden="true" />
@@ -14,7 +14,7 @@
                         view transaction data</span>
                     <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction">
                             <font-awesome-icon icon="info-circle" aria-hidden="true" /></a></span>
-            </div>
+                </div>
 
                 <div v-if="newresult.awsmessage.awsmessageid" class="mt-1 ddbclink">
                     <span @click="callSwap" class="sh"> {{ presentchannelname }}</span>
@@ -25,25 +25,25 @@
             <transition name="slider" @enter="enter" @after-enter="afterEnter" @leave="leave">
                 <div v-show="iAmSelected" class="show1">
                     <div class="ddbclink2">
-                            <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
-                                <div v-if="transactionShow">
+                        <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
+                            <div v-if="transactionShow">
                                 <div class="alert alert-dark showtrans">
                                     <p>{{ messagetable }}                                    
                                     </p>
                                     <p>Block Hash: {{ this.newresult.block_hash }}</p>
                                     <p>Block Height: {{ this.newresult.block_height }}</p>
                                     <p>Block Timestamp: {{ this.newresult.block_timestamp }}</p>
-                                        <p>
-                                            Transaction Hash:
-                                            <a :href="blockchaininfo">
+                                    <p>
+                                        Transaction Hash:
+                                        <a :href="blockchaininfo">
                                             {{ this.newresult.transaction_hash }}
-                                            </a>
-                                        </p>
+                                        </a>
+                                    </p>
                                     <p>Data Hash: {{ this.newresult.data_hash }}</p>
-                                    </div>
                                 </div>
-                            </transition>
-                        </div>
+                            </div>
+                        </transition>
+                    </div>
                     <!-- <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly> -->
                     <Polly :rownum="this.rownum" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly>
                 </div>
@@ -60,16 +60,12 @@ import $ from "jquery";
 
 export default {
     name: "Result",
-    props: {
-        resultdata: Object,
+    props: {        
         isSelected: String,
         rownum: Number
     },
     data() {
-        return {
-            result: {
-                ...this.resultdata
-            },
+        return {            
             error: false,
             transactionShow: false,
             textDisplay: "",
@@ -115,11 +111,16 @@ export default {
                 displaydata: newresult.displayData
             });
         },
+
+        ////////////////////////// REFACTORED ////////////////////////////////////////////////////////////////////////////////////////////////
+        // channel change dispatched from Polly component
         // handles ratingUpdated event emit on channel change and assigns new ChanId to result
-        changeDisplayedRating(val) {
-            this.result.ChanId = val;
-            this.error = false;
-        },
+        // changeDisplayedRating(val) {
+        //     this.result.ChanId = val;
+        //     this.error = false;
+        // },
+
+
         // handles voiceUpdated event and assigns aws voice to result
         changeVoiceId(val) {
             this.newresult.awsmessage.voiceid = val;
@@ -141,11 +142,13 @@ export default {
             this.$store.commit("messages/clearsearch", this.newresult.awsmessage.channelid);                        
             this.$store.dispatch("messages/chanSearch", installationid);
         },
+
         gettextDisplay() {
             this.textDisplay = this.newresult.displayData.length < 91 ?
                 this.newresult.displayData :
                 this.newresult.displayData.slice(0, 89) + "...";
         },
+
         enter(element) {
             const width = getComputedStyle(element).width;
 
@@ -195,6 +198,7 @@ export default {
         $(function () {
             $('[data-toggle="popover"]').popover({ container: 'body' });
         });
+       
     },
     created: function () {
         this.newresult = this.$store.getters['messages/getresult'](this.rownum);
@@ -219,72 +223,26 @@ export default {
     padding-left: 0.8rem;
 }
 
-.card-header p {
-    max-width: 100%;
-    /* hide text if it more than N lines  */
-    overflow: hidden;
-    /* for set '...' in absolute position */
-    position: relative;
-    /* use this value to count block height */
-    line-height: 1.2em;
-    /* max-height = line-height (1.2) * lines max number (3) */
-    max-height: 3.6em;
-    /* fix problem when last visible word doesn't adjoin right side  */
-    text-align: justify;
-    margin-right: -1em;
-    padding-right: 1em;
-}
-
-.card-header p:before {
-    /* points in the end */
-    content: "...";
-    /* absolute position */
-    position: absolute;
-    /* set position to right bottom corner of block */
-    right: 0;
-    bottom: 0;
-}
-
-.card-header p:after {
-    /* points in the end */
-    content: "";
-    /* absolute position */
-    position: absolute;
-    /* set position to right bottom corner of text */
-    right: 0;
-    width: 1em;
-    /* set width and height */
-    height: 1em;
-    margin-top: 0.2em;
-    background: white;
-}
-
 .card-body {
-    padding-bottom: 0px;
+    padding-bottom: .5em;    
 }
 
-.result-info {
-    margin-top: 0;
+.card-header p, .sh {
+    font-size: 1rem;
 }
-
-.result-info>span {
-    padding-top: 0.3rem;
-}
-
 .card-header p,
-.vol {
-    /* color:rgb(219, 0, 88) */
-    color: #055905;
+.vol:hover {
+    color: green;
 }
 
-.sh:hover {
+.vtr {
+    color:darkslategrey;
+    font-size: 1rem;
+}
+
+.sh:hover, .vtr:hover, .card-header p {
     cursor: pointer;
-}
-
-.resetsize {
-    overflow: unset !important;
-    line-height: unset !important;
-    max-height: unset !important;
+    
 }
 
 .expand-enter-active,
@@ -298,8 +256,7 @@ export default {
 .expand-enter,
 .expand-leave-to,
 .slider-enter,
-.slider-leave-to,
-    {
+.slider-leave-to {
     height: 0;
     opacity: 0;
 }
@@ -310,4 +267,32 @@ export default {
     backface-visibility: hidden;
     perspective: 1000px;
 }
+
+.card-header {
+    margin-left: -5px;
+    margin-right: -5px;
+    margin-top: -4px;
+
+}
+
+.mb1 {
+    padding-bottom: 1rem;
+}
+
+.showtrans {
+    display: flex;
+    flex-direction: column;
+}
+
+.showtrans p:first-child {
+    align-self: flex-end;
+
+}
+
+.show1 {
+    border: 1px #d9d9d9 solid;
+    padding: 1rem 1rem 0rem 1rem;
+    border-radius: .25rem;
+}
+
 </style>
