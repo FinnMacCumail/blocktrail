@@ -33,9 +33,9 @@ export const messages = {
         setResults(state, json) {
             state.searchSpa = 0
             json.forEach(obj => {
-                obj.displayData = obj.utf8_data;
-                obj.tags = decodeTagString(obj.tags);
+                obj.displayData = obj.utf8_data
             });            
+
             state.results = [...state.results, ...json];
         },
         setChanResults(state, json) {
