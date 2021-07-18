@@ -147,11 +147,12 @@ export const messages = {
         },
         update: async (context, payload) => {
             const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
-            await axios.post(tagurl, payload)            
+            await axios.post(tagurl, payload);
         },
         insert: async (context, payload) => {
-            const tagurl = `${window.location.protocol}//${window.location.host}/api/inserttts`
-            await axios.post(tagurl, payload)
+            const tagurl = `${window.location.protocol}//${window.location.host}/api/insert-ts`
+            var data = await axios.post(tagurl, payload)
+            context.commit('updatesuccess', data.data);
         },
         GETVOICES: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/awsdll`
