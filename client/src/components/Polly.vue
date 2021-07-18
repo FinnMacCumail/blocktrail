@@ -14,25 +14,25 @@
         </div>
         <div class="col">
             <font-awesome-icon icon="play" @click="sendSsml" id="myButton" class="fa-2x fa-play" />
-            </div>
         </div>
+    </div>
 
-        <div>
-                <h4 class="d-flex align-items-start">
+    <div>
+        <h4 class="d-flex align-items-start">
             Annotations
             <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Annotations" data-content="researchers are invited to annotate blockchain messages">
-                        <font-awesome-icon icon="info-circle" aria-hidden="true" class="mr" /></a>
-                </h4>
+                <font-awesome-icon icon="info-circle" aria-hidden="true" class="mr" /></a>
+        </h4>
         <div v-if="this.newpolly.annotations.length !== 0">
             <ul class="comment-section">
                 <li v-for="(item, index) in this.newpolly.annotations" :key="item.users" :class="'comment style-' + ((index % 2) + 1)">
                     <div class="info">
                         <a href="#"> {{ item.user }}</a>
-            </div>
+                    </div>
                     <p> {{ item.annotations }} </p>
                 </li>
             </ul>
-            </div>
+        </div>
         <div class="write-new">
             <textarea placeholder="Write your comment here" name="comment" v-model="annotationValue" aria-label="annotation" @change="annotationchange"></textarea>
         </div>
@@ -45,8 +45,8 @@
             <selectchannel :selectedUserRating="getvoiceid" :transaction_hash="gettransaction_hash" :error="error"></selectchannel>
             <button class="buttons green bottomdiv fitem3" id="saveButton" @click="save">save
             </button>
+        </div>
     </div>
-</div>
 
 </div>
 </template>
@@ -101,7 +101,7 @@ export default {
                 );
                 if (search) {
                     this.countryCode = search.LanguageCode;
-                }
+                }                
             } else {
                 this.countryCode = "en-GB";
                 this.VoiceSelect = "Amy";
@@ -165,7 +165,7 @@ export default {
                     };
 
                     this.$store.dispatch("messages/insert", params);
-
+                
                 // emit scroll event handled by parent component - should this instead be handled in this components save method?  
                 if (this.admin) {
                     this.$parent.$emit("selected", this.newpolly.ChanId);
@@ -173,7 +173,7 @@ export default {
                 } else {
                     this.$parent.$emit("selected", null);
                 }
-                
+
                 // clear annotationValue textarea
                 this.annotationValue = "";
 
@@ -185,7 +185,7 @@ export default {
             this.$emit("annotationupdate", this.annotationValue);
         },
     },
-    created() {
+    created() {              
         this.newpolly = this.$store.getters['messages/getresult'](this.rownum);
         this.VoiceSelect =this.newpolly.awsmessage.voiceid !== null ? this.newpolly.awsmessage.voiceid : "Amy",         
         this.annotationValue = this.newpolly.annotation;  
@@ -228,5 +228,162 @@ h4 {
 
 .bottomdiv {
     margin-bottom: 1rem;
+}
+
+/* ---------------------------- Comments styling ------------------------------------------------------------- */
+.comment-section {
+    list-style: none;
+    max-width: 800px;
+    width: 100%;
+    /* margin: 50px auto; */
+    padding: 10px;
+}
+
+.comment {
+    display: flex;
+    border-radius: 3px;
+    /* margin-bottom: 45px; */
+    flex-wrap: wrap;
+}
+
+.comment.user-comment {
+    color: #808080;
+}
+
+.comment.author-comment {
+    color: #60686d;
+    justify-content: flex-end;
+}
+
+/* User and time info */
+
+.comment .info {
+    width: 17%;
+}
+
+.comment.user-comment .info,
+.style-1 .info {
+    text-align: right;
+}
+
+.comment.author-comment .info,
+.style-2 .info {
+    order: 3;
+}
+
+.comment .info a {
+    /* User name */
+    display: block;
+    text-decoration: none;
+    color: #656c71;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0 3px 0;
+}
+
+/* The comment text */
+
+.comment p {
+    line-height: 1.5;
+    padding: 18px 22px;
+    width: 83%;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.comment.user-comment p,
+.style-1 p {
+    background-color: #f3f3f3;
+}
+
+.comment.author-comment p,
+.style-2 p {
+    background-color: #e2f8ff;
+    order: 1;
+}
+
+.user-comment p:after,
+.style-1 p:after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #f3f3f3;
+    left: -8px;
+    top: 18px;
+}
+
+.author-comment p:after,
+.style-2 p:after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #e2f8ff;
+    right: -8px;
+    top: 18px;
+}
+
+/* Comment form */
+
+.write-new textarea {
+    color: #444;
+    font: inherit;
+
+    outline: 0;
+    border-radius: 3px;
+    border: 1px solid #cecece;
+    background-color: #fefefe;
+    box-shadow: 1px 2px 1px 0 rgba(0, 0, 0, 0.06);
+    overflow: auto;
+
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 20px;
+}
+
+.write-new img {
+    border-radius: 50%;
+    margin-top: 15px;
+}
+
+.write-new button {
+    float: right;
+    background-color: #87bae1;
+    box-shadow: 1px 2px 1px 0 rgba(0, 0, 0, 0.12);
+    border-radius: 2px;
+    border: 0;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+
+    padding: 10px 25px;
+    margin-top: 18px;
+}
+
+.voicecol {
+    flex-grow: 4;
+    /* margin-top:.4em; */
+}
+
+.fa-play {
+    margin-top: 3px;
+}
+
+.fa-play:hover {
+    color: green;
+}
+
+.fitem3 {
+    flex-grow: 1;
+}
+.fchild {
+    margin-right: 1rem;
 }
 </style>
