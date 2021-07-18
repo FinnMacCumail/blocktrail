@@ -24,6 +24,7 @@ export const messages = {
         getaws: state => {
             return state.aws
         },
+        getinstallationid: state => { return state.results[0].installationid }
     },
     mutations: {
         setResults(state, json) {

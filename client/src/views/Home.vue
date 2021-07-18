@@ -45,10 +45,8 @@ export default {
         if (this.$store.state.messages.searchSpa == 0) {
           this.$store.dispatch("messages/search");
         } else {
-          this.$store.dispatch(
-            "messages/chanSearch",
-            this.$store.state.messages.searchSpa
-          );
+                    const installationid = this.$store.getters["messages/getinstallationid"];
+                    this.$store.dispatch("messages/chanSearch",installationid);
         }
       }
     };
