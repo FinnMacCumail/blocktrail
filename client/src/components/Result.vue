@@ -4,12 +4,9 @@
         <div class="card-body">
             <div class="data">
                 <div class="card-header d-flex justify-content-between">
-                    <p @click="handleClick" :class="[getclass ? 'resetsize' : '']">
-                        {{ result.displayData }}
+                <p @click="handleClick">
+                    {{ this.textDisplay }}
                     </p>
-                    <span v-if="result.MID">
-                        <font-awesome-icon icon="volume-up" v-on:click="play(result)" class="fa-lg vol" />
-                    </span>
                 </div>
             </div>
             <div class="result-info d-flex">
@@ -78,8 +75,7 @@ export default {
             },
             error: false,
             transactionShow: false,
-            // bool to check for expanded elipse
-            expanded: false,
+            textDisplay: "",
         };
     },
     components: {
@@ -130,14 +126,16 @@ export default {
             if (this.result.VoiceId == null) {
                 this.result.VoiceId = "Amy";
             }
-            // reassigns expanded bool for message elipse check...
-            this.expanded = !this.expanded;
-            // emit transaction hash to be selected in results
-            this.$emit("selected", this.resultdata.transaction_hash);
+            this.isSelected !== null ? this.gettextDisplay() : this.textDisplay = this.newresult.displayData;
         },
         callSwap() {
             this.$store.commit("messages/clearsearch", this.result.ChanId);
             this.$store.dispatch("messages/chanSearch");
+        },
+        gettextDisplay() {
+            this.textDisplay = this.newresult.displayData.length < 91 ?
+                this.newresult.displayData :
+                this.newresult.displayData.slice(0, 89) + "...";
         },
         enter(element) {
             const width = getComputedStyle(element).width;
