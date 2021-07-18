@@ -1,4 +1,6 @@
 import axios from 'axios'
+import Vue from "vue";
+
 const Qs = require("qs");
 const sanitize = require('sanitize-html')
 const lang = require('../models/countries')
@@ -9,7 +11,6 @@ export const messages = {
         filter: {
             search: "",
             searchstr: "",
-            tags: "",
             offset: 0
         },
         results: [],
@@ -34,14 +35,14 @@ export const messages = {
             state.searchSpa = 0
             json.forEach(obj => {
                 obj.displayData = obj.utf8_data
-            });            
+            });
 
             state.results = [...state.results, ...json];
         },
         setChanResults(state, json) {
             json.forEach(obj => {
                 obj.displayData = obj.utf8_data;
-            });            
+            });
             state.results = [...state.results, ...json];
         },
         GETVOICES: (state, payload) => {
@@ -69,7 +70,7 @@ export const messages = {
             if (payload) {
                 state.filter.search = ""
                 state.filter.searchstr = ""
-                state.filter.tags = ""                
+                state.filter.tags = ""
                 state.searchSpa = payload
             }
         },
