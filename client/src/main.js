@@ -29,13 +29,15 @@ import {
   faDatabase,
   faEdit,
   faTrashAlt,
-  faWindowClose
+  faWindowClose,
+  faPlay
 } from '@fortawesome/free-solid-svg-icons';
 
-library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt, faVolumeUp, faInfoCircle, faTags, faSearch, faDatabase, faEdit, faTrashAlt, faWindowClose);
+library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt, faVolumeUp, faInfoCircle, faTags, faSearch, faDatabase, faEdit, faTrashAlt, faWindowClose, faPlay);
 
 import axios from 'axios'
 import vSelect from 'vue-select'
+
 import Toast from "vue-toastification";
 // Import the CSS or use your own!
 import "vue-toastification/dist/index.css";
@@ -55,6 +57,7 @@ const options = {
   icon: "fas fa-rocket",
   rtl: false
 };
+
 Vue.component('v-select', vSelect)
 
 Vue.prototype.$sanitize = sanitizeHTML
@@ -66,6 +69,8 @@ Vue.config.productionTip = false
 var VueScrollTo = require('vue-scrollto');
 Vue.use(VueScrollTo)
 Vue.use(VeeValidate);
+
+
 Vue.use(Toast, options);
 Vue.component('font-awesome-icon', FontAwesomeIcon);
 
