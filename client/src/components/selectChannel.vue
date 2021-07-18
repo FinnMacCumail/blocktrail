@@ -37,8 +37,9 @@ export default {
             return this.selectValue;
         },
         // check route get values from messages or admin store
+        // NEED TO REFACTOR ADMIN CONDITION
         getSelectValues() {
-            return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagGroupID) :
+            return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.id) :
                 this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({
                     TagGroupID
                 }) => {
@@ -46,8 +47,9 @@ export default {
                 });
         },
         getdisplayvalues() {
-            //return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) : this.$store.state.admin.channels.map(a => a.TagName)
-            return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.TagName) :
+            // if 'home' set channelname
+            // NEED TO REFACTOR ADMIN CONDITION
+            return this.$route.name == 'home' ? this.$store.state.messages.channels.map(a => a.channelname) :
                 this.$store.state.installations.allInstallations.find(item => item.id === this.$store.state.installations.instId).instChannels.map(({
                     TagName
                 }) => {
