@@ -184,7 +184,9 @@ export default {
         },
     },
     created() {
-        this.annotationValue = this.Polly.annotation;
+        this.newpolly = this.$store.getters['messages/getresult'](this.rownum);
+        this.VoiceSelect =this.newpolly.awsmessage.voiceid !== null ? this.newpolly.awsmessage.voiceid : "Amy",         
+        this.annotationValue = this.newpolly.annotation;  
     },
     mounted() {
         $(function () {
