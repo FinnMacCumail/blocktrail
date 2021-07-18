@@ -126,14 +126,14 @@ export const messages = {
             var data = await axios.get(url)
             context.commit('setChanResults', data.data)
         },
-        PLAY: async (context, payload) => {
+        play: async (context, payload) => {
+            const { ssml, voiceid, displaydata } = payload;
             const url = `${window.location.protocol}//${window.location.host}/api/play`
-
-            const ssml = payload.SSML ? payload.SSML : "<speak>" + payload.displayData + "</speak>"
-            let stripval = ssml.split('').filter(x => 31 < x.charCodeAt(0)).join('');
+            const ssmlcheck = ssml ? ssml : "<speak>" + displaydata + "</speak>"
+            let stripval = ssmlcheck.split('').filter(x => 31 < x.charCodeAt(0)).join('');
 
             const body = {
-                voicedId: payload.VoiceId.replace(/[\u0300-\u036f]/g, ""),
+                voicedId: voiceid.replace(/[\u0300-\u036f]/g, ""),
                 data: stripval
             };
 
@@ -143,7 +143,7 @@ export const messages = {
                     'Content-Type': 'application/json;charset=UTF-8',
                 }, responseType: 'arraybuffer'
             })
-            context.commit('PLAY', data)
+            context.commit('play', data)
         },
         update: async (context, payload) => {
             const tagurl = `${window.location.protocol}//${window.location.host}/api/updatetts`
