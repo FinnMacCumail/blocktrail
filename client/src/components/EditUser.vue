@@ -78,7 +78,7 @@ export default {
             submitted: false,
             successful: false,
             message: "",
-            ddbcroles: ["user", "moderator", "admin"],
+            ddbcroles: ["user", "moderator", "installer", "admin"],
             currentuser: this.$store.state.auth.user,
             isOpen: false,
             isModbox: false
