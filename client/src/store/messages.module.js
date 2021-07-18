@@ -81,7 +81,7 @@ export const messages = {
                 state.filter.offset++
             }
         },
-        PLAY: (state, payload) => {
+        play: (state, payload) => {
             window.AudioContext = window.AudioContext || window.webkitAudioContext;
             const audiocontext = new AudioContext();
             const source = audiocontext.createBufferSource();
@@ -89,6 +89,25 @@ export const messages = {
                 source.buffer = buffer;
                 source.connect(audiocontext.destination);
                 source.start(audiocontext.currentTime);
+            });
+        },
+        updatechannels: (state, payload) => {
+            let arrayposition = state.results.map(item => item.transaction_hash).indexOf(payload.transaction_hash);
+            let retrievedCh = state.channels.find(e => e.id === parseInt(payload.chanid));
+            state.results[arrayposition].awsmessage.channelname = retrievedCh.channelname;
+            state.results[arrayposition].awsmessage.channelid = retrievedCh.id;
+        },
+        updatesuccess: (state, payload) => {
+            let arrayposition = state.results.map(item => item.rownum).indexOf(payload.rownum);
+            state.results[arrayposition].awsmessage.channelid = payload.awsmessage.channelid;
+            state.results[arrayposition].awsmessage.voiceid = payload.awsmessage.voiceid;
+            state.results[arrayposition].awsmessage.channelname = payload.awsmessage.channelname;
+            if (payload.annotations !== null) {
+                state.results[arrayposition].annotations = [...payload.annotations];
+            }
+
+            Vue.$toast("Successful update!", {
+                transition: "Vue-Toastification__slideBlurred"
             });
         }
     },
