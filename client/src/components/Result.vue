@@ -81,7 +81,7 @@ export default {
     },
     computed: {
         iAmSelected() {
-            return this.isSelected === this.resultdata.transaction_hash;
+            return this.isSelected === this.newresult.transaction_hash;
         },
         presentchannelname() {
             return this.newresult.awsmessage.channelname;
@@ -90,7 +90,7 @@ export default {
             return this.transactionShow;
         },
         blockchaininfo() {
-            return "https://blockchain.info/tx/" + this.result.transaction_hash;
+            return "https://blockchain.info/tx/" + this.newresult.transaction_hash;
         },
         messagetable() {
             let getval = "";
@@ -122,10 +122,10 @@ export default {
         },
         // handles voiceUpdated event and assigns aws voice to result
         changeVoiceId(val) {
-            this.result.VoiceId = val;
+            this.newresult.awsmessage.voiceid = val;
         },
         annotationchange(val) {
-            this.result.annotation = val;
+            this.newresult.annotation = val;
         },
         handleClick() {
             if (this.newresult.awsmessage.voiceid === null) {
@@ -137,8 +137,9 @@ export default {
 
         },
         callSwap() {
-            this.$store.commit("messages/clearsearch", this.result.ChanId);
-            this.$store.dispatch("messages/chanSearch");
+            const installationid = this.$store.getters["messages/getinstallationid"];
+            this.$store.commit("messages/clearsearch", this.newresult.awsmessage.channelid);                        
+            this.$store.dispatch("messages/chanSearch", installationid);
         },
         gettextDisplay() {
             this.textDisplay = this.newresult.displayData.length < 91 ?
