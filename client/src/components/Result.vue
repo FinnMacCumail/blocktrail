@@ -49,8 +49,7 @@
                                 </div>
                             </transition>
                         </div>
-                    </div>
-                    <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly>
+                    <Polly :rownum="this.rownum" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly>
                 </div>
             </transition>
         </div>
@@ -67,6 +66,7 @@ export default {
     props: {
         resultdata: Object,
         isSelected: String,
+        rownum: Number
     },
     data() {
         return {
@@ -187,6 +187,10 @@ export default {
             $('[data-toggle="popover"]').popover();
         });
     },
+    created: function () {
+        this.newresult = this.$store.getters['messages/getresult'](this.rownum);
+        this.gettextDisplay();
+    }
 };
 </script>
 
