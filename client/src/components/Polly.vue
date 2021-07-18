@@ -85,6 +85,12 @@ export default {
         getdisplay() {
             return this.$store.state.messages.displayName;
         },
+        getvoiceid() {
+            return this.newpolly.awsmessage.channelid ? this.newpolly.awsmessage.channelid : null
+        },
+        gettransaction_hash() {
+            return this.newpolly.transaction_hash;
+        }
     },
     methods: {
         getawsvoices() {
