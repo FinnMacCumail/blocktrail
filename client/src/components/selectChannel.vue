@@ -59,7 +59,7 @@ export default {
     },
     methods: {
         onChange(value) {
-            this.$parent.$emit("ratingUpdated", parseInt(value));
+            this.$store.commit("messages/updatechannels", { chanid: value, transaction_hash: this.transaction_hash });
         },
     },
 };
