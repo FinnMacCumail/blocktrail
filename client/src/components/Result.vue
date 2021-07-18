@@ -34,10 +34,7 @@
                                     <font-awesome-icon icon="info-circle" aria-hidden="true" /></a></span>
                             <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
                                 <div v-if="transactionShow">
-                                    <div class="alert alert-dark">
-                                        <p>Block Hash: {{ this.result.block_hash }}</p>
-                                        <p>Block Height: {{ this.result.block_height }}</p>
-                                        <p>Block Timestamp: {{ this.result.block_timestamp }}</p>
+                                    <p>{{ messagetable }}                                    
                                         <p>
                                             Transaction Hash:
                                             <a :href="blockchaininfo">
@@ -95,10 +92,20 @@ export default {
         blockchaininfo() {
             return "https://blockchain.info/tx/" + this.result.transaction_hash;
         },
-        // computes if message is expanded for elipse check...
-        getclass() {
-            return this.expanded;
-        },
+        messagetable() {
+            let getval = "";
+            switch (this.newresult.dbtable) {
+                case 1:
+                    getval = "Address Message"
+                    break;
+                case 2:
+                    getval = "Coinbase Message"
+                    break;
+                default:
+                    getval = "Op Return Messaage"
+            }
+            return getval;
+        }
     },
     methods: {
         play(result) {
