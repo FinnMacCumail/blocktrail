@@ -87,14 +87,7 @@ export default {
             return this.isSelected === this.resultdata.transaction_hash;
         },
         presentchannelname() {
-            return this.result.ChanId ?
-                this.$store.state.messages.channels.find(
-                    (a) => a.id === this.result.ChanId
-                ).channelname :
-                "";
-        },
-        removeTagcommas() {
-            return this.result.tags.replace(/^,|,$/g, "");
+            return this.newresult.awsmessage.channelname;
         },
         viewTransaction() {
             return this.transactionShow;
