@@ -112,6 +112,7 @@ export default {
             TagName,
             TagGroupID
         } = this.$store.state.installations.allInstallations[0].instChannels[0];
+        
         this.$store.dispatch("admin/getmessages", TagGroupID);
 
         this.$store.commit("admin/setActiveChannel", {
