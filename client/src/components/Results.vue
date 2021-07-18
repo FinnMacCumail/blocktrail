@@ -1,6 +1,6 @@
 <template>
 <div id="results">
-    <result v-for="result in results" :resultdata="result" :key="result.transaction_hash" :is-selected="selectedItem" @selected="handleSelected($event)" :id="'r' + result.transaction_hash" v-on="$listeners"></result>
+    <result v-for="result in results" :rownum="result.rownum" :key="result.transaction_hash" :is-selected="selectedItem" @selected="handleSelected($event)" :id="'r' + result.transaction_hash" v-on="$listeners"></result>
 </div>
 </template>
 
