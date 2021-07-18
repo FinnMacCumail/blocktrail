@@ -24,10 +24,17 @@ export const router = new Router({
       // lazy-loaded
       component: () => import('./views/Profile.vue')
     },
+    // Below route to be replaced by dminUserInstallations
     {
       path: '/admin/installations/:id',
       name: 'InstUser',
       component: () => import('./components/InstUser.vue')
+    },
+    // admin component for CRUD of a user's installations with installation creator role 
+    {
+      path: '/admin/userinstallations/:id',
+      name: 'adminUserInstallations',
+      component: () => import('./components/AdminUserInstallations.vue')
     },
     {
       path: '/admin',
