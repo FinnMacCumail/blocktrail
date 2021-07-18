@@ -36,6 +36,25 @@ library.add(faHome, faUser, faUserPlus, faSignInAlt, faSignOutAlt, faVolumeUp, f
 
 import axios from 'axios'
 import vSelect from 'vue-select'
+import Toast from "vue-toastification";
+// Import the CSS or use your own!
+import "vue-toastification/dist/index.css";
+
+const options = {
+  // You can set your default options here
+  position: "top-center",
+  timeout: 1204,
+  closeOnClick: false,
+  pauseOnFocusLoss: false,
+  pauseOnHover: false,
+  draggable: false,
+  draggablePercent: 0.6,
+  showCloseButtonOnHover: false,
+  hideProgressBar: true,
+  closeButton: "button",
+  icon: "fas fa-rocket",
+  rtl: false
+};
 Vue.component('v-select', vSelect)
 
 Vue.prototype.$sanitize = sanitizeHTML
@@ -47,6 +66,7 @@ Vue.config.productionTip = false
 var VueScrollTo = require('vue-scrollto');
 Vue.use(VueScrollTo)
 Vue.use(VeeValidate);
+Vue.use(Toast, options);
 Vue.component('font-awesome-icon', FontAwesomeIcon);
 
 new Vue({
