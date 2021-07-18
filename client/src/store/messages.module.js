@@ -165,6 +165,12 @@ export const messages = {
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
         },
+        // Get Avtive Channels for channels associated with installations using installation id
+        GetInstChannels: async (context, id) => {
+            var url = `${window.location.protocol}//${window.location.host}/api/test/` + id
+            var data = await axios.get(url);
+            context.commit('getchannels', data.data);
+        },
     }
 }
 
