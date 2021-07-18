@@ -23,7 +23,6 @@
     "vue": "^2.6.6",
     "vue-axios": "^2.1.4",
     "vue-router": "^3.0.3",
-    "vue-scroll-reveal": "^1.0.11",
     "vue-scrollto": "^2.15.0",
     "vue-select": "^3.10.1",
     "vue-toastification": "^1.7.11",
