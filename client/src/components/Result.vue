@@ -2,53 +2,53 @@
 <div class="results">
     <div class="card">
         <div class="card-body">
-            <div class="data">
                 <div class="card-header d-flex justify-content-between">
                 <p @click="handleClick">
                     {{ this.textDisplay }}
                     </p>
                 </div>
+            <div :class="[iAmSelected ? 'd-flex justify-content-between mb1' : 'd-flex justify-content-end']">
+                <div v-show="iAmSelected" class="mt-1">
+                    <font-awesome-icon icon="database" aria-hidden="true" />
+                    <span @click="transactionShow = !transactionShow" class="vtr">
+                        view transaction data</span>
+                    <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction">
+                            <font-awesome-icon icon="info-circle" aria-hidden="true" /></a></span>
             </div>
-            <div class="result-info d-flex">
-                <span v-if="result.tags" class="mr-auto">
-                    <font-awesome-icon icon="tags" aria-hidden="true" />
-                    {{ removeTagcommas }}
-                    <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Tags" data-content="Messages that have been 'tagged' by Blockchain researchers ">
-                        <font-awesome-icon icon="info-circle" aria-hidden="true" />
-                    </a>
-                </span>
-                <span v-if="result.ChanId" class="ml-auto ddbclink">
+
+                <div v-if="newresult.awsmessage.awsmessageid" class="mt-1 ddbclink">
                     <span @click="callSwap" class="sh"> {{ presentchannelname }}</span>
                     <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Messages can be saved to one of several DDBC channels">
-                            <font-awesome-icon icon="info-circle" aria-hidden="true" /> </a></span>
-                </span>
+                            <font-awesome-icon icon="info-circle" aria-hidden="true" /></a></span>                          
+                </div>
             </div>
             <transition name="slider" @enter="enter" @after-enter="afterEnter" @leave="leave">
-                <div v-show="iAmSelected">
-                    <div class="result-info">
-                        <div class="mr-auto ddbclink2">
-                            <font-awesome-icon icon="database" aria-hidden="true" />
-                            <span @click="transactionShow = !transactionShow" class="sh">
-                                view transaction data</span>
-                            <span class="mr"><a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Transaction Data" data-content="Blockchain info pertaining to message transaction">
-                                    <font-awesome-icon icon="info-circle" aria-hidden="true" /></a></span>
+                <div v-show="iAmSelected" class="show1">
+                    <div class="ddbclink2">
                             <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
                                 <div v-if="transactionShow">
+                                <div class="alert alert-dark showtrans">
                                     <p>{{ messagetable }}                                    
+                                    </p>
+                                    <p>Block Hash: {{ this.newresult.block_hash }}</p>
+                                    <p>Block Height: {{ this.newresult.block_height }}</p>
+                                    <p>Block Timestamp: {{ this.newresult.block_timestamp }}</p>
                                         <p>
                                             Transaction Hash:
                                             <a :href="blockchaininfo">
-                                                {{ this.result.transaction_hash }}
+                                            {{ this.newresult.transaction_hash }}
                                             </a>
                                         </p>
-                                        <p>Data Hash: {{ this.result.data_hash }}</p>
+                                    <p>Data Hash: {{ this.newresult.data_hash }}</p>
                                     </div>
                                 </div>
                             </transition>
                         </div>
+                    <!-- <Polly v-bind:Polly="result" v-on:ratingUpdated="changeDisplayedRating" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly> -->
                     <Polly :rownum="this.rownum" v-on:voiceUpdated="changeVoiceId" v-on:playmessage="play" :error="error" :admin=false v-on:annotationupdate="annotationchange($event)"></Polly>
                 </div>
             </transition>
+
         </div>
     </div>
 </div>
