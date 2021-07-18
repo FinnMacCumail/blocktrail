@@ -109,7 +109,11 @@ export default {
     },
     methods: {
         play(result) {
-            this.$store.dispatch("messages/PLAY", result);
+            this.$store.dispatch("messages/play", {
+                voiceid: newresult.awsmessage.voiceid,
+                ssml: newresult.awsmessage.ssml,
+                displaydata: newresult.displayData
+            });
         },
         // handles ratingUpdated event emit on channel change and assigns new ChanId to result
         changeDisplayedRating(val) {
