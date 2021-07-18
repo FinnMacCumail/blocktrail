@@ -37,14 +37,7 @@ export const messages = {
         },
         setChanResults(state, json) {
             json.forEach(obj => {
-                obj.expanded = false
-                obj.displayData = sanitize(obj.SSML, {
-                    allowedTags: [],
-                    allowedAttributes: {
-                        'a': ['href']
-                    },
-                    //allowedIframeHostnames: ['www.youtube.com']
-                });
+                obj.displayData = obj.utf8_data;
             });            
             state.results = [...state.results, ...json];
         },
@@ -120,8 +113,9 @@ export const messages = {
                     reject()
                 })
         },
-        chanSearch: async  (context)  =>  {
-            var url = `${window.location.protocol}//${window.location.host}/api/listchannels?taggroupid=` + context.state.searchSpa + `&offset=` + context.state.filter.offset
+        chanSearch: async (context, installationid) => {
+            // installationid retreived from getter then sent as payload
+            var url = `${window.location.protocol}//${window.location.host}/api/listchannels?instchannelid=` + context.state.searchSpa + `&offset=` + context.state.filter.offset + `&installationid=` + installationid;
             var data = await axios.get(url)
             context.commit('setChanResults', data.data)
         },
