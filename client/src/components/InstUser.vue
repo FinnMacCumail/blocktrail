@@ -205,6 +205,8 @@ export default {
         await this.$store.dispatch("admin/Getchannels");
         await this.$store.dispatch("installations/GetInstChannels", id);
         await this.$store.dispatch("messages/GETVOICES");
+        // add grey bg color
+        document.body.classList.add('bg-ad');
     },
     beforeDestroy() {
         this.$store.unregisterModule('installations');
