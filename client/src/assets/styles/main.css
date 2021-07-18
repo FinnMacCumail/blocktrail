@@ -54,7 +54,7 @@
 			border-bottom: none;
 		}
 
-		.result-info, .line-item {
+		/* .result-info, .line-item {
 			margin-top: 10px;
 			margin-bottom: 10px;
 			color: gray;
@@ -62,7 +62,7 @@
 
 		.result-info textarea {
 			width: 100%;
-        }
+        } */
         
         .form-check-label
         {
