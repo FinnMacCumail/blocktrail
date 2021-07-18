@@ -58,21 +58,21 @@ import $ from "jquery";
 export default {
     name: "Polly",
     props: {
-        Polly: Object,
         error: {
             type: Boolean,
         },
-        admin: Boolean
+        admin: Boolean,
+        rownum: Number
     },
     data() {
         return {
             // array that holds list of possible aws values for each country
-            secondarySelectValues: [],
+            awsSelectValues: [],
             annotationValue: "",
-            // v-model that holds voice selection
-            VoiceSelect: this.Polly.VoiceId,
+            VoiceSelect: "",
             // v-model that holds country selection
             countryCode: "",
+            newpolly: {}
         };
     },
     components: {
