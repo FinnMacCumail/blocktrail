@@ -1,52 +1,53 @@
 <template>
 <div>
     <div class="row">
-        <div class="col">
+        <div class="col voicecol">
             <select class="form-control" @change="handleChange" v-model="countryCode">
                 <option v-for="(selectValue, index) in getcountryCode" :value="selectValue" :key="index">{{ getdisplay[index] }}</option>
             </select>
         </div>
-        <div class="col">
+        <div class="col voicecol">
             <select class="custom-select" v-model="VoiceSelect" id="second-choice" @change="changeVoice()">
-                <option v-for="secondarySelectValue in getawsvoices()" :value="secondarySelectValue" :key="secondarySelectValue" :selected="VoiceSelect">{{ secondarySelectValue }}
+                <option v-for="awsSelect in getawsvoices()" :value="awsSelect" :key="awsSelect" :selected="VoiceSelect">{{ awsSelect }}
                 </option>
             </select>
         </div>
-    </div>
-
-    <div class="start-page">
-        <div class="row butmob">
-            <div class="col-sm d-flex justify-content-between">
-                <button class="buttons green" @click="sendSsml" id="myButton">
-                    PLAY
-                </button>
+        <div class="col">
+            <font-awesome-icon icon="play" @click="sendSsml" id="myButton" class="fa-2x fa-play" />
             </div>
         </div>
 
-        <div class="input-group butmob">
-            <div class="input-group-prepend">
-                <span class="input-group-text">
-                    <i class="fa fa-commenting-o"></i>
-                </span>
-            </div>
-            <textarea v-model="annotationValue" rows="3" class="form-control" aria-label="annotation" @change="annotationchange"></textarea>
-        </div>
         <div>
-            <div class="d-flex flex-column d-flex justify-content-start">
                 <h4 class="d-flex align-items-start">
-                    channels
-                    <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Select a Channel from the list below to associate the saved message with a DDBC Channel">
+            Annotations
+            <a tabindex="0" role="button" data-toggle="popover" data-trigger="focus" title="Annotations" data-content="researchers are invited to annotate blockchain messages">
                         <font-awesome-icon icon="info-circle" aria-hidden="true" class="mr" /></a>
                 </h4>
-                <selectchannel :selectedUserRating="Polly.ChanId" :error="error"></selectchannel>
+        <div v-if="this.newpolly.annotations.length !== 0">
+            <ul class="comment-section">
+                <li v-for="(item, index) in this.newpolly.annotations" :key="item.users" :class="'comment style-' + ((index % 2) + 1)">
+                    <div class="info">
+                        <a href="#"> {{ item.user }}</a>
             </div>
-            <div class="d-flex flex-column justify-content-end">
-                <button class="buttons green bottomdiv" id="saveButton" @click="save">
-                    SAVE
-                </button>
+                    <p> {{ item.annotations }} </p>
+                </li>
+            </ul>
             </div>
+        <div class="write-new">
+            <textarea placeholder="Write your comment here" name="comment" v-model="annotationValue" aria-label="annotation" @change="annotationchange"></textarea>
         </div>
+        <div class="d-flex j">
+            <h4 class="fchild fitem1">
+                channels
+                <a tabindex="1" role="button" data-toggle="popover" data-trigger="focus" title="DDBC Channels" data-content="Select a Channel from the list below to associate the saved message with a DDBC Channel">
+                    <font-awesome-icon icon="info-circle" aria-hidden="true" /></a>
+            </h4>
+            <selectchannel :selectedUserRating="getvoiceid" :transaction_hash="gettransaction_hash" :error="error"></selectchannel>
+            <button class="buttons green bottomdiv fitem3" id="saveButton" @click="save">save
+            </button>
     </div>
+</div>
+
 </div>
 </template>
 
