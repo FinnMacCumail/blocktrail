@@ -128,10 +128,13 @@ export default {
             this.result.annotation = val;
         },
         handleClick() {
-            if (this.result.VoiceId == null) {
-                this.result.VoiceId = "Amy";
+            if (this.newresult.awsmessage.voiceid === null) {
+                this.newresult.awsmessage.voiceid = "Amy";
             }
+            // check prop  - if closing isSelected is null call gettestDisplay
             this.isSelected !== null ? this.gettextDisplay() : this.textDisplay = this.newresult.displayData;
+            this.$emit("selected", this.newresult.transaction_hash);
+
         },
         callSwap() {
             this.$store.commit("messages/clearsearch", this.result.ChanId);
