@@ -63,3 +63,23 @@ exports.delete = (req, res) => {
     res.status(500).send("Error -> " + err);
   });
 };
+
+// get installation channels for public search/message listing
+// TODO installationId from path segment name of installation
+exports.getinstallationchannels = async (req, res) => {
+
+	const instid = req.query.instid;
+	const attributes = ['id', 'channelname', 'installationid'];
+	db.installationchannel.findAll({
+		where: {
+			// installationid: instid
+			installationid: 8
+		},
+		attributes: attributes
+	}).then(ic => {
+		res.send(ic);
+	}).catch(err => {
+		res.status(500).send("Error -> " + err);
+	});
+}
+

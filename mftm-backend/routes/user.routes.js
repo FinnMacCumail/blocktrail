@@ -73,4 +73,10 @@ module.exports = function(app) {
   app.get('/api/deleteinst/:id', admincontroller.deleteinst);
 
   app.post('/api/addnewchannel', bodyParser.json(), admincontroller.addNewChannel);
+  /*
+  //////////////// MAIN PUBLIC API ////////////////////////////////////////////////
+  */
+  // get channels for a given interface determined from url path
+  // TODO installationId from path segment name of installation
+  app.get('/api/getinstchannels', usercontroller.getinstallationchannels);
 };
