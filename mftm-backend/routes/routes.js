@@ -326,7 +326,7 @@ router.get(['/listtags/:taggroupid','/api/listtags/:taggroupid'], function (req,
 
 // aws play back in channel htm edit - datatables/showddbc.htm
 // called when playall is clicked
-router.use('/playtag', bodyParser.json())
+router.use('/playtag', express.json())
 router.post('/playtag', (req, res) => {
 
 	dbPool.getConnection((err, connection) => {
@@ -385,7 +385,7 @@ router.post('/playtag', (req, res) => {
 });
 
 // showddbc.htm save edit 
-router.use('/edittags', bodyParser.json())
+router.use('/edittags', express.json())
 router.post('/edittags', (req, res) => {
 
 	let stripval = req.body.ssml.split('').filter(function (x) {
@@ -426,7 +426,7 @@ router.get('/delpolly/:tmid', function (req, res) {
 
 // df - repeat of above code for new vue ui with jwt validation
 // delete above once tested
-router.get('/api/getmessages/:taggroupid', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), function (req, res) {
+router.get('/api/getmessages/:taggroupid', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], express.json(), function (req, res) {
 
 	dbPool.getConnection((err, connection) => {
 		var query = utils.getTagSsml(connection, req.params.taggroupid)

@@ -1,7 +1,7 @@
 const { authJwt } = require("../middleware");
 const controller = require("../controllers/user.controller");
 const admincontroller = require("../controllers/admin.controller");
-const bodyParser = require('body-parser')
+var express = require('express');
 
 module.exports = function(app) {
   app.use(function(req, res, next) {
@@ -49,7 +49,7 @@ module.exports = function(app) {
 
   // need to test with token
    //app.post('/api/updateactivechannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateActiveChannel);
-   app.post('/api/updateactivechannel', bodyParser.json(), admincontroller.updateActiveChannel);
+  app.post('/api/updateactivechannel', express.json(), admincontroller.updateActiveChannel);
    
   // admin edit - get users 
    app.get('/api/getusers', admincontroller.getAllUsers);
@@ -61,18 +61,20 @@ module.exports = function(app) {
   app.get('/api/getuser/:id', admincontroller.getUser);
 
   // admin edit user
-  app.post("/api/updateuser", bodyParser.json(), admincontroller.updateuser);
+  app.post("/api/updateuser", express.json(), admincontroller.updateuser);
 
   // admin update installation isActive
   //app.post('/api/updateins', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateins);
-  app.post('/api/updateins', bodyParser.json(), admincontroller.updateins);
+  app.post('/api/updateins', express.json(), admincontroller.updateins);
 
   // admin - get user by id
   app.get('/api/getinstchannel/:id', admincontroller.getInstChannels);
 
   app.get('/api/deleteinst/:id', admincontroller.deleteinst);
 
-  app.post('/api/addnewchannel', bodyParser.json(), admincontroller.addNewChannel);
+  app.post('/api/insert-ts', express.json(), usercontroller.inserttts);
+  app.use(express.urlencoded({ extended: true }));
+  app.post('/api/test/deletechannel', express.json(), admincontroller.deletechannel);
   /*
   //////////////// MAIN PUBLIC API ////////////////////////////////////////////////
   */
