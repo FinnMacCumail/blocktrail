@@ -82,4 +82,6 @@ module.exports = function(app) {
   //////////// public api message search
   app.get('/api/messagesearch', usercontroller.messagesearch);
   
+  app.get('/api/listchannels', usercontroller.listchannels);
+
 };
