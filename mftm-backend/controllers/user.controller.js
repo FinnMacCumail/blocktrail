@@ -83,3 +83,92 @@ exports.getinstallationchannels = async (req, res) => {
 	});
 }
 
+// public api message search 
+///////////////////////  NB - INSTID NEEDS TO BE SENT - TEMPORARILY HARD CODED ////////////////////////////
+exports.messagesearch = async (req, res) => {
+	let params = req.query;
+	let pageNumber = params.offset
+	let pageSize = 25;
+	let startRowCal = ((pageNumber - 1) * pageSize) + 1;
+	const startRow = startRowCal ? Math.max(parseInt(startRowCal), 0) : '';
+
+	// TEMPORARILY HARD CODED
+	params.instid = 8;
+
+	// https://stackoverflow.com/questions/42236837/how-to-perform-a-search-with-conditional-where-parameters-using-sequelize
+	var whereStatement = {};
+	const Op = Sequelize.Op;
+	if (params.search)
+		whereStatement.data = { [Op.like]: '%' + params.search + '%' };
+
+	const am = await db.allMessages.findAll({
+		offset: startRow, limit: 25,
+		order: [['block_height']],
+		attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data'],
+		where: whereStatement,
+		include: [{
+			model: db.awsmessage,
+			attributes: ['id', 'ssml', 'voiceid'],
+			include: {
+				model: db.installationchannel,
+				as: 'installationchannel',
+				attributes: ['id', 'channelname'],
+				where: {
+					installationid: params.instid
+				},
+				required: false
+			},
+		},
+		{
+			model: db.annotations,
+			as: 'messannotations',
+			include: {
+				model: db.user,
+				as: 'userano',
+				attributes: ['username']
+			}
+		}
+		],
+	});
+
+	let newArray = am.map((item) => ({
+		rownum: item.rownum,
+		dbtable: item.db,
+		block_height: item.block_height,
+		block_hash: item.block_hash,
+		block_timestamp: item.block_timestamp,
+		transaction_hash: item.transaction_hash,
+		data_hash: item.data_hash,
+		utf8_data: Buffer.from(item.data, 'hex').toString('utf8'),
+		//tags: item.tags,
+		installationid: params.instid,
+		rownum: item.rownum,
+		awsmessage: item.awsmessage ? {
+			awsmessageid: item.awsmessage.id,
+			channelid: item.awsmessage.installationchannel.get('id'),
+			voiceid: item.awsmessage.voiceid,
+			channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+				return c.toUpperCase();
+			}),
+			//installationid: item.awsmessage.installationchannel.installationid,
+			ssml: item.awsmessage.ssml
+		} : {
+			awsmessageid: null,
+			channelid: null,
+			voiceid: null,
+			channelname: null,
+			//installationid: null,
+			ssml: null
+		},
+		annotations: item.messannotations ?
+			item.messannotations.map((e) => {
+				return {
+					user: e.userano.get('username'),
+					annotations: e.note
+				}
+			})
+			: null
+	}));
+	res.send(newArray);
+}
+

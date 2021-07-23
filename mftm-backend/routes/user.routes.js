@@ -79,4 +79,7 @@ module.exports = function(app) {
   // get channels for a given interface determined from url path
   // TODO installationId from path segment name of installation
   app.get('/api/getinstchannels', usercontroller.getinstallationchannels);
+  //////////// public api message search
+  app.get('/api/messagesearch', usercontroller.messagesearch);
+  
 };
