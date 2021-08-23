@@ -102,30 +102,3 @@ exports.signin = (req, res) => {
       res.status(500).send({ message: err.message });
     });
 };
-
-// exports.getchannels = (req, res) => {
-//   // Find all users
-//   tagGroup.findAll().then(tags => {
-//     //console.log("All users:", JSON.stringify(tags, null, 4));
-//     console.log("All users:", tags);
-//     res.send("tags: ");
-//   });
-// };
-exports.getchannels = (req, res) => {
-  tagGroup.findAll().then(tags => {
-    // Send all Channels to Client
-    res.send(tags);
-  }).catch(err => {
-    res.status(500).send("Error -> " + err);
-  })
-};
-
-// // FETCH all Channels
-// exports.findAll = (req, res) => {
-//   tagGroup.findAll().then(tags => {
-//     // Send all Channels to Client
-//     res.send(tags);
-//   }).catch(err => {
-//     res.status(500).send("Error -> " + err);
-//   })
-// };
