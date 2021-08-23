@@ -254,3 +254,113 @@ exports.listchannels = async (req, res) => {
 
 	res.send(newArray);
 }
+
+exports.inserttts = async (req, res) => {
+
+	let params = {
+		chanid: req.body.chanid,
+		dbtable: req.body.dbtable,
+		ssml: req.body.ssml.split('').filter(function (x) {
+			var n = x.charCodeAt(0);
+			return 31 < n;
+		}).join(''),
+		voiceid: req.body.voiceid,
+		annotation: req.body.annotation,
+		userid: req.body.userid,
+		instchanid: req.body.installationid,
+		rownum: req.body.rownum,
+		awsid: req.body.awsid
+	}
+
+	// console.log(params)
+
+	if (params.awsid === null) {
+		// insert new record into awsmessage
+		let aws = await db.awsmessage.create({
+			rownum: params.rownum,
+			ssml: params.ssml,
+			voiceid: params.voiceid,
+			tableid: params.dbtable,
+			instchanid: params.chanid
+		})
+
+		if (params.annotation.length > 0) {
+			await db.annotations.create({
+				rownum: params.rownum,
+				note: params.annotation,
+				userid: params.userid
+			})
+		}
+	}
+	else {
+		let updatedmessage = await db.awsmessage.update({
+			ssml: params.ssml,
+			voiceid: params.voiceid,
+			instchanid: params.chanid
+		}, {
+			where: { id: params.awsid }
+		})
+
+		if (params.annotation) {
+			await db.annotations.create({
+				rownum: params.rownum,
+				note: params.annotation,
+				userid: params.userid
+			})
+		}
+	}
+
+	// TEMPORARILY HARD CODED
+	params.instid = 8;
+
+	const am = await db.allMessages.findOne({
+		order: [['block_height']],
+		attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data'],
+		where: { rownum: params.rownum },
+		include: [{
+			model: db.awsmessage,
+			attributes: ['id', 'ssml', 'voiceid'],
+			include: {
+				model: db.installationchannel,
+				as: 'installationchannel',
+				attributes: ['id', 'channelname'],
+				where: {
+					installationid: params.instid
+				},
+				required: false
+			},
+		},
+		{
+			model: db.annotations,
+			as: 'messannotations',
+			include: {
+				model: db.user,
+				as: 'userano',
+				attributes: ['username']
+			}
+		}
+		],
+	});
+
+	let retObj = {
+		rownum: am.rownum,
+		awsmessage: {
+			awsmessageid: am.awsmessage.awsmessageid,
+			channelid: am.awsmessage.installationchannel.get('id'),
+			voiceid: am.awsmessage.voiceid,
+			channelname: am.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+				return c.toUpperCase();
+			})
+		},
+		installationid: am.awsmessage.installationchannel.installationid,
+		annotations: am.messannotations ? am.messannotations.map(item => {
+			return {
+				user: item.userano.username,
+				annotations: item.note
+			}
+		}) : null
+	};
+
+	res.send(retObj);
+
+}
