@@ -7,7 +7,7 @@ const https = require('https')
 const socketio = require('socket.io')
 const express = require('express')
 const cors = require('cors')
-const bodyParser = require('body-parser')
+
 const utils = require('./src/vue-utils')
 const _ = require('underscore')
 // Load the SDK
@@ -137,7 +137,7 @@ app.get('/api/awsdll', function (req, res) {
 // d.f. - Polly call returns mp3 data
 // play route - polly htm
 // api/play route - client vue
-app.use(['/play', '/api/play'], bodyParser.json())
+app.use(['/play', '/api/play'], express.json())
 app.post(['/play', '/api/play'], (req, res) => {
 
 	let stripval = req.body.data.split('').filter(function (x) {
@@ -191,7 +191,7 @@ app.get('/api/listchannels', async (req, res) => {
 
 // insert new tts message and annotation
 // using sequelize - refactor old sql stored procedure call
-app.use('/api/inserttts', bodyParser.json())
+app.use(express.urlencoded({ extended: true }));
 app.post('/api/inserttts', async (req, res) => {
 
 	let params = {
@@ -253,7 +253,7 @@ app.post('/api/inserttts', async (req, res) => {
 })
 
 // save tts message - vue client
-app.use('/api/updatetts', bodyParser.json())
+app.use('/api/updatetts', express.json())
 app.post('/api/updatetts', async (req, res) => {
 	let params = {
 		ChanId: req.body.ChanId,
