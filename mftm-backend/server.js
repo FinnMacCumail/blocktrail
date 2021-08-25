@@ -22,7 +22,6 @@ const Role = db.role;
 db.sequelize.sync()
 
 const routes = require('./routes/routes')
-const { ttsTag } = require('./models')
 
 // LOAD config.js
 const config = JSON.parse(fs.readFileSync('config.json', 'utf8'))
