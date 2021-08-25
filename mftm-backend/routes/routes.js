@@ -1,6 +1,5 @@
 const express = require('express')
 const router = express.Router()
-const bodyParser = require('body-parser')
 const mysql = require('mysql')
 const utils = require('../src/utils')
 const fs = require('fs')
