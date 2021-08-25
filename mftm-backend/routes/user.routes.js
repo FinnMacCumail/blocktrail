@@ -45,7 +45,7 @@ module.exports = function (app) {
   app.delete('/api/channel/:channelId', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], usercontroller.delete);
 
   // Get tts messages for admin
-   app.get('/api/getmessagetts/:chanid', admincontroller.getMessageTts);
+  app.get('/api/instmesstts', admincontroller.instmesstts);
 
   // need to test with token
    //app.post('/api/updateactivechannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateActiveChannel);
