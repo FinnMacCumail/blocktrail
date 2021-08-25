@@ -67,8 +67,8 @@ module.exports = function(app) {
   //app.post('/api/updateins', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], bodyParser.json(), admincontroller.updateins);
   app.post('/api/updateins', express.json(), admincontroller.updateins);
 
-  // admin - get user by id
-  app.get('/api/getinstchannel/:id', admincontroller.getInstChannels);
+  // admin - get user by id - replaced by below admincontroller.userinstallations
+  app.get('/api/userinstallations/:id', admincontroller.userinstallations);
 
   app.get('/api/deleteinst/:id', admincontroller.deleteinst);
 

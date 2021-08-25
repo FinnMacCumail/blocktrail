@@ -158,8 +158,10 @@ async function userUpdate(req, res) {
 }
 
 // retrieve userby Id
-exports.getInstChannels = async (req, res) => {
+// will be replaced by function below
+// exports.getuserinst 
 
+exports.userinstallations = async (req, res) => {
   const id = req.params.id;
   const attributes = ["id", "username"];
   const instAttributes = ["id", "name", "isActive"];
