@@ -1,10 +1,10 @@
 const { authJwt } = require("../middleware");
-const controller = require("../controllers/user.controller");
+const usercontroller = require("../controllers/user.controller");
 const admincontroller = require("../controllers/admin.controller");
 var express = require('express');
 
-module.exports = function(app) {
-  app.use(function(req, res, next) {
+module.exports = function (app) {
+  app.use(function (req, res, next) {
     res.header(
       "Access-Control-Allow-Headers",
       "x-access-token, Origin, Content-Type, Accept"
@@ -12,37 +12,37 @@ module.exports = function(app) {
     next();
   });
 
-  app.get("/api/test/all", controller.allAccess);
+  app.get("/api/test/all", usercontroller.allAccess);
 
   app.get(
     "/api/test/user",
     [authJwt.verifyToken],
-    controller.userBoard
+    usercontroller.userBoard
   );
 
   app.get(
     "/api/test/mod",
     [authJwt.verifyToken, authJwt.isModerator],
-    controller.moderatorBoard
+    usercontroller.moderatorBoard
   );
 
   app.get(
     "/api/test/admin",
     [authJwt.verifyToken, authJwt.isModeratorOrAdmin],
-    controller.adminBoard
+    usercontroller.adminBoard
   );
 
    // Create a new Customer
-   app.post('/api/addchannel',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.create);
+  app.post('/api/addchannel', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], usercontroller.create);
 
    // Retrieve a single Customer by Id
-   app.get('/api/channel/:channelId',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.findById);
+  app.get('/api/channel/:channelId', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], usercontroller.findById);
  
    // Update a Customer with Id
-   app.put('/api/channel/:channelId',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.update);
+  app.put('/api/channel/:channelId', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], usercontroller.update);
 
    // Delete a Customer with Id
-   app.delete('/api/channel/:channelId',  [authJwt.verifyToken, authJwt.isModeratorOrAdmin], controller.delete);
+  app.delete('/api/channel/:channelId', [authJwt.verifyToken, authJwt.isModeratorOrAdmin], usercontroller.delete);
 
   // Get tts messages for admin
    app.get('/api/getmessagetts/:chanid', admincontroller.getMessageTts);
