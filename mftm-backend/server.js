@@ -118,18 +118,6 @@ app.post(['/play', '/api/play'], (req, res) => {
 	})
 });
 
-// list channels in client vue
-// using sequelize raw query
-app.get('/api/listchannels', async (req, res) => {
-
-	let pageNumber = req.query.offset
-	let pageSize = 25;
-	var endRow = 0;
-	let startRow = ((pageNumber - 1) * pageSize) + 1;
-	var results = await utils.getSeqChannels(req.query.taggroupid, startRow);
-	res.send(results);	
-})
-
 // insert new tts message and annotation
 // using sequelize - refactor old sql stored procedure call
 app.use(express.urlencoded({ extended: true }));
