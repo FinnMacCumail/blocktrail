@@ -72,6 +72,7 @@ module.exports = function (app) {
 
   app.get('/api/deleteinst/:id', admincontroller.deleteinst);
 
+  app.use(express.urlencoded({ extended: true }));
   app.post('/api/insert-ts', express.json(), usercontroller.inserttts);
   app.use(express.urlencoded({ extended: true }));
   app.post('/api/test/deletechannel', express.json(), admincontroller.deletechannel);
