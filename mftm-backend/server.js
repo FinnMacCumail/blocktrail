@@ -55,64 +55,6 @@ app.use(express.static('www/'))
 // static server for the www/ folder
 app.use(express.static('www/spa/'))
 
-// the search api used by front end vue client
-// sequelize with raw msql query
-app.get('/api/search', async (req, res) => {
-	let params = req.query;
-	let pageNumber = params.offset
-	let pageSize = 25;
-	//offset = (page - 1) * itemsPerPage
-	var endRow = 0;
-
-	var SqlString = db.sequelize.escape;
-
-	let startRow = ((pageNumber - 1) * pageSize) + 1
-	if (params.offset != 0) {
-		endRow = pageNumber * pageSize
-	}
-	else {
-		endRow = 25
-	}
-
-	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
-		'm.`MID`, t.`SSML`, t.`VoiceId`, ttag.TAGID as ChanId ' +
-		'FROM allmessages a ' +
-		'left join `mftm-Mess` m ' +
-		'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
-		'left join `TTS` t ' +
-		'on t.`MID` = m.`MID` ' +
-		'left join `TTS_TAG` ttag on `ttag`.`TTSID` = t.`TTSID` '
-
-	if (params.search ||
-		params.tags ||
-		typeof params.block_height !== 'undefined') {
-
-		query += `WHERE `
-
-		if (params.search) {
-			query += `\`data\` LIKE ${db.sequelize.escape('%' + params.search + '%')} AND `
-		}
-
-		if (params.tags) {
-			query += `tags LIKE '%${params.tags}%' `
-		}
-
-		query = query.replace(/AND $/, '')
-	}
-
-	query += `order by block_height `
-
-	query += `LIMIT ${startRow ? Math.max(parseInt(startRow), 0) + ',' : ''}25`
-
-	const retdata = await db.sequelize.query(query, {
-		type: db.sequelize.QueryTypes.SELECT, logging: (sql, queryObject) => {
-			sendToElasticAndLogToConsole(sql, queryObject)
-		}
-	});
-
-	res.send(retdata);
-});
-
 app.use(routes)
 // routes
 require('./routes/auth.routes')(app);
