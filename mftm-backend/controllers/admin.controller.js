@@ -322,6 +322,34 @@ exports.userinstallations = async (req, res) => {
   res.send(userinstallations);
 }
 
+// READ test getuserinst
+exports.getuserinst = async (req, res) => {
+
+  const id = req.params.id;
+  const userattributes = ["username"];
+  const instAttributes = ["id", "name", "isActive"];
+  const instchanattributes = ['id', 'channelname', 'installationid'];
+
+  let getuser = await user.findOne({
+    where: { id: id },
+    attributes: userattributes,
+    include: [
+      {
+        model: installation,
+        attributes: instAttributes,
+        include: [
+          {
+            model: db.installationchannel,
+            as: 'installationchannels',
+            attributes: instchanattributes,
+          }
+        ]
+      }
+    ]
+  });
+
+  res.send(getuser);
+}
 
 
 // set Active property on channel
