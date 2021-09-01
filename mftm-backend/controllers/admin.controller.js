@@ -352,7 +352,7 @@ exports.getuserinst = async (req, res) => {
 }
 
 
-// set Active property on channel
+// set installation channel slider on/off
 exports.updateActiveChannel = async (req, res) => {
   const association = await installationChannels.findOne({
     where: {
