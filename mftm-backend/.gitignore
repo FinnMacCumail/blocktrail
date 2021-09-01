@@ -2,3 +2,4 @@ node_modules
 *.key
 *.crt
 **/channels/
+config.json
