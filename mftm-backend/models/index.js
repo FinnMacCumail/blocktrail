@@ -21,7 +21,7 @@ const sequelize = new Sequelize(
       idle: config.pool.idle
     },
     // disable logging; default: console.log
-    logging: false
+    logging: true
   }
 );
 
