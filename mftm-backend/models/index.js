@@ -46,6 +46,7 @@ db.textToSpeech.belongsToMany(db.tagGroup, { through: db.ttsTag, foreignKey: 'TT
 db.tagGroup.belongsToMany(db.textToSpeech, { through: db.ttsTag, foreignKey: 'TAGID', timestamps:false });
 
 db.allMessages = require("../models/allMessages.model")(sequelize, Sequelize);
+db.installationchannel = require("../models/installationchannel.model")(sequelize, Sequelize);
 
 db.role.belongsToMany(db.user, {
   through: "user_roles",
@@ -66,10 +67,33 @@ db.installation.belongsTo(db.user, {
   foreignKey: { name: "userId", allowNull: false }
 })
 
+db.installation.hasMany(db.installationchannel, { as: "userinstchannels" });
+db.installationchannel.belongsTo(db.installation, { as: "userinstchannels" });
+
+// SCRAP
 db.installation.belongsToMany(db.tagGroup, { through: db.installationChannels, as: "instChannels", foreignKey: 'installationId', timestamps: false });
 db.tagGroup.belongsToMany(db.installation, { through: db.installationChannels, as: "instChannels", foreignKey: 'tagGroupId', timestamps: false });
-
+db.installation.hasMany(db.installationchannel, { as: "installationchannels" });
+// END SCRAP
 
 db.ROLES = ["user", "admin", "moderator"];
+
+// refactored db models
+db.awsmessage = require("../models/awsmessage.model")(sequelize, Sequelize);
+
+db.allMessages.hasOne(db.awsmessage, {foreignKey: {
+  name: 'rownum'
+}});
+
+db.awsmessage.belongsTo(db.installationchannel, {
+  foreignKey: 'instchanid', 
+  as: 'installationchannel', 
+});
+
+db.annotations = require("../models/annotations.model")(sequelize, Sequelize);
+
+db.allMessages.hasMany(db.annotations, { as:'messannotations', foreignKey: 'rownum' });
+db.annotations.belongsTo(db.user, { as: 'userano', foreignKey: 'userid' });
+
 
 module.exports = db;
