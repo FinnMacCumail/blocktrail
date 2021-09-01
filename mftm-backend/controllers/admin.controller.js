@@ -301,10 +301,9 @@ exports.userinstallations = async (req, res) => {
   const id = req.params.id;
   const attributes = ["id", "username"];
   const instAttributes = ["id", "name", "isActive"];
-  const chanAttributes = ["TagGroupID", "TagName"]
+  const chanAttributes = ["id", "channelname"];
 
-
-  let user1 = await user.findOne({
+  let userinstallations = await user.findOne({
     where: { id: id },
     attributes: attributes,
     include: [
@@ -312,16 +311,17 @@ exports.userinstallations = async (req, res) => {
         model: installation,
         attributes: instAttributes,
         include: [{
-          model: tagGroup,
-          as: "instChannels",
+          model: db.installationchannel,
+          as: "userinstchannels",
           attributes: chanAttributes
         }]
       }
     ]
   });
 
-  res.send(user1);
-};
+  res.send(userinstallations);
+}
+
 
 
 // set Active property on channel
