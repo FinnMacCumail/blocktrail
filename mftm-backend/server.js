@@ -19,7 +19,7 @@ const Qs = require("qs");
 const db = require("./models");
 const Role = db.role;
 
-db.sequelize.sync()
+const Sequelize = require("sequelize");
 
 const routes = require('./routes/routes')
 
