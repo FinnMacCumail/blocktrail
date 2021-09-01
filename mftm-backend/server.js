@@ -135,6 +135,7 @@ app.post('/api/inserttts', async (req, res) => {
 		Annotation: req.body.Annotation
 	}
 
+	// mftm-Mess sql insert
 	const mtfResults = await db.mftmTables.create({
 		ID: params.Id,
 		TBID: params.Db,
@@ -197,6 +198,7 @@ app.post('/api/updatetts', async (req, res) => {
 		Annotation: req.body.Annotation
 	}
 
+	// mftm-Mess sql update
 	try {
 		const mtfResults = await db.mftmTables.findOne({
 			where: { MID: params.Mid },
@@ -237,7 +239,7 @@ app.post('/api/updatetts', async (req, res) => {
 				db: params.Db
 			}
 		});
-	
+
 		res.send(mtfResults);
 	}
 	catch (error) {
@@ -252,99 +254,300 @@ app.post('/api/updatetts', async (req, res) => {
 	})
 });
 
-app.use('/api/test', bodyParser.json())
-app.post('/api/test', async (req, res) => {
+/*
+////////////////////// CRUD //////////////////////////////////////
+*/
+// READ
+app.get('/api/test/read', async (req, res) => {
+	// console.log(f1.get('ssml'));
+	// res.send(f1.get({ plain: true }));
+
+	// if (params.search) {
+	// 	query += `\`data\` LIKE ${db.sequelize.escape('%' + params.search + '%')} AND `
+	// }
+	let params = req.query;
+	params.instid = 8;
+	// https://stackoverflow.com/questions/42236837/how-to-perform-a-search-with-conditional-where-parameters-using-sequelize
+	var whereStatement = {};
+	const Op = Sequelize.Op;
+	if (params.search)
+		whereStatement.data = { [Op.like]: '%' + params.search + '%' };
+
+	const am = await db.allMessages.findAll({
+		offset: 0, limit: 25,
+		order: [['block_height']],
+		attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data', 'tags'],
+		where: whereStatement,
+		include: [{
+			model: db.awsmessage,
+			attributes: ['ssml', 'voiceid'],
+			include: {
+				model: db.installationchannel,
+				as: 'installationchannel',
+				attributes: ['id', 'channelname', 'installationid'],
+				where: {
+					installationid: params.instid
+				},
+				required: false
+			},
+		},
+		{
+			model: db.user,
+			as: 'messannotations',
+			attributes: ['username'],
+		}
+		],
+	});
+
+	let newArray = am.map((item) => ({
+		rownum: item.rownum,
+		dbtable: item.db,
+		block_height: item.block_height,
+		block_hash: item.block_hash,
+		block_timestamp: item.block_timestamp,
+		transaction_hash: item.transaction_hash,
+		data_hash: item.data_hash,
+		utf_data: Buffer.from(item.data, 'hex').toString('utf8'),
+		tags: item.tags,
+		awsmessage: item.awsmessage ? {
+			id: item.awsmessage.installationchannel.get('id'),
+			voiceid: item.awsmessage.voiceid,
+			channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+				return c.toLowerCase();
+			}),
+			installationid: item.awsmessage.installationchannel.installationid
+		} : null,
+		annotations: item.messannotations ?
+			item.messannotations.map((e) => {
+				return {
+					user: e.username,
+					annotations: e.annotations.note
+				}
+			})
+			: null
+	}));
+
+	console.log(newArray);
+	res.send(newArray);
+});
+
+
+// CREATE
+//app.use(express.urlencoded({extended: true}));
+app.post('/api/test/create', async (req, res) => {
 
 	let params = {
-		ChanId: req.body.ChanId,
-		Db: req.body.Db,
-		Id: req.body.Id,
-		Ssml: req.body.Ssml.split('').filter(function (x) {
+		rownum: req.body.rownum,
+		dbtable: req.body.dbtable,
+		ssml: req.body.ssml.split('').filter(function (x) {
 			var n = x.charCodeAt(0);
 			return 31 < n;
 		}).join(''),
-		VoiceId: req.body.VoiceId,
-		Mid: req.body.Mid,
-		Annotation: req.body.Annotation
+		voiceid: req.body.voiceid,
+		annotation: req.body.Annotation,
+		instchanid: req.body.instchanid,
+		userid: req.body.userid,
+		note: req.body.note
 	}
+	try {
+		const createdmessage = await db.awsmessage.create({
+			rownum: params.rownum,
+			ssml: params.ssml,
+			voiceid: params.voiceid,
+			tableid: params.dbtable,
+			instchanid: params.instchanid
+		})
 
-	//const project = await Project.findOne({ where: { title: 'My Title' } });
-	// const ttsInst = await db.textToSpeech.findOne({
-	// 	attributes: [],
-	// 	where: {
-	// 		//MID: params.Mid
-	// 		MID: params.Mid
-	// 	},
-	// 	include: {
-	// 		model: db.tagGroup,
-	// 		attributes: ['TagGroupID']
-	// 	}
-	// });
+		await db.annotations.create({
+			rownum: params.rownum,
+			note: params.note,
+			userid: params.userid
+		})
+		res.send(createdmessage);
+	}
+	catch (error) {
+		console.log(error.message);
+		res.send(error.message);
+	}
+});
 
-	// //const existingChanId = ttsInst.TagGroups[0].TagGroupID;
+// UPDATE
+app.post('/api/test/update', async (req, res) => {
 
-	// await ttsInst.update({
-	// 		SSML: params.Ssml,
-	// 		VoiceId: params.VoiceId,
+	// temp user test
+	const tempuser = 'admin1';
+	
+	let params = {
+		rownum: req.body.rownum,
+		// dbtable: req.body.dbtable,
+		ssml: req.body.ssml.split('').filter(function (x) {
+			var n = x.charCodeAt(0);
+			return 31 < n;
+		}).join(''),
+		voiceid: req.body.voiceid,
+		// annotation: req.body.Annotation,
+		// instchanid: req.body.instchanid,
+		// userid: req.body.userid,
+		note: req.body.note
+	};
 
-	// 	}, {
-	// 		where: {
-	// 			//MID: '658'
-	// 			MID: params.Mid
-	// 		}
-	// 	});
+	const allmess = await db.allMessages.findOne({
+		where: { rownum: params.rownum },
+		include: [{
+			model: db.awsmessage,
+			as: 'awsmessage'
+		},
+		{
+			model: db.user,
+			as: 'messannotations',
+			attributes: ['username'],
+		}
+		]
+	});
 
-	//console.log(mtfResults.toJSON());
 
-	// if (existingChanId !== params.ChanId) {
+	const awsmessage = allmess.get('awsmessage');
 
-	// 	let sortOrder = await db.ttsTag.max('SORTID', {
-	// 		where: {
-	// 			TAGID: params.ChanId
-	// 		}
-	// 	});
+	const notes = allmess.get('messannotations');
 
-	// 	await db.textToSpeech.update({
-	// 		SSML: params.Ssml,
-	// 		VoiceId: params.VoiceId,
+	await awsmessage.update({ voiceid: params.voiceid, ssml: params.ssml });
 
-	// 	}, {
-	// 		where: {
-	// 			//MID: '658'
-	// 			MID: params.ChanId
-	// 		},
-	// 		include: {
-	// 			model: db.tagGroup,
-	// 			attributes: ['TagGroupID']
-	// 		}
-	// 	}).then(function([ rowsUpdate, [updatedtts] ]) {
-	// 		console.log("rowsUpdate: " + rowsUpdate);
-	// 		console.log("updatedtts : " + updatedtts);
-	// 	  });
-	// }
+	const getuser = notes.filter(item => item.username === tempuser);
 
-	// let sortOrder = await db.ttsTag.max('SORTID', {
-	// 	where: {
-	// 		TAGID: params.ChanId
-	// 	}
-	// });
+	// getuser ? console.log("getUser: " + getuser[0]) : console.log("getuser is null");
+	
+	await getuser[0].annotations.update({ note: params.note });
 
-	// const gb = await db.textToSpeech.update({
-	// 	SSML: params.Ssml,
-	// 	VoiceId: params.VoiceId,
+	res.send(allmess);
+});
 
-	// }, {
-	// 	where: {
-	// 		//MID: '658'
-	// 		MID: params.Mid
-	// 	},
-	// 	include: {
-	// 		model: db.tagGroup,
-	// 		attributes: ['TagGroupID']
-	// 	}
-	// });
+/////////// TEST CHANNEL SEARCH ////////////////////////////////////////////////////
+// READ
+app.get('/api/test/chansearch', async (req, res) => {
 
-	// console.log("gb: " + gb);
+	let params = req.query;
+	let instchannelid = params.instchannelid;
+	const installationid = params.installationid;
+	
+	const am = await db.allMessages.findAll({
+		offset: 0, limit: 20,
+		//order: [['block_height']],
+		attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data', 'tags'],
+		include: [{
+			model: db.awsmessage,
+			order: [['id']],
+			attributes: ['ssml', 'voiceid'],
+			where: {
+				instchanid: instchannelid,				
+			},
+			include: {
+				model: db.installationchannel,
+				as: 'installationchannel',
+				attributes: ['id', 'channelname', 'installationid'],
+				where: {
+					installationid: installationid
+				},			
+				required: true
+			},
+		},
+		{
+			model: db.user,
+			as: 'messannotations',
+			attributes: ['username'],
+		}
+		],
+	});
+
+	let newArray = am.map((item) => ({
+		rownum: item.rownum,
+		dbtable: item.db,
+		block_height: item.block_height,
+		block_hash: item.block_hash,
+		block_timestamp: item.block_timestamp,
+		transaction_hash: item.transaction_hash,
+		data_hash: item.data_hash,
+		utf_data: Buffer.from(item.data, 'hex').toString('utf8'),
+		tags: item.tags,
+		awsmessage: item.awsmessage ? {
+			id: item.awsmessage.installationchannel.get('id'),
+			voiceid: item.awsmessage.voiceid,
+			channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+				return c.toLowerCase();
+			}),
+			installationid: item.awsmessage.installationchannel.installationid
+		} : null,
+		annotations: item.messannotations ?
+			item.messannotations.map((e) => {
+				return {
+					user: e.username,
+					annotations: e.annotations.note
+				}
+			})
+			: null
+	}));
+
+	console.log(am);
+	res.send(am);
+});
+
+
+app.get('/api/test/:id', async (req, res) => {
+
+	var query = req.params.id;
+	var formatquery = query.replace("-", " ").replace(/\b\w/g, function (c) {
+		return c.toLowerCase();
+	})
+
+	const inst = await db.installation.findOne({
+		where: { name: formatquery, isActive: true },
+		attributes: ['name', 'isActive'],
+		include: [{
+			model: db.tagGroup,
+			as: "instChannels",
+			attributes: ["TagGroupID", "TagName"]
+		}]
+	});
+
+	var channels = inst.instChannels.map((a) => ({
+		TagName: a.TagName.replace("-", " ").replace(/\b\w/g, function (c) {
+			return c.toUpperCase();
+		}),
+		TagGroupID: a.TagGroupID,
+	}));
+
+	console.log(channels);
+
+	res.send(channels);
+});
+
+
+// the search api used by front end vue client
+// sequelize with raw msql query
+app.get('/api/searchtest', async (req, res) => {
+
+	var SqlString = db.sequelize.escape;
+
+	let query = 'SELECT a.db, a.block_height, a.block_hash, a.block_timestamp, a.transaction_hash, a.data_hash, a.id, a.tags, a.annotation, CONVERT(UNHEX(a.`data`) USING utf8mb4) as utf8_data, ' +
+		'm.`MID`, t.ttsid ' +
+		'FROM allmessages a ' +
+		'left join `mftm-Mess` m ' +
+		'on m.`ID` = a.`id` && m.TBID = a.`db` ' +
+		'left join `TTS` t ' +
+		'on t.`MID` = m.`MID` ' +
+
+		'order by block_height LIMIT 0,25;';
+
+	let secQuery = ''
+
+	const retdata = await db.sequelize.query(query, {
+		type: db.sequelize.QueryTypes.SELECT, logging: (sql, queryObject) => {
+			sendToElasticAndLogToConsole(sql, queryObject)
+		}
+	});
+
+	console.log("returned :" + retdata);
+
+	res.send(retdata);
 });
 
 // start the server
