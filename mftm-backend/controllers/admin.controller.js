@@ -76,8 +76,86 @@ exports.getinstawsmessages = async (req, res) => {
   res.send(newArray);
 }
 
-  })
-};
+exports.instmesstts = async (req, res) => {
+
+  let params = req.query;
+  const installationid = params.installationid;
+  const instchannelid = params.instchannelid
+
+  const am = await db.allMessages.findAll({
+		//order: [['block_height']],
+		attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data', 'tags'],
+		include: [{
+			model: db.awsmessage,
+			order: [['id']],
+			attributes: ['id','ssml', 'voiceid'],
+			where: {
+				instchanid: instchannelid,
+			},
+			include: {
+				model: db.installationchannel,
+				as: 'installationchannel',
+				attributes: ['id', 'channelname', 'installationid'],
+				where: {
+					installationid: installationid
+				},
+				required: true
+			},
+		},
+		{
+			model: db.annotations,
+			as: 'messannotations',
+			include: {
+				model: db.user,
+				as: 'userano',
+				attributes: ['username']
+			}
+		}
+		],
+	});
+	console.log(am)
+	
+	let newArray = am.map((item) => ({
+		rownum: item.rownum,
+		dbtable: item.db,
+		block_height: item.block_height,
+		block_hash: item.block_hash,
+		block_timestamp: item.block_timestamp,
+		transaction_hash: item.transaction_hash,
+		data_hash: item.data_hash,
+		utf8_data: Buffer.from(item.data, 'hex').toString('utf8'),
+		tags: item.tags,
+		installationid: params.instid,
+		rownum: item.rownum,
+		awsmessage: item.awsmessage ? {
+			awsmessageid: item.awsmessage.id,
+			channelid: item.awsmessage.installationchannel.get('id'),
+			voiceid: item.awsmessage.voiceid,
+			channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+				return c.toUpperCase();
+			}),
+			//installationid: item.awsmessage.installationchannel.installationid,
+			ssml: item.awsmessage.ssml
+		} : {
+			awsmessageid: null,
+			channelid: null,
+			voiceid: null,
+			channelname: null,
+			//installationid: null,
+			ssml: null
+		},
+		annotations: item.messannotations ?
+			item.messannotations.map((e) => {
+				return {
+					user: e.userano.get('username'),
+					annotations: e.note
+				}
+			})
+			: null
+	}));	
+
+	res.send(newArray);
+}
 
 // retrieve all users
 exports.getAllUsers = (req, res) => {
