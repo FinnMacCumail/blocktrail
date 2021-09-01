@@ -13,11 +13,69 @@ const Op = db.Sequelize.Op;
 const installation = db.installation;
 const installationChannels = db.installationChannels;
 
-exports.getMessageTts = (req, res) => {
-  const chid = req.params.chanid;
-  var retprom = utils.getAdminTts([chid], dbPool)
-  retprom.then((results) => {
-    res.send(results)
+// TEST READ get aws messages for the channels asociated with an installation
+// will replace above  exports.getMessageTts and utils.getAdminTts([chid], dbPool) function
+// NB - this now wiill be replaced by nstmesstts
+exports.getinstawsmessages = async (req, res) => {
+
+  const instid = req.params.instid;
+  const am = await db.allMessages.findAll({
+    offset: 0, limit: 25,
+    order: [['block_height']],
+    attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data', 'tags'],
+    include: [{
+      model: db.awsmessage,
+      attributes: ['ssml', 'voiceid'],
+      include: {
+        model: db.installationchannel,
+        as: 'installationchannel',
+        attributes: ['id', 'channelname', 'installationid'],
+        where: {
+          installationid: instid
+        },
+        required: false
+      },
+    },
+    {
+      model: db.user,
+      as: 'messannotations',
+      attributes: ['username'],
+    }
+    ],
+  });
+
+  let newArray = am.map((item) => ({
+    rownum: item.rownum,
+    dbtable: item.db,
+    block_height: item.block_height,
+    block_hash: item.block_hash,
+    block_timestamp: item.block_timestamp,
+    transaction_hash: item.transaction_hash,
+    data_hash: item.data_hash,
+    utf_data: Buffer.from(item.data, 'hex').toString('utf8'),
+    tags: item.tags,
+    awsmessage: item.awsmessage ? {
+      id: item.awsmessage.installationchannel.get('id'),
+      voiceid: item.awsmessage.voiceid,
+      channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+        return c.toLowerCase();
+      }),
+      installationid: item.awsmessage.installationchannel.installationid
+    } : null,
+    annotations: item.messannotations ?
+      item.messannotations.map((e) => {
+        return {
+          user: e.username,
+          annotations: e.annotations.note
+        }
+      })
+      : null
+  }));
+
+  console.log(newArray);
+  res.send(newArray);
+}
+
   })
 };
 
@@ -216,6 +274,78 @@ exports.updateActiveChannel = async (req, res) => {
 
   res.send(inschans.instChannels);
 };
+
+// delete channel associated to an installation
+// will replace above exports.updateActiveChannel  function 
+exports.deletechannel = async (req, res) => {
+
+  const id = req.body.id;
+  const instid = req.body.instid;
+  const association = await db.installationchannel.destroy({
+    where: {
+      id: id
+    }
+  });
+
+  var inschans = await installation.findOne({
+    where: { id: instid },
+    include: [{
+      model: db.installationchannel,
+      as: "installationchannels",
+    }]
+  });
+
+  res.send(inschans.installationchannels);
+}
+
+
+// selectinstchannel 
+// select channels from existing installations
+// will replace above exports.updateActiveChannel function
+exports.selectinstchannel = async (req, res) => {
+
+  //const instid = req.body.instid;
+  const id = req.body.id;
+  const installationid = req.body.installationid;
+
+  const attr = ["id", "channelname", "installationid"];
+
+// get the channel name, id & instid from a chosen installation
+  const ic = await db.installationchannel.findOne({
+    where: { id: id },
+    attributes: attr
+  });
+
+  // add the installationchannel to sequelize model
+  const newinstchannel = await db.installationchannel.create({
+    channelname: ic.channelname,
+    installationid: installationid
+  });
+
+
+  //console.log("instid: " + instid);
+
+  const selectedmess = await db.awsmessage.findAll({
+    where: { instchanid: ic.id }
+  });
+
+  const updatedmess = selectedmess.map(mess => {
+    return {
+      rownum: mess.rownum,
+      ssml: mess.ssml,
+      voiceid: mess.voiceid,
+      tableid: mess.tableid,
+      instchanid: newinstchannel.id
+    }
+  })
+
+  //console.log(selmess);
+
+  const bulkadd = await db.awsmessage.bulkCreate(updatedmess);
+  res.send(bulkadd);
+}
+
+
 
 exports.addNewChannel = async (req, res) => {
 
