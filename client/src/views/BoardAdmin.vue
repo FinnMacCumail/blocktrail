@@ -9,7 +9,6 @@
 <script>
 import {admin} from '@/store/admin/admin.module.js'
 import Navigation from "@/views/Navigation";
-import deletemodal from "@/components/DeleteModal";
 
 import getUsers from "@/components/GetUsers";
 import registerModal from "@/components/RegisterModal";
@@ -37,7 +36,6 @@ export default {
   },
   components: {
     Navigation: Navigation,
-    deletemodal: deletemodal,
     getusers: getUsers,
     registerModal: registerModal,
   },
