@@ -55,12 +55,6 @@ export const router = new Router({
       component: () => import('./views/BoardUser.vue')
     },
     {
-      path: "/:inst",
-      name: "InstallationsPath",
-      props: true,
-      component: () => import('./views/Installations.vue')
-    },
-    {
       // redirect to homepage all other routes
       path: '*',
       redirect: '/'
