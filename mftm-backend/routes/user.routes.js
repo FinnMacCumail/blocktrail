@@ -110,4 +110,7 @@ module.exports = function (app) {
   
   app.get('/api/listchannels', usercontroller.listchannels);
 
+  // admin get all roles for user/edit registration
+  app.get('/api/getallroles', admincontroller.getAllRoles);
+
 };

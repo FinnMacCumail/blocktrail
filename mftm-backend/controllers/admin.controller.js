@@ -465,3 +465,11 @@ exports.addNewChannel = async (req, res) => {
 
   res.send(allChannels);
 }
+
+// retrieve all existing roles
+// for admin api when registering a new user
+exports.getAllRoles = async (req, res) => {
+  let roles = await Role.findAll();
+  let rolesArray = roles.map(item => item.name);
+  res.send(rolesArray);
+}
