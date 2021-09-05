@@ -24,7 +24,7 @@
 
                         <div class="form-group spb">
                             <label for="roles">Roles</label>
-                            <v-select v-model="user.roles" multiple :options="ddbcroles"></v-select>
+                            <v-select v-model="user.roles" multiple :options="$store.state.admin.ddbcroles"></v-select>
                         </div>
 
                         <div class="form-group card inst" v-if="isModbox">
@@ -78,7 +78,6 @@ export default {
             submitted: false,
             successful: false,
             message: "",
-            ddbcroles: ["user", "moderator", "installer", "admin"],
             currentuser: this.$store.state.auth.user,
             isOpen: false,
             isModbox: false

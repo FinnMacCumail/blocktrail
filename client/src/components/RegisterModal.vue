@@ -31,7 +31,7 @@
 
                         <div class="form-group spb">
                             <label for="roles">Roles</label>
-                            <v-select v-model="user.roles" multiple :options="ddbcroles" @input="setInstallation"></v-select>
+                            <v-select v-model="user.roles" multiple :options="$store.state.admin.ddbcroles" @input="setInstallation"></v-select>
                         </div>
                         <div class="form-group card inst" v-if="isModbox">
                             <div class="panel panel-default">
@@ -78,7 +78,6 @@ export default {
             submitted: false,
             successful: false,
             message: "",
-            ddbcroles: ["user", "moderator", "admin"],
             currentuser: this.$store.state.auth.user,
             isOpen: false,
             isModbox: false
@@ -90,6 +89,7 @@ export default {
         } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
             this.$router.push("/profile");
         }
+        this.$store.dispatch('admin/getallroles');
     },
     methods: {
         handleRegister() {

@@ -9,7 +9,8 @@ export const admin = {
         channels: [],
         activeChannel: null,
         title: '',
-        users: []
+        users: [],
+        ddbcroles: []
     },
     actions: {
         // get tts messages on boardadmin load
@@ -63,7 +64,12 @@ export const admin = {
                     return Promise.reject(error);
                 })
         },
-        
+        getallroles: async(context) => {
+            const url = `${window.location.protocol}//${window.location.host}/api/getallroles`;
+            let { data } = await axios.get(url, { headers: authHeader() });
+            console.log(data);
+            context.commit('getallroles', data);
+        }
     },
     mutations: {
         getmessages: (state, payload) => {
@@ -95,6 +101,10 @@ export const admin = {
         getusers(state, payload) {
             let userdata = payload.data.map(({ email, id, username, roles, installations }) => ({ email, id, username, roles: roles.map((item) => item.name), installations }))
             state.users = userdata
+        },
+        getallroles(state, payload) {
+            // return payload;
+            state.ddbcroles = payload;
         }
     }
 };
