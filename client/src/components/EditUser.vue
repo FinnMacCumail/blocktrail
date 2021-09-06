@@ -89,6 +89,14 @@ export default {
         } else if (!this.currentuser.roles.includes("ROLE_ADMIN")) {
             this.$router.push("/profile");
         }
+
+        document.addEventListener("keydown", (e) => {
+            var key = e.key || e.keyCode;
+            if (this.isOpen && key === 'Escape' || key === 'Esc' || key === 27) {
+                this.isOpen = false;
+            }
+        });
+
     },
     computed: {
         foo() {
