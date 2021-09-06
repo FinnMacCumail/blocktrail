@@ -1,7 +1,7 @@
 <template>
 <div>
-    <transition name="modal-content">
-        <div v-if="isOpen">
+    <transition name="modal">
+        <div class="modal-mask" @click="closeUser()" v-if="isOpen">
             <div class="card card-container">
                 <button type="button" class="bootbox-close-button close" aria-hidden="true" style="margin-top: -10px;" @click.self="closeUser">×</button>
                 <img id="profile-img" src="//ssl.gstatic.com/accounts/ui/avatar_2x.png" class="profile-img-card" />
@@ -212,43 +212,55 @@ label {
     margin-bottom: 2rem;
 }
 
-.modal-content {
-    width: 500px;
-    margin: 0px auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 2px;
-    box-shadow: 0 2px 8px 3px;
-    transition: all 0.2s ease-in;
-    font-family: Helvetica, Arial, sans-serif;
-}
 
-.fadeIn-enter {
-    opacity: 0;
-}
 
-.fadeIn-leave-active {
-    opacity: 0;
-    transition: all 0.2s step-end;
-}
-
-.fadeIn-enter .modal-content,
-.fadeIn-leave-active.modal-content {
-    transform: scale(1.1);
-}
-
-.overlay {
+.modal-mask {
     position: fixed;
+    z-index: 9998;
     top: 0;
     left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 100%;
     height: 100%;
-    background: #00000094;
-    z-index: 999;
-    transition: opacity 0.2s ease;
+    background: rgba(255, 255, 255, 0.7);
+    transition: opacity .3s ease;
+}
+
+.modal-container {
+
+    width: 300px;
+    margin: 40px auto 0;
+    padding: 20px 30px;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
+    transition: all .3s ease;
+    font-family: Helvetica, Arial, sans-serif;
+    width: 50%;
+    top: 0;
+    left: 0;
+}
+
+/*
+ * The following styles are auto-applied to elements with
+ * transition="modal" when their visibility is toggled
+ * by Vue.js.
+ *
+ * You can easily play with the modal transition by editing
+ * these styles.
+ */
+
+.modal-enter {
+    opacity: 0;
+}
+
+.modal-leave-active {
+    opacity: 0;
+}
+
+.modal-enter .modal-container,
+.modal-leave-active .modal-container {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
 }
 
 .bootbox-close-button {
@@ -259,6 +271,7 @@ label {
 
 .cu {
     cursor: pointer;
+    padding: 1rem 0 1rem;
 }
 
 .cu:hover {
