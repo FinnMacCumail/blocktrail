@@ -58,7 +58,7 @@ export default {
         },
         showModeratorBoard() {
             if (this.currentUser && this.currentUser.roles) {
-                return this.currentUser.roles.includes('ROLE_MODERATOR');
+                return this.currentUser.roles.includes('ROLE_COORDINATOR');
             }
 
             return false;
