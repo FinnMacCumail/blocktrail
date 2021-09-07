@@ -133,7 +133,7 @@ export default {
                 this.message = ""
         },
         setInstallation(value) {
-            if (value.some(item => item === "moderator")) {
+            if (value.some(item => item === "coordinator")) {
                 this.isModbox = true
             } else {
                 this.isModbox = false

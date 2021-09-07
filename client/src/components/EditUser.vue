@@ -105,7 +105,7 @@ export default {
     },
     watch: {
         foo(value) {
-            if (value.some(item => item === "moderator")) {
+            if (value.some(item => item === "coordinator")) {
                 this.isModbox = true
                 if (!this.user.installations.some(item => item.hasOwnProperty('name'))) {
                     this.user.installations.push({
@@ -157,7 +157,7 @@ export default {
             );
         },
         setInstallation(value) {
-            if (value.some(item => item === "moderator")) {
+            if (value.some(item => item === "coordinator")) {
                 this.isModbox = true
             } else {
                 this.isModbox = false
