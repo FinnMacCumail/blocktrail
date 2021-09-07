@@ -72,7 +72,7 @@ export default {
     name: "RegisterModal",
     data() {
         return {
-            user: new User("", "", "", ["user"], [{
+            user: new User("", "", "", ["researcher"], [{
                 name: ""
             }]),
             submitted: false,
