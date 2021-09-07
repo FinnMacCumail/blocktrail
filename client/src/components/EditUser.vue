@@ -1,7 +1,7 @@
 <template>
 <div>
     <transition name="modal">
-        <div class="modal-mask" @click="closeUser()" v-if="isOpen">
+        <div class="modal-mask" v-if="isOpen">
             <div class="card card-container">
                 <button type="button" class="bootbox-close-button close" aria-hidden="true" style="margin-top: -10px;" @click.self="closeUser">×</button>
                 <img id="profile-img" src="//ssl.gstatic.com/accounts/ui/avatar_2x.png" class="profile-img-card" />
