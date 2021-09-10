@@ -30,7 +30,7 @@ export const admin = {
             var data = await axios.get(url)
             context.commit('getchannels', data.data)
         },
-        
+
         // Get All users with Roles and any associated installations
         getusers: async (context) => {
             var url = `${window.location.protocol}//${window.location.host}/api/getusers`
@@ -49,14 +49,14 @@ export const admin = {
             const { email, id, username, roles, installations } = update
 
             const instCheck = installations.map((item) => {
-                if(!item.hasOwnProperty('id')) {
+                if (!item.hasOwnProperty('id')) {
                     return { name: item.name, id: 0 }
                 }
             })
 
             var url = `${window.location.protocol}//${window.location.host}/api/updateuser`
             return await axios.post(url, { id: id, email: email, username: username, roles: roles, installation: instCheck }, { headers: authHeader() }).then(
-                response => { 
+                response => {
                     return Promise.resolve(response)
                 },
                 error => {
@@ -64,10 +64,9 @@ export const admin = {
                     return Promise.reject(error);
                 })
         },
-        getallroles: async(context) => {
+        getallroles: async (context) => {
             const url = `${window.location.protocol}//${window.location.host}/api/getallroles`;
             let { data } = await axios.get(url, { headers: authHeader() });
-            console.log(data);
             context.commit('getallroles', data);
         }
     },
@@ -99,7 +98,7 @@ export const admin = {
             state.channels = [...state.channels.map(item => item.TagGroupID !== payload.TagGroupID ? item : { ...item, ...payload })]
         },
         getusers(state, payload) {
-            let userdata = payload.data.map(({ email, id, username, roles, installations }) => ({ email, id, username, roles: roles.map((item) => item.name), installations }))
+            let userdata = payload.data.map(({ email, id, username, roles }) => ({ email, id, username, roles: roles.map((item) => item.name) }))
             state.users = userdata
         },
         getallroles(state, payload) {
