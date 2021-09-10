@@ -31,25 +31,13 @@
 
                         <div class="form-group spb">
                             <label for="roles">Roles</label>
-                            <v-select v-model="user.roles" multiple :options="$store.state.admin.ddbcroles" @input="setInstallation"></v-select>
-                        </div>
-                        <div class="form-group card inst" v-if="isModbox">
-                            <div class="panel panel-default">
-                                <div class="panel-body" v-for="(applicant, counter) in user.installations" v-bind:key="counter">
-                                    <span @click="deleteInstallation(counter)">x</span>
-                                    <label for="duration">{{counter+1}}. Installation name:</label>
-                                    <input type="text" v-model="applicant.name" required>
-
-                                </div>
-                            </div>
-                            <button @click="addInstallation">Add another installation</button>
+                            <v-select v-model="user.roles" multiple :options="$store.state.admin.ddbcroles"></v-select>
                         </div>
                         <div class="form-group">
                             <button class="btn btn-primary btn-block">Add User</button>
                         </div>
                     </div>
                 </form>
-
                 <div v-if="message" class="alert" :class="successful ? 'alert-success' : 'alert-danger'">
                     {{ message }}
                 </div>
@@ -79,8 +67,7 @@ export default {
             successful: false,
             message: "",
             currentuser: this.$store.state.auth.user,
-            isOpen: false,
-            isModbox: false
+            isOpen: false
         };
     },
     mounted() {
@@ -102,9 +89,8 @@ export default {
                             this.message = data.message;
                             this.successful = true;
                             this.user = new User("", "", "", ["user"], [{
-                                    name: ""
-                                }]),
-                                this.isModbox = false
+                                name: ""
+                            }])
                         },
                         (error) => {
                             this.message =
@@ -117,27 +103,12 @@ export default {
                 }
             });
         },
-        addInstallation() {
-            this.user.installations.push({
-                name: ""
-            })
-        },
-        deleteInstallation(counter) {
-            this.user.installations.splice(counter, 1);
-        },
         closeUser() {
             this.submitted = false,
                 this.successful = false,
                 this.isOpen = false,
                 this.user = new User("", "", "", ["user"], [{}]),
                 this.message = ""
-        },
-        setInstallation(value) {
-            if (value.some(item => item === "coordinator")) {
-                this.isModbox = true
-            } else {
-                this.isModbox = false
-            }
         }
     }
 };
