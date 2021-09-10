@@ -22,7 +22,7 @@
                 <div class="text"> {{ vals.email }}</div>
                 <div class="text ts">
                     <div v-for="(roles, index) in vals.roles" :key="index">
-                        <span v-if="roles==='coordinator' && checkMod(vals.installations)">
+                        <span v-if="roles==='coordinator'">
                             <router-link :to="{ name: 'InstUser', params: { user: `${vals.username}`, id:`${vals.id}` }}">{{roles}}</router-link>
                         </span>
                         <span v-else>
@@ -66,13 +66,6 @@ export default {
     components: {
         deleteuser: deleteuser,
         edituser
-    },
-    methods: {
-        checkMod(ins) {
-            if (Array.isArray(ins) && ins.length) {
-                return true;
-            }
-        }
     }
 };
 </script>
