@@ -1,0 +1,18 @@
+# Bitcoin Core config for Messages from the Mines.
+# Copy to bitcoin.conf and set a strong, unique rpcpassword. Do NOT commit the real file.
+rpcuser=admin
+rpcpassword=CHANGE_ME
+txindex=1
+addressindex=1
+timestampindex=1
+spentindex=1
+server=1
+rest=1
+rpcserialversion=0
+rpcworkqueue=1024
+
+# ZeroMQ events
+zmqpubhashtx=tcp://127.0.0.1:28332
+zmqpubhashblock=tcp://127.0.0.1:28332
+zmqpubrawblock=tcp://127.0.0.1:28332
+zmqpubrawtx=tcp://127.0.0.1:28332

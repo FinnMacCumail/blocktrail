@@ -1,0 +1,9 @@
+{
+    "development": {
+        "username": "root",
+        "password": "CHANGE_ME",
+        "database": "mftm-test",
+        "host": "localhost",
+        "dialect": "mysql"
+    }
+}

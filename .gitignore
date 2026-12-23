@@ -1,0 +1,35 @@
+# ---- Secrets / local config (never commit real values) ----
+# Backend runtime config holds DB/JWT/RPC credentials — use config.example.json
+config.json
+**/config.json
+config/config.json
+# Bitcoin Core config holds rpcpassword — use bitcoin.conf.example
+bitcoin.conf
+# TLS material
+ssl/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# ---- Dependencies / build output ----
+node_modules/
+npm-debug.log*
+dist/
+.cache/
+
+# ---- Large database dumps (exceed GitHub limits; keep out of git) ----
+latest.sql
+*-export.sql
+Dump*.sql
+mftm-database/sql/2018-04-20.sql
+mftm-database/sql/backups/*.sql
+
+# ---- Editor / OS / backups ----
+.vscode/
+.idea/
+.DS_Store
+*.bak
+*.bak-*
+test.html
