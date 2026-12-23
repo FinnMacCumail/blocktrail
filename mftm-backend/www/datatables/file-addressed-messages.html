@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <title>File Based Messages Review</title>
+    <meta charset="UTF-8">
+    <!-- Font awesome CSS -->
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.min.css" rel="stylesheet">
+    <!-- Color Stylesheet - orange, blue, pink, brown, red or green-->
+    <link href="css/pink.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row rowtop">
+            <div class="col">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        Select Database Table
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item active" href="/datatables/file-addressed-messages.html">File Address
+                            Messages</a>
+                        <a class="dropdown-item" href="/datatables/index.html">Unique
+                            Coinbase
+                            Messages</a>
+                        <a class="dropdown-item" href="/datatables/unique-address-messages.html">Unique Address
+                            Messages</a>
+                        <a class="dropdown-item" href="/datatables/unique-op-return-address-messages.html">Unique OP
+                            Unique Op-return Address Messages</a>
+                        <a class="dropdown-item" href="/datatables/gallery.htm">
+                            Image Gallery</a>
+                        <a class="dropdown-item" href="/datatables/search.htm">
+                            Blockchain search</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <h2>File Address Messages</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table table-striped" id="table">
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
+    <script type="text/javascript" src="auth.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var url = `${window.location.protocol}//${window.location.host}/api/db/3`
+
+            $('#table').DataTable({
+                ajax: {
+                    url: url,
+                    dataSrc: ''
+                },
+                columns: [
+                    {
+                        "title": "Block Height",
+                        data: 'block_height'
+                    },
+                    {
+                        "title": "data",
+                        data: 'data',
+                        render: function (data, type, row, meta) {
+                            if (type === 'display') {
+                                data = '<a href="/datatables/recordview.html?id=' + row.id + '&db=file_address_messages">' + data.substring(0, 5) + '...' + '</a>';
+                            }
+                            return data;
+                        }
+
+                    },
+                    {
+                        "title": "filetype",
+                        data: 'filetype'
+                    },
+                    {
+                        "title": "valid",
+                        data: 'valid'
+                    },
+                    {
+                        "title": "tags",
+                        data: 'tags'
+                    },
+                    {
+                        "title": "bookmarked",
+                        data: 'bookmarked'
+                    },
+                    {
+                        "title": "reviewed",
+                        data: 'reviewed'
+                    },
+                    {
+                        "title": "annotation",
+                        data: 'annotation'
+                    }
+                ],
+                "pageLength": 50
+            });
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>AWS Polly TTS Review</title>
+    <meta charset="UTF-8">
+    <!-- Font awesome CSS -->
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.min.css" rel="stylesheet">
+    <!-- Color Stylesheet - orange, blue, pink, brown, red or green-->
+    <link href="css/pink.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="css/custom.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/default.css" type="text/css">
+
+    <link href="https://code.jquery.com/ui/1.10.4/themes/ui-lightness/jquery-ui.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="awsdet">
+        <div class="container">
+            <div class="row rowtop">
+                <div class="col">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            mftm Database options
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="/datatables/file-addressed-messages.html">File Address
+                                Messages</a>
+                            <a class="dropdown-item" href="/datatables/index.html">Unique
+                                Coinbase
+                                Messages</a>
+                            <a class="dropdown-item" href="/datatables/unique-address-messages.html">Unique Address
+                                Messages</a>
+                            <a class="dropdown-item" href="/datatables/unique-op-return-address-messages.html">
+                                Unique Op-return Address Messages</a>
+                            <a class="dropdown-item" href="/datatables/gallery.htm">
+                                Image Gallery</a>
+                            <a class="dropdown-item" href="/datatables/search.htm">
+                                Blockchain search</a>
+                            <a class="dropdown-item" href="/datatables/showddbc.htm">
+                                List Channels</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <select id="first-choice" class="custom-select">
+                        <option selected value="">--------------</option>
+                        <option value="Chinese Mandarin">Chinese Mandarin</option>
+                        <option value="Danish">Danish</option>
+                        <option value="Dutch">Dutch</option>
+                        <option value="Australian English">English, Australian</option>
+                        <option value="British English">English, British</option>
+                        <option value="Indian English">English, Indian</option>
+                        <option value="US English">English, US</option>
+                        <option value="Welsh English">English, Welsh</option>
+                        <option value="French">French</option>
+                        <option value="Canadian French">French, Canadian</option>
+                        <option value="German">German</option>
+                        <option value="Indian English">Hindi</option>
+                        <option value="Icelandic">Icelandic</option>
+                        <option value="Italian">Italian</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Korean">Korean</option>
+                        <option value="Norwegian">Norwegian</option>
+                        <option value="Polish">Polish</option>
+                        <option value="Portuguese">Portuguese</option>
+                        <option value="Brazilian Portuguese">Portuguese, Brazilian</option>
+                        <option value="Romanian">Romanian</option>
+                        <option value="Russian">Russian</option>
+                        <option value="Castilian Spanish">Spanish, Castilian</option>
+                        <option value="Mexican Spanish">Spanish, Mexican</option>
+                        <option value="US Spanish">Spanish, US</option>
+                        <option value="Swedish">Swedish</option>
+                        <option value="Welsh">Welsh</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <select id="second-choice" class="custom-select">
+                        <!-- <option>Emma</option>
+                        <option>Brian</option>
+                        <option>Amy</option> -->
+                    </select>
+                </div>
+            </div>
+            <div class="start-page">
+                <div class="spacing-tb">
+                    <div class="toolbar">
+                        <div class="row toolbar">
+                            <div class="col-sm">
+                                <button class="buttons lightblue action-button"
+                                    data-action="ssml.helpers.toggleVolume()" title="Emphasis the selected text"><i
+                                        class="fa fa-volume-up" aria-hidden="true"></i>
+                                    <span class="mobile-text">Volume</span></button>
+                                <button class="buttons lightblue action-button" data-action="ssml.actions.emphasis()"
+                                    title="Emphasis the selected text"><i class="fa fa-bold" aria-hidden="true"></i>
+                                    <span class="mobile-text">Emphasis</span></button>
+
+                                <button class="buttons lightblue action-button" data-action="ssml.helpers.toggleDelay()"
+                                    title="Insert a delay"><i class="fa fa-clock-o" aria-hidden="true"></i>
+                                    <span class="mobile-text">Insert
+                                        delay</span></button>
+                                <button class="buttons lightblue action-button" data-action="ssml.actions.pitchUp()"
+                                    title="Pitch the sound up"><i class="fa fa-plus-circle" aria-hidden="true"></i>
+                                    <span class="mobile-text">Pitch</span></button>
+                                <button class="buttons lightblue action-button" data-action="ssml.actions.pitchDown()"
+                                    title="Pitch the sound down"><i class="fa fa-minus-circle" aria-hidden="true"></i>
+                                    <span class="mobile-text">Pitch</span></button>
+                                <button class="buttons lightblue action-button"
+                                    data-action="ssml.helpers.toggleSpeedMenu()" title="Choose speed"><i
+                                        class="fa fa-bolt" aria-hidden="true"></i>
+                                    <span class="mobile-text">Speed</span></button>
+                            </div>
+                        </div>
+                        <div class="row toolbar">
+                            <div class="col-sm">
+                                <button class="buttons orange action-button" data-action="ssml.actions.soft()"
+                                    title="amazon soft"><i class="fa fa-level-down" aria-hidden="true"></i>
+                                    <span class="mobile-text">Soft</span></button>
+                                <button class="buttons orange action-button"
+                                    data-action="ssml.helpers.toggleBreathMenu()" title="amazon breathed"><i
+                                        class="fa fa-heartbeat" aria-hidden="true"></i>
+                                    <span class="mobile-text">Insert
+                                        Breath</span></button>
+                                <button class="buttons orange action-button" data-action="ssml.actions.whisper()"
+                                    title="amazon whisper"><i class="fa fa-comment" aria-hidden="true"></i>
+                                    <span class="mobile-text">Whisper</span></button>
+                                <button class="buttons orange action-button" data-action="ssml.actions.drc()"
+                                    title="amazon  Dynamic Range Compression"><i class="fa fa-cogs"
+                                        aria-hidden="true"></i> <span class="mobile-text">drc</span></button>
+                                <button class="buttons orange action-button" data-action="ssml.helpers.toggleTimbre()"
+                                    title="amazon tabre range"><i class="fa fa-comment" aria-hidden="true"></i>
+                                    <span class="mobile-text">Timbre</span></button>
+                            </div>
+                        </div>
+                        <div class="row toolbar">
+                            <div class="col-sm">
+                                <div class="choose-speed toggle-visible">
+                                    <div class="speed-button-container">
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.speed('fast')"
+                                            title="Speed fast"><span>Fast</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.speed('medium')"
+                                            title="Speed medium"><span>Medium</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.speed('slow')"
+                                            title="Speed slow"><span>Slow</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row toolbar">
+                            <div class="col-sm">
+                                <div class="choose-breathSpeed toggle-visible">
+                                    <div class="breathSpeed-button-container">
+                                        <button class="buttons orange action-button"
+                                            data-action="ssml.actions.insertBreath('fast')"
+                                            title="Speed fast"><span>Fast</span></button>
+                                        <button class="buttons orange action-button"
+                                            data-action="ssml.actions.insertBreath('medium')"
+                                            title="Speed medium"><span>Medium</span></button>
+                                        <button class="buttons orange action-button"
+                                            data-action="ssml.actions.insertBreath('slow')"
+                                            title="Speed slow"><span>Slow</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="choose-timbre toggle-visible">
+                                    <div id="storlekslider" class="toolbar"></div>
+                                    <input class="sliderinput" type="text" placeholder=".form-control-sm" name="storlek"
+                                        id="storlek_testet" />
+                                    <button class="buttons orange action-button" data-action="ssml.actions.timbre()"
+                                        title="Timbre Speed" id="timbreBut">timbre</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row toolbar">
+                            <div class="col-sm">
+                                <div class="choose-delay toggle-visible">
+                                    <div id="delayslider" class="toolbar"></div>
+                                    <input type="text" class="sliderinput" placeholder=".form-control-sm" name="delay"
+                                        id="delay" />
+                                    <button class="buttons orange action-button"
+                                        data-action="ssml.actions.insertDelay()" title="Delay Speed"
+                                        id="delayBut">Delay</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row toolbar">
+                            <div class="col-sm">
+                                <div class="choose-volume toggle-visible">
+                                    <div class="volume-button-container">
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.volmue('silent')"
+                                            title="Speed fast"><span>silent</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.volmue('x-soft')"
+                                            title="Speed medium"><span>x-soft</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.volmue('soft')"
+                                            title="Speed slow"><span>soft</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.volmue('medium')"
+                                            title="Speed slow"><span>medium</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.volmue('loud')"
+                                            title="Speed slow"><span>loud</span></button>
+                                        <button class="buttons lightblue action-button"
+                                            data-action="ssml.actions.volmue('x-loud')"
+                                            title="Speed slow"><span>x-loud</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div contenteditable="true" class="editor">
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="output"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm">
+                            <button class="buttons green action-button pull-left"
+                                data-action="ssml.actions.convertToSsml()">Show
+                                SSML<i class="fa fa-code" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="col-sm">
+                            <div class="credits small">
+                                <button class="buttons red pull-right" data-action="ssml.helpers.sendSsml()"
+                                    id="myButton">PLAY</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><a
+                                href="https://docs.aws.amazon.com/polly/latest/dg/supported-ssml.html">Information
+                                about SSML Tags...</a></div>
+                    </div>
+
+                    <div class="row tagbox">
+                        <div class="col-md-9">
+                            <h3>DDBC channels</h3>
+                            <!-- Default inline 1-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline1" name="radioChannel"
+                                    value="1">
+                                <label class="custom-control-label" for="defaultInline1">Love</label>
+                            </div>
+
+                            <!-- Default inline 2-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline2" name="radioChannel"
+                                    value="2">
+                                <label class="custom-control-label" for="defaultInline2">Adverts</label>
+                            </div>
+
+                            <!-- Default inline 3-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline3" name="radioChannel"
+                                    value="3">
+                                <label class="custom-control-label" for="defaultInline3">Tales</label>
+                            </div>
+
+                            <!-- Default inline 4-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline4" name="radioChannel"
+                                    value="4">
+                                <label class="custom-control-label" for="defaultInline4">Hello World</label>
+                            </div>
+
+                            <!-- Default inline 5-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline5" name="radioChannel"
+                                    value="5">
+                                <label class="custom-control-label" for="defaultInline5">Memorials</label>
+                            </div>
+
+                            <!-- Default inline 5-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline6" name="radioChannel"
+                                    value="6">
+                                <label class="custom-control-label" for="defaultInline6">Poetry</label>
+                            </div>
+
+                            <!-- Default inline 5-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline7" name="radioChannel"
+                                    value="7">
+                                <label class="custom-control-label" for="defaultInline7">Shout Out</label>
+                            </div>
+
+                            <!-- Default inline 5-->
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" class="custom-control-input" id="defaultInline8" name="radioChannel"
+                                    value="8">
+                                <label class="custom-control-label" for="defaultInline8">Faith</label>
+                            </div>
+                            <!-- <select id="tag-choice" class="custom-select">
+                            </select> -->
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="pull-right">Sort Order</h4>
+                            <select class="form-control" id="sortdll">
+
+                            </select>
+                        </div>
+                        <div class="col-md-12">
+                            <button class="buttons red pull-right" id="saveButton">SAVE EDIT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+            integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+            integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+            crossorigin="anonymous"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+            crossorigin="anonymous"></script>
+
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.5.1/qs.js"></script>
+        <script type="text/javascript"
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
+        <script type="text/javascript"
+            src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
+        <script type="text/javascript" src="datatablesjs/auth.js"></script>
+        <script src="datatablesjs/editscript.js"></script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+
+                $(".totop").hide();
+
+                $(window).scroll(function () {
+                    if ($(this).scrollTop() > 300) {
+                        $('.totop').fadeIn();
+                    } else {
+                        $('.totop').fadeOut();
+                    }
+                });
+                $(".totop a").click(function (e) {
+                    e.preventDefault();
+                    $("html, body").animate({ scrollTop: 0 }, "slow");
+                    return false;
+                });
+
+                // $("#myDdlButton").click(function () {
+                //     var tc = $("#tag-choice").val();
+                //     if ($("#taginput").val() != "") {
+                //         $("#taginput").val($("#taginput").val() + ", " + tc);
+                //     }
+                //     else {
+                //         $("#taginput").val($("#taginput").val() + tc);
+                //     }
+                // });
+
+                $("#saveButton").click(function () {
+
+                    var mid = getUrlParameter('mid');
+                    var chid = getUrlParameter('chid');
+
+                    const tagurl = `${window.location.protocol}//${window.location.host}/edittags`
+
+                    //alert(ssml.actions.sendSsml())
+
+                    var ttsData = {
+                        mid: mid,
+                        chid: chid,
+                        ssml: ssml.actions.sendSsml(),
+                        voiceid: $("#second-choice").val(),
+                        sortid: $("#sortdll").val(),
+                        tagid: $("input[name=radioChannel]:checked").val()
+                    }
+
+                    function getUrlParameter(name) {
+                        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+                        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+                        var results = regex.exec(location.search);
+                        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+                    };
+
+                    $.ajax({
+                        type: "POST",
+                        contentType: "application/json",
+                        url: tagurl,
+                        data: JSON.stringify(ttsData),
+                        dataType: 'json',
+                        success: function (response, status, xhr) {
+                            console.log('Success!' + response + ', Status: ' + status + ', xhr: ' + xhr)
+                            if (response.redirect) {
+                                window.location = response.redirectURL;
+                            }
+                        },
+                        error: function (e) {
+                            alert("Error!")
+                            console.log("ERROR: ", e);
+                        }
+                    });
+                });
+
+            });
+
+            $("#slider").slider();
+
+            $("#first-choice").change(function () {
+
+                var url = `${window.location.protocol}//${window.location.host}/awsdll`
+
+                var $dropdown = $(this);
+
+                $.getJSON(url, function (data) {
+                    console.log(data);
+                    var key = $dropdown.val();
+                    var vals = [];
+
+
+                    $.each(data.Voices, function (eachkey, entry) {
+                        switch (key) {
+                            case entry.LanguageName:
+                                vals.push(entry.Name)
+                                break;
+                            case 'base':
+                                vals = ['Please choose from above'];
+                        }
+                    })
+
+                    var $secondChoice = $("#second-choice");
+                    $secondChoice.empty();
+                    $.each(vals, function (index, value) {
+                        $secondChoice.append("<option>" + value + "</option>");
+                    });
+
+                    console.log(vals)
+
+                });
+
+            });
+        </script>
+</body>
+
+</html>
