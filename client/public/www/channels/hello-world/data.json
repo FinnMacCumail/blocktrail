@@ -1,0 +1,546 @@
+[
+
+{
+
+
+"SSML": "<speak>\n                    <p><prosody rate=\"slow\">oh i declare, yet another test with tickle</prosody></p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 17,
+
+
+"SORTID": 2
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p><prosody pitch=\"-3st\">hello my name is nicolas</prosody></p></speak>",
+
+
+"VoiceId": "Justin",
+
+
+"MID": 50,
+
+
+"SORTID": 3
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>民主 democracy娋c</p></speak>",
+
+
+"VoiceId": "Zhiyu",
+
+
+"MID": 224,
+
+
+"SORTID": 4
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>helloworldxxxxxxxxxx</p></speak>",
+
+
+"VoiceId": "Tatyana",
+
+
+"MID": 52,
+
+
+"SORTID": 5
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>hello darkness my old d d</p></speak>",
+
+
+"VoiceId": "Astrid",
+
+
+"MID": 53,
+
+
+"SORTID": 6
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>hello from week four</p></speak>",
+
+
+"VoiceId": "Carmen",
+
+
+"MID": 54,
+
+
+"SORTID": 7
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>Reddit on the Bitcoin blockchain Test\n\nPlease understand that Bitcoin is more than a traditional currency. Its true freedom of \n\nexpression. Transactions, contributions, speech entailed to the bitcoin blockchain can NOT be \n\ncensored or blocked. Once reddit AND Voat succumb to centrlized authorities, like paypal, who say \n\nthey must censor their content, bitcoin will be there for them. This is a test. \n\nDid you know:\n\nThe \"Address\" you see above is more than a bitcoin address? For example, the web address to this \n\nreddit thread is: https://www.reddit.com/r/Bitcoin/comments/3cdxep/reddit_on_the_blockchain_test/\n\nWhich converts to the bitcoin address of: \n12uPLj6PSz6ULnZi1jXo7Ch1Je1SuqxRcE\n \nHow? Because any text, like a web address, can be converted into a bitcoin address.\n\nwww.reddit.com = 1MZCEUCtyJCDkNSLYbPVvAgf9V3CsEw3t\nwww.google.com = 1JEZLaFciACHDEMVd3RXZzPmGcsWEwYQLr\nwww.voat.com = 1JvCp9X5Bvvt2kz3EqP5ppkzX62sKgKbqr\nwww.paystamper.com = 14wgeaWz2rKax8iVSWNFSrSsAYNeGyNdkt\nDuriel@paystamper.com = 1HcuhfTAiQCt6KdMG2rZLXsTcKYj9nLDhS\n\nThis text will remain in the blockchain forever. Regardless if reddit, voat, or even GOD wants it \n\nremoved from the blockchain, it's forever here. \n\nOh, and to comment to this thread, just write your message and then send a few bits to \n\n12uPLj6PSz6ULnZi1jXo7Ch1Je1SuqxRcE</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 76,
+
+
+"SORTID": 8
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>testing</p></speak>",
+
+
+"VoiceId": "Raveena",
+
+
+"MID": 193,
+
+
+"SORTID": 9
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>2This text was embedded into the block chain by me!</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 207,
+
+
+"SORTID": 11
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>yLorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ornare felis quis nisi porttitor at viverra nisl tincidunt.</p></speak>",
+
+
+"VoiceId": "Carla",
+
+
+"MID": 208,
+
+
+"SORTID": 12
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>blockchain spam!!!!</p></speak>",
+
+
+"VoiceId": "Aditi",
+
+
+"MID": 209,
+
+
+"SORTID": 13
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p><prosody rate=\"slow\">SPAM SPAM SPAM SPAM</prosody></p></speak>",
+
+
+"VoiceId": "Brian",
+
+
+"MID": 211,
+
+
+"SORTID": 14
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>hellosukhihellosukhi</p></speak>",
+
+
+"VoiceId": "Raveena",
+
+
+"MID": 51,
+
+
+"SORTID": 15
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>text</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 220,
+
+
+"SORTID": 16
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>\u0004Testing... one, two three..</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 222,
+
+
+"SORTID": 17
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>This Is A Test 12345</p></speak>",
+
+
+"VoiceId": "Geraint",
+
+
+"MID": 223,
+
+
+"SORTID": 18
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>********************    ALL  YOUR    **   BLOCK CHAIN   **  ARE BELONG TO  ** us       ******************.*</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 212,
+
+
+"SORTID": 19
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>|126*A sample of what free text would ac</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 225,
+
+
+"SORTID": 20
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>tually look like. Not many people are go</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 226,
+
+
+"SORTID": 21
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>ing to just put 1234567890. in over and </p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 227,
+
+
+"SORTID": 22
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>over again.&amp; EMBII.</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 228,
+
+
+"SORTID": 23
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>|169\\This is the first test of the Recur</p></speak>",
+
+
+"VoiceId": "Brian",
+
+
+"MID": 229,
+
+
+"SORTID": 24
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>sive Ledger...Only File size limit would</p></speak>",
+
+
+"VoiceId": "Brian",
+
+
+"MID": 230,
+
+
+"SORTID": 25
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>\\91&gt;THIS IS THE SECOND ATTEMPT.  HOPEFUL</p></speak>",
+
+
+"VoiceId": "Ivy",
+
+
+"MID": 231,
+
+
+"SORTID": 26
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>LY THIS ONE WORKS BETTER THAN THE LAST. </p></speak>",
+
+
+"VoiceId": "Ivy",
+
+
+"MID": 232,
+
+
+"SORTID": 27
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>:D 佐藤秀明MBII</p></speak>",
+
+
+"VoiceId": "Emma",
+
+
+"MID": 233,
+
+
+"SORTID": 28
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>|51\\Dear Aliens,\n\nHey.\n\nSincerely,\nEMBII &amp; AtomSeaMBII</p></speak>",
+
+
+"VoiceId": "Joanna",
+
+
+"MID": 242,
+
+
+"SORTID": 29
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>&lt;12:佐藤秀明BII</p></speak>",
+
+
+"VoiceId": "Zhiyu",
+
+
+"MID": 243,
+
+
+"SORTID": 30
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>?225/Digest Proof Test\nApertus - Disk Drive\nVersion: 0.1.5101.36623\nFile Name: ADD.exe\nFile Digest: 4C0E8718AD508A7ECBF2779E66A45BAF09D626CDE9948074618C77E6FE6100E3\n\nI EMBII Verify the existance of this application file :)\nOuFmhbqi4</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 244,
+
+
+"SORTID": 31
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>\"136&gt;Colby Nelson and myself burnt the midnight oils designing the APERTUS imagery last night....\n\nThanks Colby for all your help.\n\nEMBIICompressedLogo.png:</p></speak>",
+
+
+"VoiceId": "Joey",
+
+
+"MID": 245,
+
+
+"SORTID": 32
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>:32?TESTING INDEX BACKUP AGENT - BTC1jH</p></speak>",
+
+
+"VoiceId": "Geraint",
+
+
+"MID": 246,
+
+
+"SORTID": 33
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>Another test Another test Another test Another test</p></speak>",
+
+
+"VoiceId": "Geraint",
+
+
+"MID": 253,
+
+
+"SORTID": 34
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>quote: \"Uploading your mind to a blockchain\" @vitalik chan:twitter</p></speak>",
+
+
+"VoiceId": "Amy",
+
+
+"MID": 296,
+
+
+"SORTID": 35
+
+},
+
+{
+
+
+"SSML": "<speak>\n                    <p>\\54/ Present Earth visitors please Respond on this channel. p</p></speak>",
+
+
+"VoiceId": "Marlene",
+
+
+"MID": 307,
+
+
+"SORTID": 36
+
+}
+]
