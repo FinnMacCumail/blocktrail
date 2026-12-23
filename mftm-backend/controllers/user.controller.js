@@ -91,7 +91,7 @@ exports.messagesearch = async (req, res) => {
 	let pageNumber = params.offset
 	let pageSize = 25;
 	let startRowCal = ((pageNumber - 1) * pageSize) + 1;
-	const startRow = startRowCal ? Math.max(parseInt(startRowCal), 0) : '';
+	const startRow = Number.isFinite(startRowCal) ? Math.max(parseInt(startRowCal), 0) : 0;
 
 	// TEMPORARILY HARD CODED
 	params.instid = 8;
@@ -179,7 +179,7 @@ exports.listchannels = async (req, res) => {
 	let pageNumber = params.offset
 	let pageSize = 25;
 	let startRowCal = ((pageNumber - 1) * pageSize) + 1;
-	const startRow = startRowCal ? Math.max(parseInt(startRowCal), 0) : '';
+	const startRow = Number.isFinite(startRowCal) ? Math.max(parseInt(startRowCal), 0) : 0;
 
 	let instchannelid = params.instchannelid;
 	const installationid = params.installationid;
@@ -191,16 +191,12 @@ exports.listchannels = async (req, res) => {
 			model: db.awsmessage,
 			order: [['id']],
 			attributes: ['id','ssml', 'voiceid'],
-			where: {
-				instchanid: instchannelid,
-			},
+			where: { ...(instchannelid !== undefined && { instchanid: instchannelid }) },
 			include: {
 				model: db.installationchannel,
 				as: 'installationchannel',
 				attributes: ['id', 'channelname', 'installationid'],
-				where: {
-					installationid: installationid
-				},
+				where: { ...(installationid !== undefined && { installationid: installationid }) },
 				required: true
 			},
 		},

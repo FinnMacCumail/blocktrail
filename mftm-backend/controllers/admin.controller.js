@@ -83,83 +83,84 @@ exports.instmesstts = async (req, res) => {
   const instchannelid = params.instchannelid
 
   const am = await db.allMessages.findAll({
-		//order: [['block_height']],
-		attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data', 'tags'],
-		include: [{
-			model: db.awsmessage,
-			order: [['id']],
-			attributes: ['id','ssml', 'voiceid'],
-			where: {
-				instchanid: instchannelid,
-			},
-			include: {
-				model: db.installationchannel,
-				as: 'installationchannel',
-				attributes: ['id', 'channelname', 'installationid'],
-				where: {
-					installationid: installationid
-				},
-				required: true
-			},
-		},
-		{
-			model: db.annotations,
-			as: 'messannotations',
-			include: {
-				model: db.user,
-				as: 'userano',
-				attributes: ['username']
-			}
-		}
-		],
-	});
-	console.log(am)
-	
-	let newArray = am.map((item) => ({
-		rownum: item.rownum,
-		dbtable: item.db,
-		block_height: item.block_height,
-		block_hash: item.block_hash,
-		block_timestamp: item.block_timestamp,
-		transaction_hash: item.transaction_hash,
-		data_hash: item.data_hash,
-		utf8_data: Buffer.from(item.data, 'hex').toString('utf8'),
-		tags: item.tags,
-		installationid: params.instid,
-		rownum: item.rownum,
-		awsmessage: item.awsmessage ? {
-			awsmessageid: item.awsmessage.id,
-			channelid: item.awsmessage.installationchannel.get('id'),
-			voiceid: item.awsmessage.voiceid,
-			channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
-				return c.toUpperCase();
-			}),
-			//installationid: item.awsmessage.installationchannel.installationid,
-			ssml: item.awsmessage.ssml
-		} : {
-			awsmessageid: null,
-			channelid: null,
-			voiceid: null,
-			channelname: null,
-			//installationid: null,
-			ssml: null
-		},
-		annotations: item.messannotations ?
-			item.messannotations.map((e) => {
-				return {
-					user: e.userano.get('username'),
-					annotations: e.note
-				}
-			})
-			: null
-	}));	
+    //order: [['block_height']],
+    attributes: ['rownum', 'db', 'block_height', 'block_hash', 'block_timestamp', 'transaction_hash', 'data_hash', 'data', 'tags'],
+    include: [{
+      model: db.awsmessage,
+      order: [['id']],
+      attributes: ['id', 'ssml', 'voiceid'],
+      where: {
+        instchanid: instchannelid,
+      },
+      include: {
+        model: db.installationchannel,
+        as: 'installationchannel',
+        attributes: ['id', 'channelname', 'installationid'],
+        where: {
+          installationid: installationid
+        },
+        required: true
+      },
+    },
+    {
+      model: db.annotations,
+      as: 'messannotations',
+      include: {
+        model: db.user,
+        as: 'userano',
+        attributes: ['username']
+      }
+    }
+    ],
+  });
+  console.log(am)
 
-	res.send(newArray);
+  let newArray = am.map((item) => ({
+    rownum: item.rownum,
+    dbtable: item.db,
+    block_height: item.block_height,
+    block_hash: item.block_hash,
+    block_timestamp: item.block_timestamp,
+    transaction_hash: item.transaction_hash,
+    data_hash: item.data_hash,
+    utf8_data: Buffer.from(item.data, 'hex').toString('utf8'),
+    tags: item.tags,
+    installationid: params.instid,
+    rownum: item.rownum,
+    awsmessage: item.awsmessage ? {
+      awsmessageid: item.awsmessage.id,
+      channelid: item.awsmessage.installationchannel.get('id'),
+      voiceid: item.awsmessage.voiceid,
+      channelname: item.awsmessage.installationchannel.channelname.replace("-", " ").replace(/\b\w/g, function (c) {
+        return c.toUpperCase();
+      }),
+      //installationid: item.awsmessage.installationchannel.installationid,
+      ssml: item.awsmessage.ssml
+    } : {
+      awsmessageid: null,
+      channelid: null,
+      voiceid: null,
+      channelname: null,
+      //installationid: null,
+      ssml: null
+    },
+    annotations: item.messannotations ?
+      item.messannotations.map((e) => {
+        return {
+          user: e.userano.get('username'),
+          annotations: e.note
+        }
+      })
+      : null
+  }));
+
+  res.send(newArray);
 }
 
 // retrieve all users
-exports.getAllUsers = (req, res) => {
-  user.findAll({
+exports.getAllUsers = async (req, res) => {
+
+  const users = await user.findAll({
     attributes: ['id', 'username', 'email'],
     //order: ['id'],
     include: [
@@ -169,16 +170,23 @@ exports.getAllUsers = (req, res) => {
         through: {
           attributes: ["name"]
         }
-      },
-      {
-        model: installation,
-        attributes: ["id", "name", "isActive"],
-        order: ['id']
       }
     ]
-  }).then(data => {
-    res.send(data);
-  })
+  });
+
+  console.log("users", users);
+
+  let sentusers = users.map((user) => ({
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    
+    roles: user.roles.map((role) => ({
+      name: role.name
+    }))
+  }));
+
+  res.send(sentusers);
 };
 
 // retrieve userby Id
@@ -416,7 +424,7 @@ exports.selectinstchannel = async (req, res) => {
 
   const attr = ["id", "channelname", "installationid"];
 
-// get the channel name, id & instid from a chosen installation
+  // get the channel name, id & instid from a chosen installation
   const ic = await db.installationchannel.findOne({
     where: { id: id },
     attributes: attr
