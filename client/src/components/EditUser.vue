@@ -46,7 +46,6 @@
 </template>
 
 <script>
-import User from "../models/user";
 import "vue-select/dist/vue-select.css";
 
 export default {
@@ -118,7 +117,7 @@ export default {
         getuser(id) {
             this.isOpen = true
             this.user = this.$store.state.admin.users.find(
-                (x) => x.id == this.id
+                (x) => x.id == id
             );
         }
     }

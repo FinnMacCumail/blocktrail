@@ -22,7 +22,7 @@ export const admin = {
         // delete tts
         deletetts: async (context, mid) => {
             const url = `${window.location.protocol}//${window.location.host}/delpolly/` + mid
-            let data = await axios.get(url, { headers: authHeader() })
+            await axios.get(url, { headers: authHeader() })
         },
         // get all channels
         Getchannels: async (context) => {
@@ -40,7 +40,7 @@ export const admin = {
         // delete user
         deleteuser: async (context, id) => {
             const url = `${window.location.protocol}//${window.location.host}/api/deleteuser/` + id
-            let data = await axios.get(url, { headers: authHeader() })
+            await axios.get(url, { headers: authHeader() })
             context.dispatch("getusers")
         },
         // user create or edit 

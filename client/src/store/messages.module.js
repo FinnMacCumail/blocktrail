@@ -2,7 +2,6 @@ import axios from 'axios'
 import Vue from "vue";
 
 const Qs = require("qs");
-const sanitize = require('sanitize-html')
 const lang = require('../models/countries')
 
 export const messages = {
@@ -181,12 +180,4 @@ function encodeHexString(string) {
         encoded += string.charCodeAt(i).toString(16);
     }
     return encoded;
-}
-
-function decodeTagString(string) {
-    return string
-        .split(",") // replace ','
-        .join(", ") // with ', '
-        .replace(/^, /, "") // remove leading ', '
-        .replace(/, $/, ""); // remove trailing ', '
 }

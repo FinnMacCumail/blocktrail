@@ -43,7 +43,7 @@ export const installations = {
         // delete installation action dispatched seperately from user save edit
         deleteInst: async (context, id) => {
             const url = `${window.location.protocol}//${window.location.host}/api/deleteinst/` + id
-            let data = await axios.get(url, { headers: authHeader() })
+            await axios.get(url, { headers: authHeader() })
         },
         // Update/insert messages associated with installation
         update: async (context, payload) => {

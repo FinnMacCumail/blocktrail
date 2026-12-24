@@ -104,11 +104,11 @@ export default {
         }
     },
     methods: {
-        play(result) {
+        play() {
             this.$store.dispatch("messages/play", {
-                voiceid: newresult.awsmessage.voiceid,
-                ssml: newresult.awsmessage.ssml,
-                displaydata: newresult.displayData
+                voiceid: this.newresult.awsmessage.voiceid,
+                ssml: this.newresult.awsmessage.ssml,
+                displaydata: this.newresult.displayData
             });
         },
 

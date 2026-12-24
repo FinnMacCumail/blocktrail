@@ -77,7 +77,6 @@ import { admin } from '@/store/admin/admin.module';
 import {messages} from '@/store/messages.module.js';
 import Navigation from "@/views/Navigation";
 import EditInstallations from "@/components/EditInstallations";
-import deletemodal from "@/components/DeleteModal";
 import EditInstChannels from "@/components/EditInstChannels";
 
 import "vue-select/dist/vue-select.css";
@@ -114,7 +113,6 @@ export default {
     components: {
         Navigation: Navigation,
         EditInstallations: EditInstallations,
-        deletemodal: deletemodal,
         EditInstChannels: EditInstChannels,
     },
     beforeCreate() {        
